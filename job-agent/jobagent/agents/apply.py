@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from ..db import DB
-from ..utils import PROFILE_DIR, clean, load_json
+from ..utils import BASE_DIR, OUTPUT_DIR, PROFILE_DIR, clean, load_json
 
 FIELD_MAP: list[tuple[list[str], str]] = [
     (["first name", "firstname", "given name", "fname"], "first_name"),
@@ -128,7 +128,7 @@ def run(db: DB, job_id: int, dry_run: bool = False, headless: bool = False, log=
     answers = load_json(PROFILE_DIR / "answers.json", {}) or {}
     resume_path = job.get("resume_path") or ""
     if not resume_path:
-        candidate = Path("output") / "applications"
+        candidate = OUTPUT_DIR / "applications"
         matches = list(candidate.glob(f"{job_id:04d}_*/Resume_*.pdf")) if candidate.exists() else []
         resume_path = str(matches[0]) if matches else ""
 
@@ -150,7 +150,7 @@ def run(db: DB, job_id: int, dry_run: bool = False, headless: bool = False, log=
         webbrowser.open(url)
         return
 
-    profile_dir = Path(".browser-profile").resolve()
+    profile_dir = (BASE_DIR / ".browser-profile").resolve()
     print("\nOpening browser. Log in if the site asks, then review the prefilled fields.")
     with sync_playwright() as p:
         context = p.chromium.launch_persistent_context(

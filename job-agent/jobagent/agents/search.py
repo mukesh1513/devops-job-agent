@@ -97,11 +97,15 @@ def run(
                 db.set_active(job["id"], False)
                 deactivated += 1
 
+    active_total = db.conn.execute(
+        "SELECT COUNT(*) AS n FROM jobs WHERE is_active = 1"
+    ).fetchone()["n"]
+
     summary = {
         "raw": len(raw),
         "kept": len(kept),
         "new": after - before,
-        "total_in_db": after,
+        "total_in_db": active_total,
         "deactivated": deactivated,
         "skipped_title": skipped_title,
         "skipped_age": skipped_age,
