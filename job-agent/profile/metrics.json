@@ -1,0 +1,11 @@
+{
+  "_instructions": "Fill only with real, defensible numbers from your work. Leave blank to keep qualitative wording. These are inserted into resume bullets automatically. Never invent metrics - interviewers ask for the baseline and method.",
+  "deploy_time_reduction": "",
+  "manual_effort_reduction": "",
+  "mttr_reduction": "",
+  "incident_reduction": "",
+  "pipelines_count": "",
+  "clusters_count": "",
+  "services_count": "",
+  "release_frequency": ""
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Mukeshkannan M",
+  "headline": "DevOps Engineer | Azure | Kubernetes (AKS) | Terraform | CI/CD",
+  "location": "Tamil Nadu, India",
+  "target_titles": [
+    "DevOps Engineer",
+    "Azure DevOps Engineer",
+    "Cloud DevOps Engineer",
+    "Platform Engineer",
+    "Site Reliability Engineer",
+    "Cloud Engineer",
+    "Infrastructure Engineer",
+    "Build and Release Engineer",
+    "AIOps Engineer"
+  ],
+  "years_experience": 3,
+  "expected_salary_lpa": [7.5, 8.0],
+  "preferred_locations": [
+    "Bengaluru",
+    "Hyderabad",
+    "Chennai",
+    "Pune",
+    "Mumbai",
+    "Remote (India)"
+  ],
+  "summary_variants": {
+    "devops": "DevOps Engineer with 3+ years of experience building CI/CD pipelines, container platforms, and Azure infrastructure. Hands-on with Azure Pipelines (multi-stage YAML), Docker, Kubernetes (AKS), Terraform, Ansible, and Python/Bash/PowerShell automation."
+  },
+  "skills": {
+    "CI/CD & Version Control": ["Azure Pipelines", "multi-stage YAML", "Git", "GitHub", "Azure Repos"],
+    "Containers & Orchestration": ["Docker", "Kubernetes", "Azure Kubernetes Service (AKS)", "Ingress Controllers", "Application Gateway"],
+    "Programming & Scripting": ["Python", "Bash", "PowerShell"],
+    "Infrastructure as Code": ["Terraform", "Ansible", "ARM Templates", "Bicep"],
+    "Cloud Platforms": ["Microsoft Azure", "Google Cloud Platform (GCP)", "AWS"],
+    "Monitoring & Observability": ["Azure Monitor", "Log Analytics", "Application Insights", "root cause analysis"],
+    "AI / LLM": ["Azure OpenAI", "prompt engineering", "LLM fine-tuning", "AIOps"],
+    "Linux & Systems": ["RHEL", "Ubuntu", "Windows Server", "patching"]
+  },
+  "skill_weights": {
+    "azure": 6,
+    "kubernetes": 6,
+    "aks": 5,
+    "docker": 5,
+    "terraform": 5,
+    "azure pipelines": 5,
+    "ci/cd": 5,
+    "python": 4,
+    "linux": 4,
+    "ansible": 4,
+    "git": 3,
+    "github": 3,
+    "azure monitor": 3,
+    "powershell": 3,
+    "bash": 3,
+    "servicenow": 3,
+    "gcp": 3,
+    "aws": 2
+  },
+  "certifications": [
+    "Google Cloud Certified - Professional DevOps Engineer",
+    "Google Cloud Certified - Associate Cloud Engineer"
+  ],
+  "market_skills": ["Helm", "ArgoCD", "GitOps", "GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Istio", "OpenShift", "Azure Landing Zones", "FinOps", "LLMOps", "RAG", "MCP", "Kafka", "Go", "Java", "Databricks", "Snowflake", "Service Mesh", "Vault", "Datadog", "Splunk", "Dynatrace", "Jira"]
+}

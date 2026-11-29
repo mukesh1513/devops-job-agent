@@ -1,0 +1,18 @@
+# Local data and generated files
+data/*.db
+data/*.db-*
+output/
+.env
+
+# Private profile (contains phone/email). Keep public.json in git instead.
+profile/profile.json
+profile/answers.json
+
+# Browser automation session
+.browser-profile/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

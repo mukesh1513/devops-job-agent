@@ -1,0 +1,17 @@
+# Temporary resume text extracted from the PDF. Keep the PDF private.
+resume_extracted.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Scraper artifacts (code stays, generated data does not)
+job-scraper/output/
+job-scraper/__pycache__/
+
+# OS noise
+Thumbs.db
+desktop.ini
+.DS_Store

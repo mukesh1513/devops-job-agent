@@ -1,0 +1,135 @@
+{
+  "_comment": "Each company maps to a scraper strategy. strategies: workday, greenhouse, amazon, eightfold, html. For 'html', you can optionally add a jobsUrl for the job listing page.",
+  "companies": [
+    {
+      "name": "Google",
+      "category": "Product",
+      "strategy": "html",
+      "mode": "google",
+      "jobsUrl": "https://careers.google.com/jobs/results?distance=50&employment_type=FULL_TIME&hl=en_US&jlo=eng&q=%22software%20engineer%22"
+    },
+    {
+      "name": "Amazon",
+      "category": "Product",
+      "strategy": "amazon",
+      "jobsUrl": "https://www.amazon.jobs/en/search.json?base_query=&country%5B%5D=IND"
+    },
+    {
+      "name": "Adobe",
+      "category": "Product",
+      "strategy": "workday",
+      "host": "adobe.wd5.myworkdayjobs.com",
+      "tenant": "adobe",
+      "site": "external_experienced"
+    },
+    {
+      "name": "Salesforce",
+      "category": "Product",
+      "strategy": "workday",
+      "host": "salesforce.wd12.myworkdayjobs.com",
+      "tenant": "salesforce",
+      "site": "External_Career_site"
+    },
+    {
+      "name": "NVIDIA",
+      "category": "Product",
+      "strategy": "workday",
+      "host": "nvidia.wd5.myworkdayjobs.com",
+      "tenant": "nvidia",
+      "site": "NVIDIAExternalCareerSite"
+    },
+    {
+      "name": "Netflix",
+      "category": "Product",
+      "strategy": "eightfold",
+      "jobsUrl": "https://explore.jobs.netflix.net/careers/search?query=&limit=100"
+    },
+    {
+      "name": "Airbnb",
+      "category": "Product",
+      "strategy": "greenhouse",
+      "boardToken": "airbnb"
+    },
+    {
+      "name": "Apple",
+      "category": "Product",
+      "strategy": "html",
+      "mode": "apple",
+      "jobsUrl": "https://jobs.apple.com/en-us/search?search=software+engineer"
+    },
+    {
+      "name": "Meta",
+      "category": "Product",
+      "strategy": "html",
+      "jobsUrl": "https://www.metacareers.com/jobs/?q=software&offices%5B0%5D=India"
+    },
+    {
+      "name": "Uber",
+      "category": "Product",
+      "strategy": "html",
+      "jobsUrl": "https://www.uber.com/global/en/careers/list/"
+    },
+    {
+      "name": "Accenture",
+      "category": "Service",
+      "strategy": "workday",
+      "host": "accenture.wd103.myworkdayjobs.com",
+      "tenant": "accenture",
+      "site": "AccentureCareers"
+    },
+    {
+      "name": "IBM",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://careers.ibm.com/en_US/careers"
+    },
+    {
+      "name": "TCS",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://ibegin.tcs.com/iBegin/jobs/search?j=software+engineer"
+    },
+    {
+      "name": "Infosys",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://career.infosys.com/infosys-careers-search/jobsearch"
+    },
+    {
+      "name": "Wipro",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://careers.wipro.com/"
+    },
+    {
+      "name": "HCL",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://www.hcltech.com/careers"
+    },
+    {
+      "name": "Cognizant",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://careers.cognizant.com/global/en/c/jobs"
+    },
+    {
+      "name": "Capgemini",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://www.capgemini.com/careers/"
+    },
+    {
+      "name": "Tech Mahindra",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://careers.techmahindra.com/"
+    },
+    {
+      "name": "Deloitte",
+      "category": "Service",
+      "strategy": "html",
+      "jobsUrl": "https://www.deloitte.com/global/en/careers.html"
+    }
+  ]
+}

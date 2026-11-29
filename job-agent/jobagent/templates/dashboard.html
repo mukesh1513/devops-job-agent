@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Hunt Dashboard - {{ name }}</title>
+<style>
+  :root{
+    --bg:#0a1120; --bg2:#0e1729; --panel:#121d31; --panel2:#16233a;
+    --text:#e8eef8; --muted:#8fa2bd; --line:#22324d; --accent:#4da3ff;
+    --green:#35d07f; --amber:#ffb84d; --red:#ff6b6b; --purple:#a78bfa;
+    --shadow:0 18px 40px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1100px 600px at 12% -8%, #15305a 0%, transparent 55%),
+               radial-gradient(900px 500px at 100% 0%, #1b2347 0%, transparent 45%),
+               var(--bg);
+    color:var(--text); min-height:100vh;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:30px;margin:6px 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13px}
+  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(18,29,49,.75);padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
+  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kpi .value{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+  .kpi .hint{font-size:11px;color:var(--muted);margin-top:2px}
+  .panel{background:linear-gradient(180deg,rgba(18,29,49,.92),rgba(14,23,41,.92));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:14px 0}
+  .panel h2{font-size:13px;margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input,select,button{font:inherit}
+  .controls input[type=text],.controls select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;outline:none}
+  .controls input[type=text]{flex:1 1 260px;min-width:220px}
+  .controls input[type=range]{accent-color:var(--accent);width:150px}
+  .controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .count{font-size:12px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .job{background:linear-gradient(180deg,rgba(22,35,58,.95),rgba(15,24,41,.95));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+  .job:hover{border-color:#35507a;transform:translateY(-1px)}
+  .job-top{display:flex;gap:12px;align-items:flex-start}
+  .score{min-width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;border:1px solid var(--line);background:var(--bg2)}
+  .score.high{color:var(--green);border-color:rgba(53,208,127,.35);background:rgba(53,208,127,.08)}
+  .score.mid{color:var(--amber);border-color:rgba(255,184,77,.35);background:rgba(255,184,77,.08)}
+  .score.low{color:var(--red);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.07)}
+  .job h3{font-size:15px;margin:0 0 3px;line-height:1.3}
+  .company{font-size:12.5px;color:var(--text);opacity:.92}
+  .loc{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .status{margin-left:auto;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .status.applied{color:var(--accent);border-color:rgba(77,163,255,.4);background:rgba(77,163,255,.08)}
+  .status.interview,.status.offer{color:var(--green);border-color:rgba(53,208,127,.4);background:rgba(53,208,127,.08)}
+  .status.rejected{color:var(--red);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.07)}
+  .status.shortlisted{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:rgba(10,17,32,.5)}
+  .reasons{margin:0;padding-left:16px;font-size:12px;color:#c8d5e8;line-height:1.45}
+  .reasons li{margin:2px 0}
+  .gaps{font-size:11.5px;color:var(--amber);background:rgba(255,184,77,.06);border:1px solid rgba(255,184,77,.18);border-radius:10px;padding:7px 9px}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:9px;font-size:12px;cursor:pointer}
+  .btn.primary{background:linear-gradient(180deg,#2f7ddb,#235fae);border-color:#3f8fe8;color:white;font-weight:600}
+  .btn:hover{filter:brightness(1.08)}
+  .pack{font-size:11px;color:var(--green)}
+  .copy{font-size:11px;color:var(--muted)}
+  .links{display:flex;gap:8px;flex-wrap:wrap}
+  .link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);padding:8px 11px;border-radius:10px;font-size:12px;color:var(--text)}
+  .link:hover{border-color:#3f6ea8;text-decoration:none}
+  .funnel{display:grid;gap:8px}
+  .frow{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+  .bar{height:8px;border-radius:999px;background:#0b1424;overflow:hidden;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#2f7ddb,#4da3ff)}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .step{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,17,32,.35)}
+  .step b{display:block;font-size:12px;margin-bottom:4px}
+  .step code{font-size:11px;color:#9fd0ff;word-break:break-all}
+  .step p{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+  footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.6}
+  .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+  @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Job hunt dashboard</div>
+      <h1>{{ name }}</h1>
+      <div class="sub">{{ headline }}</div>
+      <div class="sub">{{ location }}{% if target_salary %} &nbsp;|&nbsp; Target: {{ target_salary }}{% endif %}</div>
+    </div>
+    <div class="badge"><span class="dot"></span> Updated {{ generated_at }}</div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <h2>Pipeline funnel</h2>
+    <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Find a role</h2>
+    <div class="controls">
+      <input id="q" type="text" placeholder="Search title, company, or location...">
+      <label>Min score <input id="minScore" type="range" min="0" max="100" value="0" step="5"><span id="minScoreVal">0</span></label>
+      <select id="status">
+        <option value="">All statuses</option>
+        <option value="new">New</option>
+        <option value="shortlisted">Shortlisted</option>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+        <option value="rejected">Rejected</option>
+        <option value="skipped">Skipped</option>
+      </select>
+      <select id="source"><option value="">All sources</option>{% for s in sources %}<option value="{{ s }}">{{ s }}</option>{% endfor %}</select>
+      <select id="sort">
+        <option value="score">Sort: best match</option>
+        <option value="posted">Sort: newest</option>
+        <option value="company">Sort: company</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <main class="grid" id="jobs"></main>
+
+  <section class="panel">
+    <h2>Search directly (login-safe)</h2>
+    <div class="links" id="links"></div>
+    <p class="sub" style="margin:10px 0 0;font-size:11.5px">LinkedIn and Naukri block automated scraping. These links open real searches you can apply through manually or with the assisted-apply agent.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Daily workflow</h2>
+    <div class="steps">
+      <div class="step"><b>1. Refresh jobs</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrapes, scores, tailors resumes, and rebuilds this dashboard.</p></div>
+      <div class="step"><b>2. Review matches</b><code>python run.py list --min-score 60</code><p>Open the pack for the top roles and check the gaps.</p></div>
+      <div class="step"><b>3. Apply</b><code>python run.py apply --job ID</code><p>Opens the posting and prefills known fields. You review and submit.</p></div>
+      <div class="step"><b>4. Track</b><code>python run.py mark ID applied</code><p>Sets a 7-day follow-up reminder and updates the funnel.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Static dashboard - no server, no database, no hosting bill. Deploy this folder to GitHub Pages, Cloudflare Pages, or Netlify.<br>
+    Contact details and resume files stay local and are intentionally not included here.
+  </footer>
+</div>
+
+<script>
+const JOBS = {{ jobs_json|safe }};
+const LINKS = {{ links_json|safe }};
+const STATS = {{ stats_json|safe }};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function scoreClass(s){ return s >= 75 ? "high" : s >= 55 ? "mid" : "low"; }
+function statusClass(s){ return ["applied","interview","offer","rejected","shortlisted"].includes(s) ? s : ""; }
+
+function renderKpis(){
+  const items = [
+    ["Jobs tracked", STATS.total_jobs, "all sources"],
+    ["Strong matches", STATS.high_matches, "score 70+"],
+    ["Avg match", STATS.avg_score, "out of 100"],
+    ["Applications", STATS.applied, "submitted"],
+    ["Interviews", STATS.interviews, "incl. offers"],
+    ["Response rate", STATS.applied ? Math.round(100*STATS.interviews/STATS.applied)+"%" : "0%", "interviews / applied"],
+  ];
+  $("kpis").innerHTML = items.map(([label,value,hint]) => `
+    <div class="kpi"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="hint">${esc(hint)}</div></div>
+  `).join("");
+}
+
+function renderFunnel(){
+  const order = ["new","shortlisted","applied","interview","offer","rejected","skipped"];
+  const counts = STATS.status_counts || {};
+  const max = Math.max(1, ...order.map(s => counts[s] || 0));
+  $("funnel").innerHTML = order.map(s => `
+    <div class="frow"><span>${esc(s)}</span><span class="bar"><i style="width:${Math.round(100*(counts[s]||0)/max)}%"></i></span><span>${counts[s]||0}</span></div>
+  `).join("");
+}
+
+function renderLinks(){
+  $("links").innerHTML = LINKS.map(l => `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join("");
+}
+
+function jobCard(j){
+  const reasons = (j.reasons || []).slice(0,3).map(r => `<li>${esc(r)}</li>`).join("");
+  const gaps = (j.missing || []).length ? `<div class="gaps">Gaps: ${esc(j.missing.slice(0,5).join(", "))}</div>` : "";
+  const salary = j.salary ? `<span class="pill">${esc(j.salary)}</span>` : "";
+  const posted = j.posted_date ? `<span class="pill">Posted ${esc(j.posted_date)}</span>` : "";
+  const cmd = `python run.py mark ${j.id} applied`;
+  return `
+  <article class="job">
+    <div class="job-top">
+      <div class="score ${scoreClass(j.score)}">${esc(j.score)}</div>
+      <div style="min-width:0">
+        <h3>${esc(j.title)}</h3>
+        <div class="company">${esc(j.company)}</div>
+        <div class="loc">${esc(j.location || "Location not listed")}</div>
+      </div>
+      <span class="status ${statusClass(j.status)}">${esc(j.status)}</span>
+    </div>
+    <div class="meta">
+      <span class="pill">${esc(j.source)}</span>
+      ${posted}${salary}
+      ${j.has_pack ? '<span class="pill" style="color:var(--green);border-color:rgba(53,208,127,.3)">Pack ready</span>' : ""}
+    </div>
+    <ul class="reasons">${reasons}</ul>
+    ${gaps}
+    <div class="actions">
+      <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting ↗</a>
+      <button class="btn" data-cmd="${esc(cmd)}">Copy track command</button>
+      <span class="copy">#${esc(j.id)}</span>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const min = Number($("minScore").value);
+  const status = $("status").value;
+  const source = $("source").value;
+  const sort = $("sort").value;
+
+  let rows = JOBS.filter(j =>
+    j.score >= min &&
+    (!status || j.status === status) &&
+    (!source || j.source === source) &&
+    (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q))
+  );
+
+  if (sort === "posted") rows.sort((a,b) => String(b.posted_date).localeCompare(String(a.posted_date)));
+  else if (sort === "company") rows.sort((a,b) => String(a.company).localeCompare(String(b.company)));
+  else rows.sort((a,b) => b.score - a.score);
+
+  $("count").textContent = `${rows.length} of ${JOBS.length} jobs`;
+  $("jobs").innerHTML = rows.length ? rows.map(jobCard).join("") : `<div class="empty">No jobs match these filters. Run the pipeline or widen the score range.</div>`;
+
+  document.querySelectorAll("[data-cmd]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy track command", 1200); }
+      catch { btn.textContent = btn.dataset.cmd; }
+    });
+  });
+}
+
+["q","minScore","status","source","sort"].forEach(id => {
+  const el = $(id);
+  el.addEventListener("input", () => { if(id==="minScore") $("minScoreVal").textContent = el.value; render(); });
+  el.addEventListener("change", render);
+});
+
+renderKpis(); renderFunnel(); renderLinks(); render();
+</script>
+</body>
+</html>

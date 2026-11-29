@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Hunt Dashboard - Mukeshkannan M</title>
+<style>
+  :root{
+    --bg:#0a1120; --bg2:#0e1729; --panel:#121d31; --panel2:#16233a;
+    --text:#e8eef8; --muted:#8fa2bd; --line:#22324d; --accent:#4da3ff;
+    --green:#35d07f; --amber:#ffb84d; --red:#ff6b6b; --purple:#a78bfa;
+    --shadow:0 18px 40px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1100px 600px at 12% -8%, #15305a 0%, transparent 55%),
+               radial-gradient(900px 500px at 100% 0%, #1b2347 0%, transparent 45%),
+               var(--bg);
+    color:var(--text); min-height:100vh;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  h1{font-size:30px;margin:6px 0 4px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13px}
+  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(18,29,49,.75);padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
+  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
+  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .kpi .value{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
+  .kpi .hint{font-size:11px;color:var(--muted);margin-top:2px}
+  .panel{background:linear-gradient(180deg,rgba(18,29,49,.92),rgba(14,23,41,.92));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:14px 0}
+  .panel h2{font-size:13px;margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input,select,button{font:inherit}
+  .controls input[type=text],.controls select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;outline:none}
+  .controls input[type=text]{flex:1 1 260px;min-width:220px}
+  .controls input[type=range]{accent-color:var(--accent);width:150px}
+  .controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+  .count{font-size:12px;color:var(--muted);margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .job{background:linear-gradient(180deg,rgba(22,35,58,.95),rgba(15,24,41,.95));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+  .job:hover{border-color:#35507a;transform:translateY(-1px)}
+  .job-top{display:flex;gap:12px;align-items:flex-start}
+  .score{min-width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;border:1px solid var(--line);background:var(--bg2)}
+  .score.high{color:var(--green);border-color:rgba(53,208,127,.35);background:rgba(53,208,127,.08)}
+  .score.mid{color:var(--amber);border-color:rgba(255,184,77,.35);background:rgba(255,184,77,.08)}
+  .score.low{color:var(--red);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.07)}
+  .job h3{font-size:15px;margin:0 0 3px;line-height:1.3}
+  .company{font-size:12.5px;color:var(--text);opacity:.92}
+  .loc{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .status{margin-left:auto;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .status.applied{color:var(--accent);border-color:rgba(77,163,255,.4);background:rgba(77,163,255,.08)}
+  .status.interview,.status.offer{color:var(--green);border-color:rgba(53,208,127,.4);background:rgba(53,208,127,.08)}
+  .status.rejected{color:var(--red);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.07)}
+  .status.shortlisted{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
+  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:rgba(10,17,32,.5)}
+  .reasons{margin:0;padding-left:16px;font-size:12px;color:#c8d5e8;line-height:1.45}
+  .reasons li{margin:2px 0}
+  .gaps{font-size:11.5px;color:var(--amber);background:rgba(255,184,77,.06);border:1px solid rgba(255,184,77,.18);border-radius:10px;padding:7px 9px}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:9px;font-size:12px;cursor:pointer}
+  .btn.primary{background:linear-gradient(180deg,#2f7ddb,#235fae);border-color:#3f8fe8;color:white;font-weight:600}
+  .btn:hover{filter:brightness(1.08)}
+  .pack{font-size:11px;color:var(--green)}
+  .copy{font-size:11px;color:var(--muted)}
+  .links{display:flex;gap:8px;flex-wrap:wrap}
+  .link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);padding:8px 11px;border-radius:10px;font-size:12px;color:var(--text)}
+  .link:hover{border-color:#3f6ea8;text-decoration:none}
+  .funnel{display:grid;gap:8px}
+  .frow{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
+  .bar{height:8px;border-radius:999px;background:#0b1424;overflow:hidden;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#2f7ddb,#4da3ff)}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .step{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,17,32,.35)}
+  .step b{display:block;font-size:12px;margin-bottom:4px}
+  .step code{font-size:11px;color:#9fd0ff;word-break:break-all}
+  .step p{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
+  footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.6}
+  .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
+  @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Job hunt dashboard</div>
+      <h1>Mukeshkannan M</h1>
+      <div class="sub">DevOps Engineer | Azure | Kubernetes (AKS) | Terraform | CI/CD</div>
+      <div class="sub">Thuraiyur, Trichy, Tamil Nadu, India &nbsp;|&nbsp; Target: 7.5 - 8.0 LPA</div>
+    </div>
+    <div class="badge"><span class="dot"></span> Updated 29 Nov 2026, 09:24 PM</div>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <h2>Pipeline funnel</h2>
+    <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Find a role</h2>
+    <div class="controls">
+      <input id="q" type="text" placeholder="Search title, company, or location...">
+      <label>Min score <input id="minScore" type="range" min="0" max="100" value="0" step="5"><span id="minScoreVal">0</span></label>
+      <select id="status">
+        <option value="">All statuses</option>
+        <option value="new">New</option>
+        <option value="shortlisted">Shortlisted</option>
+        <option value="applied">Applied</option>
+        <option value="interview">Interview</option>
+        <option value="offer">Offer</option>
+        <option value="rejected">Rejected</option>
+        <option value="skipped">Skipped</option>
+      </select>
+      <select id="source"><option value="">All sources</option><option value="ashby:supabase">ashby:supabase</option><option value="cutshort">cutshort</option><option value="greenhouse:okta">greenhouse:okta</option><option value="jobicy">jobicy</option><option value="workday:accenture">workday:accenture</option><option value="workday:cisco">workday:cisco</option><option value="workday:nvidia">workday:nvidia</option></select>
+      <select id="sort">
+        <option value="score">Sort: best match</option>
+        <option value="posted">Sort: newest</option>
+        <option value="company">Sort: company</option>
+      </select>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+
+  <main class="grid" id="jobs"></main>
+
+  <section class="panel">
+    <h2>Search directly (login-safe)</h2>
+    <div class="links" id="links"></div>
+    <p class="sub" style="margin:10px 0 0;font-size:11.5px">LinkedIn and Naukri block automated scraping. These links open real searches you can apply through manually or with the assisted-apply agent.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Daily workflow</h2>
+    <div class="steps">
+      <div class="step"><b>1. Refresh jobs</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrapes, scores, tailors resumes, and rebuilds this dashboard.</p></div>
+      <div class="step"><b>2. Review matches</b><code>python run.py list --min-score 60</code><p>Open the pack for the top roles and check the gaps.</p></div>
+      <div class="step"><b>3. Apply</b><code>python run.py apply --job ID</code><p>Opens the posting and prefills known fields. You review and submit.</p></div>
+      <div class="step"><b>4. Track</b><code>python run.py mark ID applied</code><p>Sets a 7-day follow-up reminder and updates the funnel.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Static dashboard - no server, no database, no hosting bill. Deploy this folder to GitHub Pages, Cloudflare Pages, or Netlify.<br>
+    Contact details and resume files stay local and are intentionally not included here.
+  </footer>
+</div>
+
+<script>
+const JOBS = [{"id": 22, "company": "Gemba Concepts", "title": "Devops Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Gemba-Concepts-0DNrBkap", "source": "cutshort", "posted_date": "2026-11-19", "score": 95, "status": "shortlisted", "reasons": ["Title match: Devops Engineer", "15 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python", "Early-career range (1+ yrs)", "Preferred location: Bengaluru (Bangalore)", "Posted 10d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Istio", "Service Mesh"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 27, "company": "RockED", "title": "DevOps & AI Infrastructure Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/DevOps-AI-Infrastructure-Engineer-Bengaluru-Bangalore-RockED-lKwbOsFF", "source": "cutshort", "posted_date": "2026-11-13", "score": 94, "status": "shortlisted", "reasons": ["Title match: DevOps & AI Infrastructure Engineer", "12 core skills matched: azure, kubernetes, docker, terraform, ci/cd, cicd, python, git", "Experience fit (3-5 yrs)", "Preferred location: Bengaluru (Bangalore)", "Posted 16d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "FinOps", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 28, "company": "VY SYSTEMS PRIVATE LIMITED", "title": "Devops Engineer", "location": "Mumbai", "url": "https://cutshort.io/job/Devops-Engineer-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-uyt4kl1J", "source": "cutshort", "posted_date": "2026-11-12", "score": 90, "status": "shortlisted", "reasons": ["Title match: Devops Engineer", "12 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python", "Experience level not specified", "Preferred location: Mumbai", "Posted 17d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 32, "company": "Euphoric Thought Technologies", "title": "Devops Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Euphoric-Thought-Technologies-HJfkzE4I", "source": "cutshort", "posted_date": "2026-11-09", "score": 88, "status": "shortlisted", "reasons": ["Title match: Devops Engineer", "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, linux, ansible", "Experience level not specified", "Preferred location: Bengaluru (Bangalore)", "Posted 20d ago"], "missing": ["Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 26, "company": "VY SYSTEMS PRIVATE LIMITED", "title": "SRE DevOps", "location": "Mumbai", "url": "https://cutshort.io/job/SRE-DevOps-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-nuUJkCg1", "source": "cutshort", "posted_date": "2026-11-14", "score": 87, "status": "shortlisted", "reasons": ["Title match: SRE DevOps", "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, git, github", "Experience level not specified", "Preferred location: Mumbai", "Posted 15d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 29, "company": "Taxmann", "title": "AWS DevOps Engineer", "location": "Delhi", "url": "https://cutshort.io/job/AWS-DevOps-Engineer-Delhi-taxmann-publications-gIClNa2P", "source": "cutshort", "posted_date": "2026-11-12", "score": 86, "status": "shortlisted", "reasons": ["Title match: AWS DevOps Engineer", "17 core skills matched: azure, kubernetes, aks, docker, terraform, azure pipelines, ci/cd, cicd", "Experience fit (4-6 yrs)", "Location: Delhi", "Posted 17d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 1, "company": "Okta", "title": "Senior Site Reliability Engineer - Kubernetes & AWS", "location": "Bengaluru", "url": "https://www.okta.com/company/careers/opportunity/8255907?gh_jid=8255907", "source": "greenhouse:okta", "posted_date": "2026-11-24", "score": 85, "status": "shortlisted", "reasons": ["Title match: Senior Site Reliability Engineer - Kubernetes & AWS", "11 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, linux, ansible", "Senior title - possible stretch", "Preferred location: Bengaluru", "Posted 5d ago"], "missing": ["Helm", "ArgoCD", "GitOps", "Prometheus", "Grafana", "Vault"], "salary": "", "employment_type": "Full-time", "has_pack": true, "applied_at": null}, {"id": 23, "company": "VY SYSTEMS PRIVATE LIMITED", "title": "GCP Devops", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/GCP-Devops-Bengaluru-Bangalore-VY-SYSTEMS-PRIVATE-LIMITED-wthLlFO1", "source": "cutshort", "posted_date": "2026-11-18", "score": 81, "status": "shortlisted", "reasons": ["Title match: GCP Devops", "10 core skills matched: azure, kubernetes, docker, terraform, ci/cd, cicd, git, github", "Senior stretch (7+ yrs required)", "Preferred location: Bengaluru (Bangalore)", "Posted 11d ago"], "missing": ["GitHub Actions", "Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null}, {"id": 31, "company": "TeleApps", "title": "DevOps Engineer", "location": "Chennai", "url": "https://cutshort.io/job/DevOps-Engineer-Chennai-TeleApps-yQgkWYHG", "source": "cutshort", "posted_date": "2026-11-10", "score": 77, "status": "new", "reasons": ["Title match: DevOps Engineer", "7 core skills matched: azure, ci/cd, cicd, linux, ansible, gcp, aws", "Slight stretch (5+ yrs required)", "Preferred location: Chennai", "Posted 19d ago"], "missing": ["Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null}, {"id": 30, "company": "Improving", "title": "Cloud Engineer (Remote)", "location": "", "url": "https://cutshort.io/job/Cloud-Engineer-Improving-7k4CzZwb", "source": "cutshort", "posted_date": "2026-11-11", "score": 74, "status": "new", "reasons": ["Title match: Cloud Engineer (Remote)", "13 core skills matched: azure, terraform, azure pipelines, ci/cd, cicd, python, git, github", "Slight stretch (5+ yrs required)", "Location not listed", "Posted 18d ago"], "missing": ["GitHub Actions", "RAG", "MCP", "Databricks", "Vault"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null}, {"id": 24, "company": "Neuvamacro Technology Pvt Ltd", "title": "DevOps / Integration Engineer (Remote)", "location": "", "url": "https://cutshort.io/job/DevOps-Integration-Engineer-Neuvamacro-Technology-Pvt-Ltd-wL9RgWlH", "source": "cutshort", "posted_date": "2026-11-17", "score": 73, "status": "new", "reasons": ["Title match: DevOps / Integration Engineer (Remote)", "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, git, github", "Senior stretch (8+ yrs required)", "Location not listed", "Posted 12d ago"], "missing": ["GitHub Actions", "Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null}, {"id": 5, "company": "Cisco", "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineer--Backend--Python--Docker--Kubernetes---3-6-Years-_2031321", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 69, "status": "new", "reasons": ["Title match: Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)", "3 core skills matched: kubernetes, docker, python", "Experience fit (3-6 yrs)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 14, "company": "Canonical", "title": "Senior Site Reliability / Gitops Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer", "source": "jobicy", "posted_date": "2026-11-25", "score": 69, "status": "new", "reasons": ["Title match: Senior Site Reliability / Gitops Engineer", "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu", "Senior title - possible stretch", "Location: Anywhere", "Posted 4d ago"], "missing": ["GitOps", "Prometheus", "Grafana"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null}, {"id": 12, "company": "Canonical", "title": "Site Reliability / Gitops Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149553-site-reliability-gitops-engineer", "source": "jobicy", "posted_date": "2026-11-25", "score": 69, "status": "new", "reasons": ["Title match: Site Reliability / Gitops Engineer", "6 core skills matched: docker, ci/cd, cicd, python, linux, ubuntu", "Experience level not specified", "Location: Anywhere", "Posted 4d ago"], "missing": ["GitOps", "Prometheus", "Grafana"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null}, {"id": 4, "company": "Cisco", "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineer---Backend--Python--Docker--Kubernetes--6-8-Years-_2031328", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 63, "status": "new", "reasons": ["Title match: Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)", "3 core skills matched: kubernetes, docker, python", "Slight stretch (6+ yrs required)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 13, "company": "Canonical", "title": "Site Reliability Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149547-site-reliability-engineer", "source": "jobicy", "posted_date": "2026-11-25", "score": 63, "status": "new", "reasons": ["Title match: Site Reliability Engineer", "4 core skills matched: kubernetes, python, linux, ubuntu", "Experience level not specified", "Location: Anywhere", "Posted 4d ago"], "missing": ["Kafka"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null}, {"id": 19, "company": "Cutshort Lightning", "title": "Cloud Platform Engineer(GCP)", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Cloud-Platform-Engineer-GCP-Bengaluru-Bangalore-Cutshort-Lightning-Q68QoYgc", "source": "cutshort", "posted_date": "2026-11-20", "score": 62, "status": "new", "reasons": ["Title match: Cloud Platform Engineer(GCP)", "5 core skills matched: terraform, ci/cd, cicd, git, gcp", "Senior stretch (8+ yrs required)", "Preferred location: Bengaluru (Bangalore)", "Posted 9d ago"], "missing": [], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null}, {"id": 33, "company": "Accenture", "title": "Data Platform Engineer", "location": "ATCI-5908774-S2077336, Pune", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336", "source": "workday:accenture", "posted_date": "2026-11-27", "score": 61, "status": "new", "reasons": ["Title match: Data Platform Engineer", "Experience level not specified", "Preferred location: ATCI-5908774-S2077336, Pune", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 6, "company": "Cisco", "title": "Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Site-Reliability-Engineer---Devops--AWS--Python-GO----8-to-10-years_2028704", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 61, "status": "new", "reasons": ["Title match: Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years", "2 core skills matched: python, aws", "Senior stretch (8+ yrs required)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 11, "company": "Canonical", "title": "Senior Site Reliability Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149557-senior-site-reliability-engineer-5", "source": "jobicy", "posted_date": "2026-11-25", "score": 59, "status": "new", "reasons": ["Title match: Senior Site Reliability Engineer", "4 core skills matched: kubernetes, python, linux, ubuntu", "Senior title - possible stretch", "Location: Anywhere", "Posted 4d ago"], "missing": [], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null}, {"id": 34, "company": "Accenture", "title": "Cloud Platform Engineer", "location": "ATCI-5769704-S2068895, Bengaluru", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1", "source": "workday:accenture", "posted_date": "2026-11-23", "score": 59, "status": "new", "reasons": ["Title match: Cloud Platform Engineer", "Experience level not specified", "Preferred location: ATCI-5769704-S2068895, Bengaluru", "Posted 6d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 17, "company": "NVIDIA", "title": "Senior DevOps Engineer", "location": "India, Remote", "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109", "source": "workday:nvidia", "posted_date": "2026-11-23", "score": 59, "status": "new", "reasons": ["Title match: Senior DevOps Engineer", "Senior title - possible stretch", "India-based: India, Remote", "Posted 6d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 3, "company": "Cisco", "title": "Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineering-Technical-Leader--Backend--Python--Docker--Kubernetes--8--Years-_2031322", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 56, "status": "new", "reasons": ["Title match: Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)", "3 core skills matched: kubernetes, docker, python", "Senior stretch (8+ yrs required)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 10, "company": "Supabase", "title": "Platform Engineer - Compute Capacity", "location": "Anywhere", "url": "https://jobicy.com/jobs/156946-platform-engineer-compute-capacity", "source": "jobicy", "posted_date": "2026-11-25", "score": 56, "status": "new", "reasons": ["Title match: Platform Engineer - Compute Capacity", "3 core skills matched: terraform, python, aws", "Slight stretch (5+ yrs required)", "Location: Anywhere", "Posted 4d ago"], "missing": ["Prometheus", "Grafana", "Pulumi"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null}, {"id": 20, "company": "Accenture", "title": "DevOps Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/DevOps-Engineer_ATCI-5547530-S2021541", "source": "workday:accenture", "posted_date": "2026-11-20", "score": 55, "status": "new", "reasons": ["Title match: DevOps Engineer", "Experience level not specified", "Location not listed", "Posted 9d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 7, "company": "Accenture", "title": "Data Platform Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336", "source": "workday:accenture", "posted_date": "2026-11-27", "score": 54, "status": "new", "reasons": ["Title match: Data Platform Engineer", "Experience level not specified", "Location not listed", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 21, "company": "Supabase", "title": "Storage Platform Engineer", "location": "Remote, Global", "url": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e", "source": "ashby:supabase", "posted_date": "2026-11-19", "score": 53, "status": "new", "reasons": ["Title match: Storage Platform Engineer", "3 core skills matched: kubernetes, linux, aws", "Senior stretch (7+ yrs required)", "Remote-friendly: Remote, Global", "Posted 10d ago"], "missing": [], "salary": "", "employment_type": "FullTime", "has_pack": false, "applied_at": null}, {"id": 9, "company": "Accenture", "title": "Kubernetes/OpenShift Administrator", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Oslo/Kubernetes-OpenShift-Administrator_R00368019", "source": "workday:accenture", "posted_date": "2026-11-26", "score": 52, "status": "new", "reasons": ["Title match: Kubernetes/OpenShift Administrator", "1 core skills matched: kubernetes", "Experience level not specified", "Location not listed", "Posted 3d ago"], "missing": ["OpenShift"], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 18, "company": "Accenture", "title": "Cloud Platform Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1", "source": "workday:accenture", "posted_date": "2026-11-23", "score": 52, "status": "new", "reasons": ["Title match: Cloud Platform Engineer", "Experience level not specified", "Location not listed", "Posted 6d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 15, "company": "Accenture", "title": "Senior Linux Cloud Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Sofia/Senior-Linux-Cloud-Engineer_R00374501", "source": "workday:accenture", "posted_date": "2026-11-25", "score": 49, "status": "new", "reasons": ["Title match: Senior Linux Cloud Engineer", "1 core skills matched: linux", "Senior title - possible stretch", "Location not listed", "Posted 4d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 25, "company": "Accenture", "title": "Cloud Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Canberra-65-Canberra-Avenue-Bldg/Cloud-Engineer_R00371526", "source": "workday:accenture", "posted_date": "2026-11-16", "score": 48, "status": "new", "reasons": ["Title match: Cloud Engineer", "Experience level not specified", "Location not listed", "Posted 13d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}, {"id": 16, "company": "Accenture", "title": "Senior Cloud Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Athens/Senior-Cloud-Engineer_R00347961", "source": "workday:accenture", "posted_date": "2026-11-24", "score": 46, "status": "new", "reasons": ["Title match: Senior Cloud Engineer", "Senior title - possible stretch", "Location not listed", "Posted 5d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null}];
+const LINKS = [{"name": "LinkedIn", "url": "https://www.linkedin.com/jobs/search/?keywords=DevOps%20Engineer&location=India&f_TPR=r604800&f_E=3%2C4"}, {"name": "Naukri", "url": "https://www.naukri.com/devops-engineer-jobs-in-india?experience=3"}, {"name": "Foundit", "url": "https://www.foundit.in/srp/results?query=devops%20engineer&locations=India"}, {"name": "Instahyre", "url": "https://www.instahyre.com/search-jobs/?q=devops"}, {"name": "Indeed", "url": "https://in.indeed.com/jobs?q=devops+engineer&l=India&fromage=7"}, {"name": "Wellfound", "url": "https://wellfound.com/role/r/devops-engineer"}, {"name": "Cutshort", "url": "https://cutshort.io/jobs/devops-jobs"}, {"name": "Google Jobs", "url": "https://www.google.com/search?q=devops+engineer+jobs+in+india&ibp=htl;jobs"}, {"name": "YC Startup Jobs", "url": "https://www.workatastartup.com/jobs?role=devops"}];
+const STATS = {"total_jobs": 32, "high_matches": 11, "avg_score": 67.0, "applied": 0, "interviews": 0, "status_counts": {"new": 24, "shortlisted": 8, "applied": 0, "interview": 0, "offer": 0, "rejected": 0, "skipped": 0}};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function scoreClass(s){ return s >= 75 ? "high" : s >= 55 ? "mid" : "low"; }
+function statusClass(s){ return ["applied","interview","offer","rejected","shortlisted"].includes(s) ? s : ""; }
+
+function renderKpis(){
+  const items = [
+    ["Jobs tracked", STATS.total_jobs, "all sources"],
+    ["Strong matches", STATS.high_matches, "score 70+"],
+    ["Avg match", STATS.avg_score, "out of 100"],
+    ["Applications", STATS.applied, "submitted"],
+    ["Interviews", STATS.interviews, "incl. offers"],
+    ["Response rate", STATS.applied ? Math.round(100*STATS.interviews/STATS.applied)+"%" : "0%", "interviews / applied"],
+  ];
+  $("kpis").innerHTML = items.map(([label,value,hint]) => `
+    <div class="kpi"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="hint">${esc(hint)}</div></div>
+  `).join("");
+}
+
+function renderFunnel(){
+  const order = ["new","shortlisted","applied","interview","offer","rejected","skipped"];
+  const counts = STATS.status_counts || {};
+  const max = Math.max(1, ...order.map(s => counts[s] || 0));
+  $("funnel").innerHTML = order.map(s => `
+    <div class="frow"><span>${esc(s)}</span><span class="bar"><i style="width:${Math.round(100*(counts[s]||0)/max)}%"></i></span><span>${counts[s]||0}</span></div>
+  `).join("");
+}
+
+function renderLinks(){
+  $("links").innerHTML = LINKS.map(l => `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join("");
+}
+
+function jobCard(j){
+  const reasons = (j.reasons || []).slice(0,3).map(r => `<li>${esc(r)}</li>`).join("");
+  const gaps = (j.missing || []).length ? `<div class="gaps">Gaps: ${esc(j.missing.slice(0,5).join(", "))}</div>` : "";
+  const salary = j.salary ? `<span class="pill">${esc(j.salary)}</span>` : "";
+  const posted = j.posted_date ? `<span class="pill">Posted ${esc(j.posted_date)}</span>` : "";
+  const cmd = `python run.py mark ${j.id} applied`;
+  return `
+  <article class="job">
+    <div class="job-top">
+      <div class="score ${scoreClass(j.score)}">${esc(j.score)}</div>
+      <div style="min-width:0">
+        <h3>${esc(j.title)}</h3>
+        <div class="company">${esc(j.company)}</div>
+        <div class="loc">${esc(j.location || "Location not listed")}</div>
+      </div>
+      <span class="status ${statusClass(j.status)}">${esc(j.status)}</span>
+    </div>
+    <div class="meta">
+      <span class="pill">${esc(j.source)}</span>
+      ${posted}${salary}
+      ${j.has_pack ? '<span class="pill" style="color:var(--green);border-color:rgba(53,208,127,.3)">Pack ready</span>' : ""}
+    </div>
+    <ul class="reasons">${reasons}</ul>
+    ${gaps}
+    <div class="actions">
+      <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting ↗</a>
+      <button class="btn" data-cmd="${esc(cmd)}">Copy track command</button>
+      <span class="copy">#${esc(j.id)}</span>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = $("q").value.toLowerCase().trim();
+  const min = Number($("minScore").value);
+  const status = $("status").value;
+  const source = $("source").value;
+  const sort = $("sort").value;
+
+  let rows = JOBS.filter(j =>
+    j.score >= min &&
+    (!status || j.status === status) &&
+    (!source || j.source === source) &&
+    (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q))
+  );
+
+  if (sort === "posted") rows.sort((a,b) => String(b.posted_date).localeCompare(String(a.posted_date)));
+  else if (sort === "company") rows.sort((a,b) => String(a.company).localeCompare(String(b.company)));
+  else rows.sort((a,b) => b.score - a.score);
+
+  $("count").textContent = `${rows.length} of ${JOBS.length} jobs`;
+  $("jobs").innerHTML = rows.length ? rows.map(jobCard).join("") : `<div class="empty">No jobs match these filters. Run the pipeline or widen the score range.</div>`;
+
+  document.querySelectorAll("[data-cmd]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy track command", 1200); }
+      catch { btn.textContent = btn.dataset.cmd; }
+    });
+  });
+}
+
+["q","minScore","status","source","sort"].forEach(id => {
+  const el = $(id);
+  el.addEventListener("input", () => { if(id==="minScore") $("minScoreVal").textContent = el.value; render(); });
+  el.addEventListener("change", render);
+});
+
+renderKpis(); renderFunnel(); renderLinks(); render();
+</script>
+</body>
+</html>
