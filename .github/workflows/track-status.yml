@@ -87,6 +87,7 @@ jobs:
 
       - name: Comment and close issue
         if: steps.apply.outputs.ok == 'true'
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           MESSAGE: ${{ steps.apply.outputs.message }}
