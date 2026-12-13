@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-13T13:22:09",
+  "applications": {
+    "d89fd4652d6706e5958d19c3f749e11072fc022b": {
+      "company": "Gemba Concepts",
+      "title": "Devops Engineer",
+      "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Gemba-Concepts-0DNrBkap",
+      "location": "Bengaluru (Bangalore)",
+      "source": "cutshort",
+      "posted_date": "2026-11-19",
+      "score": 95,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c": {
+      "company": "RockED",
+      "title": "DevOps & AI Infrastructure Engineer",
+      "url": "https://cutshort.io/job/DevOps-AI-Infrastructure-Engineer-Bengaluru-Bangalore-RockED-lKwbOsFF",
+      "location": "Bengaluru (Bangalore)",
+      "source": "cutshort",
+      "posted_date": "2026-11-13",
+      "score": 94,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "9c9ed3c68c4d3694f29c12afe4901751873d06cb": {
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "title": "Devops Engineer",
+      "url": "https://cutshort.io/job/Devops-Engineer-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-uyt4kl1J",
+      "location": "Mumbai",
+      "source": "cutshort",
+      "posted_date": "2026-11-12",
+      "score": 90,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "ae0345af45bf3c2429da25f4d5b9d42e615d6b22": {
+      "company": "Euphoric Thought Technologies",
+      "title": "Devops Engineer",
+      "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Euphoric-Thought-Technologies-HJfkzE4I",
+      "location": "Bengaluru (Bangalore)",
+      "source": "cutshort",
+      "posted_date": "2026-11-09",
+      "score": 88,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "99c94a24a11a1412a163758434af52d6724360e9": {
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "title": "SRE DevOps",
+      "url": "https://cutshort.io/job/SRE-DevOps-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-nuUJkCg1",
+      "location": "Mumbai",
+      "source": "cutshort",
+      "posted_date": "2026-11-14",
+      "score": 87,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc": {
+      "company": "Taxmann",
+      "title": "AWS DevOps Engineer",
+      "url": "https://cutshort.io/job/AWS-DevOps-Engineer-Delhi-taxmann-publications-gIClNa2P",
+      "location": "Delhi",
+      "source": "cutshort",
+      "posted_date": "2026-11-12",
+      "score": 86,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "7fdfdc87d7fe5188a959a493156f8d38d214ffc6": {
+      "company": "Okta",
+      "title": "Senior Site Reliability Engineer - Kubernetes & AWS",
+      "url": "https://www.okta.com/company/careers/opportunity/8255907?gh_jid=8255907",
+      "location": "Bengaluru",
+      "source": "greenhouse:okta",
+      "posted_date": "2026-11-24",
+      "score": 85,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    },
+    "12bcb2a7790c099dbd44f22483bf2c082e52b259": {
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "title": "GCP Devops",
+      "url": "https://cutshort.io/job/GCP-Devops-Bengaluru-Bangalore-VY-SYSTEMS-PRIVATE-LIMITED-wthLlFO1",
+      "location": "Bengaluru (Bangalore)",
+      "source": "cutshort",
+      "posted_date": "2026-11-18",
+      "score": 81,
+      "status": "shortlisted",
+      "updated_at": "2026-12-13T13:22:09",
+      "has_pack": true
+    }
+  }
+}

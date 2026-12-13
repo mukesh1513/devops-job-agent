@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as _dt
 from typing import Any
 
+from .. import snapshot, tracking
 from ..db import DB, STATUSES
 
 
@@ -34,14 +35,27 @@ def list_jobs(
 
 def mark(
     db: DB,
-    job_id: int,
     status: str,
+    job_id: int | None = None,
+    fingerprint: str | None = None,
     notes: str = "",
     follow_up_days: int = 7,
 ) -> None:
-    job = db.get_job(job_id)
+    if job_id is not None:
+        job = db.get_job(job_id)
+    elif fingerprint:
+        job = db.get_job_by_fingerprint(fingerprint)
+        if not job:
+            job = snapshot.find_job(fingerprint)
+    else:
+        raise SystemExit("Provide a job ID or --fingerprint.")
+
     if not job:
-        raise SystemExit(f"Job #{job_id} not found")
+        target = f"#{job_id}" if job_id is not None else f"fingerprint {fingerprint[:12]}..."
+        raise SystemExit(
+            f"Job {target} not found in the local database or the committed baseline. "
+            "Run `python run.py search` first."
+        )
     if status not in STATUSES:
         raise SystemExit(f"Unknown status {status!r}. Use one of: {', '.join(STATUSES)}")
 
@@ -49,10 +63,27 @@ def mark(
     if status == "applied":
         fields["applied_at"] = _dt.datetime.now().isoformat(timespec="seconds")
         fields["follow_up_at"] = (_dt.date.today() + _dt.timedelta(days=follow_up_days)).isoformat()
-    db.set_status(job_id, status, **fields)
-    print(f"#{job_id} {job['company']} - {job['title']} -> {status}")
+
+    if job_id is not None or db.get_job_by_fingerprint(job.get("fingerprint", "")):
+        in_db = True
+        db.set_status(job["id"], status, **fields)
+    else:
+        in_db = False
+
+    tracking.record(
+        job,
+        status,
+        applied_at=fields.get("applied_at"),
+        follow_up_at=fields.get("follow_up_at"),
+        has_pack=bool(job.get("pack_path")),
+    )
+
+    print(f"#{job.get('id') or 'baseline'} {job['company']} - {job['title']} -> {status}")
     if status == "applied":
         print(f"Follow-up reminder set for {fields['follow_up_at']}.")
+    if not in_db:
+        print("Baseline-only job: saved to data/tracking.json.")
+    print("Tracking updated. Run `python run.py sync` to publish it to the dashboard.")
 
 
 def stats(db: DB) -> None:

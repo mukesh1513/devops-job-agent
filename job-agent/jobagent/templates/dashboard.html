@@ -67,6 +67,7 @@
   .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:9px;font-size:12px;cursor:pointer}
   .btn.primary{background:linear-gradient(180deg,#2f7ddb,#235fae);border-color:#3f8fe8;color:white;font-weight:600}
   .btn:hover{filter:brightness(1.08)}
+  .status-select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 9px;font-size:12px;max-width:150px}
   .pack{font-size:11px;color:var(--green)}
   .copy{font-size:11px;color:var(--muted)}
   .links{display:flex;gap:8px;flex-wrap:wrap}
@@ -80,6 +81,7 @@
   .step{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,17,32,.35)}
   .step b{display:block;font-size:12px;margin-bottom:4px}
   .step code{font-size:11px;color:#9fd0ff;word-break:break-all}
+  code{font-family:Consolas,monospace;font-size:.92em;background:rgba(10,17,32,.6);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
   .step p{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
   footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.6}
   .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
@@ -95,6 +97,7 @@
       <h1>{{ name }}</h1>
       <div class="sub">{{ headline }}</div>
       <div class="sub">{{ location }}{% if target_salary %} &nbsp;|&nbsp; Target: {{ target_salary }}{% endif %}</div>
+      {% if snapshot_at %}<div class="sub">Baseline snapshot: {{ snapshot_at }} ({{ seed_count }} jobs)</div>{% endif %}
     </div>
     <div class="badge"><span class="dot"></span> Updated {{ generated_at }}</div>
   </header>
@@ -104,6 +107,43 @@
   <section class="panel">
     <h2>Pipeline funnel</h2>
     <div class="funnel" id="funnel"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Tracking</h2>
+    <p class="sub" style="margin:0 0 8px;line-height:1.55">
+      Use <b>Update on GitHub</b> on any job card. It opens a pre-filled issue; submit it and the Action updates
+      <code>data/tracking.json</code> and redeploys this page. Each update is auto-closed.
+      {% if repo_owner %}Only <b>@{{ repo_owner }}</b> can change the tracker.{% endif %}
+    </p>
+    <p class="sub" style="margin:0;line-height:1.55">
+      Local alternative: <code>python run.py mark --fingerprint FP applied</code>, then
+      <code>python run.py sync</code>, then push. Only company, title, URL, and status are published - never your
+      phone, email, resume, or notes.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Documents</h2>
+    {% if docs_enabled %}
+    <p class="sub" style="margin:0 0 8px;line-height:1.55">
+      The daily Action generates tailored resumes and cover letters from your private profile and uploads them as an
+      <b>encrypted artifact</b>. They are never published on this site.
+    </p>
+    {% else %}
+    <p class="sub" style="margin:0 0 8px;line-height:1.55">
+      Hosted document generation is off. Add the <code>PROFILE_JSON</code> and <code>PACK_PASSWORD</code>
+      repository secrets to enable it. Until then, generate packs locally.
+    </p>
+    {% endif %}
+    <p class="sub" style="margin:0;line-height:1.55">
+      Locally: <code>python run.py tailor --job ID</code> writes to
+      <code>job-agent/output/applications/</code>.
+      {% if actions_url %}
+      <br><a href="{{ actions_url }}" target="_blank" rel="noopener">Open the latest Action run</a> &rarr;
+      Artifacts &rarr; <code>application-packs</code>.
+      {% endif %}
+    </p>
   </section>
 
   <section class="panel">
@@ -145,13 +185,13 @@
       <div class="step"><b>1. Refresh jobs</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrapes, scores, tailors resumes, and rebuilds this dashboard.</p></div>
       <div class="step"><b>2. Review matches</b><code>python run.py list --min-score 60</code><p>Open the pack for the top roles and check the gaps.</p></div>
       <div class="step"><b>3. Apply</b><code>python run.py apply --job ID</code><p>Opens the posting and prefills known fields. You review and submit.</p></div>
-      <div class="step"><b>4. Track</b><code>python run.py mark ID applied</code><p>Sets a 7-day follow-up reminder and updates the funnel.</p></div>
+      <div class="step"><b>4. Track</b><code>python run.py mark ID applied</code><p>Updates the local tracker. Then run <code>python run.py sync</code> to publish it here.</p></div>
     </div>
   </section>
 
   <footer>
     Static dashboard - no server, no database, no hosting bill. Deploy this folder to GitHub Pages, Cloudflare Pages, or Netlify.<br>
-    Contact details and resume files stay local and are intentionally not included here.
+    Status updates use short-lived GitHub issues. Contact details and resume files are never included here; packs are uploaded only as an encrypted Action artifact.
   </footer>
 </div>
 
@@ -159,12 +199,40 @@
 const JOBS = {{ jobs_json|safe }};
 const LINKS = {{ links_json|safe }};
 const STATS = {{ stats_json|safe }};
+const REPO_SLUG = {{ repo_slug|tojson }};
+const REPO_OWNER = {{ repo_owner|tojson }};
+const ACTIONS_URL = {{ actions_url|tojson }};
+const DOCS_ENABLED = {{ docs_enabled|tojson }};
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 
 function scoreClass(s){ return s >= 75 ? "high" : s >= 55 ? "mid" : "low"; }
 function statusClass(s){ return ["applied","interview","offer","rejected","shortlisted"].includes(s) ? s : ""; }
+
+function b64url(text){
+  const bytes = new TextEncoder().encode(text);
+  let binary = "";
+  bytes.forEach(b => { binary += String.fromCharCode(b); });
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function trackIssueUrl(job, status){
+  const payload = {
+    fingerprint: job.fingerprint,
+    status,
+    company: job.company,
+    title: job.title,
+    url: job.url,
+    location: job.location,
+    source: job.source,
+    posted_date: job.posted_date,
+    score: job.score,
+  };
+  const body = `Tracking update from the job dashboard.\n\n<!-- track:${b64url(JSON.stringify(payload))} -->\n`;
+  const title = `Track ${status}: ${job.company} - ${job.title}`.slice(0, 200);
+  return `https://github.com/${REPO_SLUG}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
 
 function renderKpis(){
   const items = [
@@ -198,7 +266,26 @@ function jobCard(j){
   const gaps = (j.missing || []).length ? `<div class="gaps">Gaps: ${esc(j.missing.slice(0,5).join(", "))}</div>` : "";
   const salary = j.salary ? `<span class="pill">${esc(j.salary)}</span>` : "";
   const posted = j.posted_date ? `<span class="pill">Posted ${esc(j.posted_date)}</span>` : "";
-  const cmd = `python run.py mark ${j.id} applied`;
+  const baseline = j.baseline ? '<span class="pill">Baseline</span>' : "";
+  const tracked = j.tracked_only ? '<span class="pill">Tracked</span>' : "";
+  const cmd = j.fingerprint
+    ? `python run.py mark --fingerprint ${j.fingerprint} applied`
+    : `python run.py mark ${j.id} applied`;
+  const statuses = [
+    ["shortlisted", "Shortlisted"],
+    ["applied", "Applied"],
+    ["interview", "Interview"],
+    ["offer", "Offer"],
+    ["rejected", "Rejected"],
+    ["skipped", "Skipped"],
+    ["new", "Reset to new"],
+  ];
+  const trackControls = (REPO_SLUG && j.fingerprint) ? `
+      <select class="status-select" aria-label="New status">
+        <option value="">Update status...</option>
+        ${statuses.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
+      </select>
+      <button class="btn" data-track="${esc(j.fingerprint)}">Update on GitHub &#8599;</button>` : "";
   return `
   <article class="job">
     <div class="job-top">
@@ -212,15 +299,16 @@ function jobCard(j){
     </div>
     <div class="meta">
       <span class="pill">${esc(j.source)}</span>
-      ${posted}${salary}
-      ${j.has_pack ? '<span class="pill" style="color:var(--green);border-color:rgba(53,208,127,.3)">Pack ready</span>' : ""}
+      ${posted}${salary}${baseline}${tracked}
+      ${j.has_pack ? '<span class="pill" style="color:var(--green);border-color:rgba(53,208,127,.3)">Pack (private)</span>' : ""}
     </div>
     <ul class="reasons">${reasons}</ul>
     ${gaps}
     <div class="actions">
-      <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting ↗</a>
-      <button class="btn" data-cmd="${esc(cmd)}">Copy track command</button>
-      <span class="copy">#${esc(j.id)}</span>
+      <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting &#8599;</a>
+      ${trackControls}
+      <button class="btn" data-cmd="${esc(cmd)}">Copy local command</button>
+      <span class="copy">#${esc(j.display_id || j.id || "baseline")}</span>
     </div>
   </article>`;
 }
@@ -248,8 +336,22 @@ function render(){
 
   document.querySelectorAll("[data-cmd]").forEach(btn => {
     btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy track command", 1200); }
+      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy local command", 1200); }
       catch { btn.textContent = btn.dataset.cmd; }
+    });
+  });
+
+  document.querySelectorAll("[data-track]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".job");
+      const select = card ? card.querySelector(".status-select") : null;
+      const status = select ? select.value : "";
+      if (!status) {
+        if (select) select.focus();
+        return;
+      }
+      const job = JOBS.find(item => item.fingerprint === btn.dataset.track);
+      if (job) window.open(trackIssueUrl(job, status), "_blank", "noopener");
     });
   });
 }

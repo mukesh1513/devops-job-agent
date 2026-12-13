@@ -1,0 +1,773 @@
+{
+  "version": 1,
+  "snapshot_at": "2026-12-13",
+  "jobs": [
+    {
+      "id": 22,
+      "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b",
+      "source": "cutshort",
+      "company": "Gemba Concepts",
+      "title": "Devops Engineer",
+      "location": "Bengaluru (Bangalore)",
+      "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Gemba-Concepts-0DNrBkap",
+      "posted_date": "2026-11-19",
+      "score": 95,
+      "score_reasons": [
+        "Title match: Devops Engineer",
+        "15 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python",
+        "Early-career range (1+ yrs)",
+        "Preferred location: Bengaluru (Bangalore)",
+        "Posted 10d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "Istio",
+        "Service Mesh"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 27,
+      "fingerprint": "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c",
+      "source": "cutshort",
+      "company": "RockED",
+      "title": "DevOps & AI Infrastructure Engineer",
+      "location": "Bengaluru (Bangalore)",
+      "url": "https://cutshort.io/job/DevOps-AI-Infrastructure-Engineer-Bengaluru-Bangalore-RockED-lKwbOsFF",
+      "posted_date": "2026-11-13",
+      "score": 94,
+      "score_reasons": [
+        "Title match: DevOps & AI Infrastructure Engineer",
+        "12 core skills matched: azure, kubernetes, docker, terraform, ci/cd, cicd, python, git",
+        "Experience fit (3-5 yrs)",
+        "Preferred location: Bengaluru (Bangalore)",
+        "Posted 16d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "FinOps",
+        "Datadog"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 28,
+      "fingerprint": "9c9ed3c68c4d3694f29c12afe4901751873d06cb",
+      "source": "cutshort",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "title": "Devops Engineer",
+      "location": "Mumbai",
+      "url": "https://cutshort.io/job/Devops-Engineer-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-uyt4kl1J",
+      "posted_date": "2026-11-12",
+      "score": 90,
+      "score_reasons": [
+        "Title match: Devops Engineer",
+        "12 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python",
+        "Experience level not specified",
+        "Preferred location: Mumbai",
+        "Posted 17d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "Datadog"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 32,
+      "fingerprint": "ae0345af45bf3c2429da25f4d5b9d42e615d6b22",
+      "source": "cutshort",
+      "company": "Euphoric Thought Technologies",
+      "title": "Devops Engineer",
+      "location": "Bengaluru (Bangalore)",
+      "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Euphoric-Thought-Technologies-HJfkzE4I",
+      "posted_date": "2026-11-09",
+      "score": 88,
+      "score_reasons": [
+        "Title match: Devops Engineer",
+        "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, linux, ansible",
+        "Experience level not specified",
+        "Preferred location: Bengaluru (Bangalore)",
+        "Posted 20d ago"
+      ],
+      "missing_skills": [
+        "Jenkins"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 26,
+      "fingerprint": "99c94a24a11a1412a163758434af52d6724360e9",
+      "source": "cutshort",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "title": "SRE DevOps",
+      "location": "Mumbai",
+      "url": "https://cutshort.io/job/SRE-DevOps-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-nuUJkCg1",
+      "posted_date": "2026-11-14",
+      "score": 87,
+      "score_reasons": [
+        "Title match: SRE DevOps",
+        "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, git, github",
+        "Experience level not specified",
+        "Preferred location: Mumbai",
+        "Posted 15d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "Datadog"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 29,
+      "fingerprint": "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc",
+      "source": "cutshort",
+      "company": "Taxmann",
+      "title": "AWS DevOps Engineer",
+      "location": "Delhi",
+      "url": "https://cutshort.io/job/AWS-DevOps-Engineer-Delhi-taxmann-publications-gIClNa2P",
+      "posted_date": "2026-11-12",
+      "score": 86,
+      "score_reasons": [
+        "Title match: AWS DevOps Engineer",
+        "17 core skills matched: azure, kubernetes, aks, docker, terraform, azure pipelines, ci/cd, cicd",
+        "Experience fit (4-6 yrs)",
+        "Location: Delhi",
+        "Posted 17d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins",
+        "Prometheus",
+        "Grafana",
+        "Datadog"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 1,
+      "fingerprint": "7fdfdc87d7fe5188a959a493156f8d38d214ffc6",
+      "source": "greenhouse:okta",
+      "company": "Okta",
+      "title": "Senior Site Reliability Engineer - Kubernetes & AWS",
+      "location": "Bengaluru",
+      "url": "https://www.okta.com/company/careers/opportunity/8255907?gh_jid=8255907",
+      "posted_date": "2026-11-24",
+      "score": 85,
+      "score_reasons": [
+        "Title match: Senior Site Reliability Engineer - Kubernetes & AWS",
+        "11 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, linux, ansible",
+        "Senior title - possible stretch",
+        "Preferred location: Bengaluru",
+        "Posted 5d ago"
+      ],
+      "missing_skills": [
+        "Helm",
+        "ArgoCD",
+        "GitOps",
+        "Prometheus",
+        "Grafana",
+        "Vault"
+      ],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 23,
+      "fingerprint": "12bcb2a7790c099dbd44f22483bf2c082e52b259",
+      "source": "cutshort",
+      "company": "VY SYSTEMS PRIVATE LIMITED",
+      "title": "GCP Devops",
+      "location": "Bengaluru (Bangalore)",
+      "url": "https://cutshort.io/job/GCP-Devops-Bengaluru-Bangalore-VY-SYSTEMS-PRIVATE-LIMITED-wthLlFO1",
+      "posted_date": "2026-11-18",
+      "score": 81,
+      "score_reasons": [
+        "Title match: GCP Devops",
+        "10 core skills matched: azure, kubernetes, docker, terraform, ci/cd, cicd, git, github",
+        "Senior stretch (7+ yrs required)",
+        "Preferred location: Bengaluru (Bangalore)",
+        "Posted 11d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 31,
+      "fingerprint": "35b459d704519e037e709362e87e8e3c81675d97",
+      "source": "cutshort",
+      "company": "TeleApps",
+      "title": "DevOps Engineer",
+      "location": "Chennai",
+      "url": "https://cutshort.io/job/DevOps-Engineer-Chennai-TeleApps-yQgkWYHG",
+      "posted_date": "2026-11-10",
+      "score": 77,
+      "score_reasons": [
+        "Title match: DevOps Engineer",
+        "7 core skills matched: azure, ci/cd, cicd, linux, ansible, gcp, aws",
+        "Slight stretch (5+ yrs required)",
+        "Preferred location: Chennai",
+        "Posted 19d ago"
+      ],
+      "missing_skills": [
+        "Jenkins"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 30,
+      "fingerprint": "db005c8e01598c9cd5dccb1f9cb1a1450b3d4613",
+      "source": "cutshort",
+      "company": "Improving",
+      "title": "Cloud Engineer (Remote)",
+      "location": "",
+      "url": "https://cutshort.io/job/Cloud-Engineer-Improving-7k4CzZwb",
+      "posted_date": "2026-11-11",
+      "score": 74,
+      "score_reasons": [
+        "Title match: Cloud Engineer (Remote)",
+        "13 core skills matched: azure, terraform, azure pipelines, ci/cd, cicd, python, git, github",
+        "Slight stretch (5+ yrs required)",
+        "Location not listed",
+        "Posted 18d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "RAG",
+        "MCP",
+        "Databricks",
+        "Vault"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 24,
+      "fingerprint": "7d002b433208ece14238be200ba3845e32dec16f",
+      "source": "cutshort",
+      "company": "Neuvamacro Technology Pvt Ltd",
+      "title": "DevOps / Integration Engineer (Remote)",
+      "location": "",
+      "url": "https://cutshort.io/job/DevOps-Integration-Engineer-Neuvamacro-Technology-Pvt-Ltd-wL9RgWlH",
+      "posted_date": "2026-11-17",
+      "score": 73,
+      "score_reasons": [
+        "Title match: DevOps / Integration Engineer (Remote)",
+        "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, git, github",
+        "Senior stretch (8+ yrs required)",
+        "Location not listed",
+        "Posted 12d ago"
+      ],
+      "missing_skills": [
+        "GitHub Actions",
+        "Jenkins"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 5,
+      "fingerprint": "517c2a12850975eb941f69b19343cfbad4438062",
+      "source": "workday:cisco",
+      "company": "Cisco",
+      "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)",
+      "location": "Bangalore, India",
+      "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineer--Backend--Python--Docker--Kubernetes---3-6-Years-_2031321",
+      "posted_date": "2026-11-27",
+      "score": 69,
+      "score_reasons": [
+        "Title match: Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)",
+        "3 core skills matched: kubernetes, docker, python",
+        "Experience fit (3-6 yrs)",
+        "Preferred location: Bangalore, India",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 14,
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Senior Site Reliability / Gitops Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "posted_date": "2026-11-25",
+      "score": 69,
+      "score_reasons": [
+        "Title match: Senior Site Reliability / Gitops Engineer",
+        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Senior title - possible stretch",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "GitOps",
+        "Prometheus",
+        "Grafana"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 12,
+      "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Site Reliability / Gitops Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149553-site-reliability-gitops-engineer",
+      "posted_date": "2026-11-25",
+      "score": 69,
+      "score_reasons": [
+        "Title match: Site Reliability / Gitops Engineer",
+        "6 core skills matched: docker, ci/cd, cicd, python, linux, ubuntu",
+        "Experience level not specified",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "GitOps",
+        "Prometheus",
+        "Grafana"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 4,
+      "fingerprint": "5fe80fb6e71a7070c8068079719f7dd34e25bf3c",
+      "source": "workday:cisco",
+      "company": "Cisco",
+      "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)",
+      "location": "Bangalore, India",
+      "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineer---Backend--Python--Docker--Kubernetes--6-8-Years-_2031328",
+      "posted_date": "2026-11-27",
+      "score": 63,
+      "score_reasons": [
+        "Title match: Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)",
+        "3 core skills matched: kubernetes, docker, python",
+        "Slight stretch (6+ yrs required)",
+        "Preferred location: Bangalore, India",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 13,
+      "fingerprint": "ecde082daecb069fcede292ed91970788c13b0d2",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Site Reliability Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149547-site-reliability-engineer",
+      "posted_date": "2026-11-25",
+      "score": 63,
+      "score_reasons": [
+        "Title match: Site Reliability Engineer",
+        "4 core skills matched: kubernetes, python, linux, ubuntu",
+        "Experience level not specified",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "Kafka"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 19,
+      "fingerprint": "21b483e4c4b93c66600e0707dc77303274f9bba5",
+      "source": "cutshort",
+      "company": "Cutshort Lightning",
+      "title": "Cloud Platform Engineer(GCP)",
+      "location": "Bengaluru (Bangalore)",
+      "url": "https://cutshort.io/job/Cloud-Platform-Engineer-GCP-Bengaluru-Bangalore-Cutshort-Lightning-Q68QoYgc",
+      "posted_date": "2026-11-20",
+      "score": 62,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer(GCP)",
+        "5 core skills matched: terraform, ci/cd, cicd, git, gcp",
+        "Senior stretch (8+ yrs required)",
+        "Preferred location: Bengaluru (Bangalore)",
+        "Posted 9d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 33,
+      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Data Platform Engineer",
+      "location": "ATCI-5908774-S2077336, Pune",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
+      "posted_date": "2026-11-27",
+      "score": 61,
+      "score_reasons": [
+        "Title match: Data Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5908774-S2077336, Pune",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 6,
+      "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30",
+      "source": "workday:cisco",
+      "company": "Cisco",
+      "title": "Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
+      "location": "Bangalore, India",
+      "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Site-Reliability-Engineer---Devops--AWS--Python-GO----8-to-10-years_2028704",
+      "posted_date": "2026-11-27",
+      "score": 61,
+      "score_reasons": [
+        "Title match: Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
+        "2 core skills matched: python, aws",
+        "Senior stretch (8+ yrs required)",
+        "Preferred location: Bangalore, India",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 11,
+      "fingerprint": "c868ddc828674b298e422a38fd8c1db2f9157bb3",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Senior Site Reliability Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149557-senior-site-reliability-engineer-5",
+      "posted_date": "2026-11-25",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Senior Site Reliability Engineer",
+        "4 core skills matched: kubernetes, python, linux, ubuntu",
+        "Senior title - possible stretch",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 34,
+      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "ATCI-5769704-S2068895, Bengaluru",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 17,
+      "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
+      "source": "workday:nvidia",
+      "company": "NVIDIA",
+      "title": "Senior DevOps Engineer",
+      "location": "India, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Senior DevOps Engineer",
+        "Senior title - possible stretch",
+        "India-based: India, Remote",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": true
+    },
+    {
+      "id": 3,
+      "fingerprint": "4ebf24cae9c43a118177aa5e3926cf9db73b7c50",
+      "source": "workday:cisco",
+      "company": "Cisco",
+      "title": "Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)",
+      "location": "Bangalore, India",
+      "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineering-Technical-Leader--Backend--Python--Docker--Kubernetes--8--Years-_2031322",
+      "posted_date": "2026-11-27",
+      "score": 56,
+      "score_reasons": [
+        "Title match: Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)",
+        "3 core skills matched: kubernetes, docker, python",
+        "Senior stretch (8+ yrs required)",
+        "Preferred location: Bangalore, India",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 10,
+      "fingerprint": "627bf003d18b1a417379f32b286984d0437a20be",
+      "source": "jobicy",
+      "company": "Supabase",
+      "title": "Platform Engineer - Compute Capacity",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/156946-platform-engineer-compute-capacity",
+      "posted_date": "2026-11-25",
+      "score": 56,
+      "score_reasons": [
+        "Title match: Platform Engineer - Compute Capacity",
+        "3 core skills matched: terraform, python, aws",
+        "Slight stretch (5+ yrs required)",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "Prometheus",
+        "Grafana",
+        "Pulumi"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 20,
+      "fingerprint": "b670db53800e6686903fdfa0e5588d3d90b7e8e5",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "DevOps Engineer",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/DevOps-Engineer_ATCI-5547530-S2021541",
+      "posted_date": "2026-11-20",
+      "score": 55,
+      "score_reasons": [
+        "Title match: DevOps Engineer",
+        "Experience level not specified",
+        "Location not listed",
+        "Posted 9d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 7,
+      "fingerprint": "9595fe7b997fc0644337e61e81a8205fb31231e4",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Data Platform Engineer",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
+      "posted_date": "2026-11-27",
+      "score": 54,
+      "score_reasons": [
+        "Title match: Data Platform Engineer",
+        "Experience level not specified",
+        "Location not listed",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 21,
+      "fingerprint": "4b99a15ab3b336b950fca8deb2ff1ef60dd94b48",
+      "source": "ashby:supabase",
+      "company": "Supabase",
+      "title": "Storage Platform Engineer",
+      "location": "Remote, Global",
+      "url": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e",
+      "posted_date": "2026-11-19",
+      "score": 53,
+      "score_reasons": [
+        "Title match: Storage Platform Engineer",
+        "3 core skills matched: kubernetes, linux, aws",
+        "Senior stretch (7+ yrs required)",
+        "Remote-friendly: Remote, Global",
+        "Posted 10d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "FullTime",
+      "remote": true
+    },
+    {
+      "id": 9,
+      "fingerprint": "cb708ee01160a44fa6ecae9cfaed5ad3f33dc1a5",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Kubernetes/OpenShift Administrator",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Oslo/Kubernetes-OpenShift-Administrator_R00368019",
+      "posted_date": "2026-11-26",
+      "score": 52,
+      "score_reasons": [
+        "Title match: Kubernetes/OpenShift Administrator",
+        "1 core skills matched: kubernetes",
+        "Experience level not specified",
+        "Location not listed",
+        "Posted 3d ago"
+      ],
+      "missing_skills": [
+        "OpenShift"
+      ],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 18,
+      "fingerprint": "5dc3fc561995541f7a909fea611904a65f94d3a7",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
+      "posted_date": "2026-11-23",
+      "score": 52,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Location not listed",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 15,
+      "fingerprint": "3339ba521fa0062703f066faec4c4726f9fc9afc",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Senior Linux Cloud Engineer",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Sofia/Senior-Linux-Cloud-Engineer_R00374501",
+      "posted_date": "2026-11-25",
+      "score": 49,
+      "score_reasons": [
+        "Title match: Senior Linux Cloud Engineer",
+        "1 core skills matched: linux",
+        "Senior title - possible stretch",
+        "Location not listed",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 25,
+      "fingerprint": "ee636d3a092cdc9c0108fb5986b41072f512c4e5",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Engineer",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Canberra-65-Canberra-Avenue-Bldg/Cloud-Engineer_R00371526",
+      "posted_date": "2026-11-16",
+      "score": 48,
+      "score_reasons": [
+        "Title match: Cloud Engineer",
+        "Experience level not specified",
+        "Location not listed",
+        "Posted 13d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 16,
+      "fingerprint": "f2fb2c6b6fd8c117d615d1e2adcce292c0909133",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Senior Cloud Engineer",
+      "location": "",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Athens/Senior-Cloud-Engineer_R00347961",
+      "posted_date": "2026-11-24",
+      "score": 46,
+      "score_reasons": [
+        "Title match: Senior Cloud Engineer",
+        "Senior title - possible stretch",
+        "Location not listed",
+        "Posted 5d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    }
+  ]
+}

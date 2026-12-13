@@ -1,5 +1,6 @@
 {
-  "generated_at": "2026-11-29T21:24:00",
+  "generated_at": "2026-12-13T13:22:09",
+  "snapshot_at": "2026-12-13",
   "stats": {
     "total_jobs": 32,
     "high_matches": 11,
@@ -19,6 +20,8 @@
   "jobs": [
     {
       "id": 22,
+      "display_id": "22",
+      "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b",
       "company": "Gemba Concepts",
       "title": "Devops Engineer",
       "location": "Bengaluru (Bangalore)",
@@ -45,10 +48,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 27,
+      "display_id": "27",
+      "fingerprint": "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c",
       "company": "RockED",
       "title": "DevOps & AI Infrastructure Engineer",
       "location": "Bengaluru (Bangalore)",
@@ -75,10 +83,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 28,
+      "display_id": "28",
+      "fingerprint": "9c9ed3c68c4d3694f29c12afe4901751873d06cb",
       "company": "VY SYSTEMS PRIVATE LIMITED",
       "title": "Devops Engineer",
       "location": "Mumbai",
@@ -104,10 +117,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 32,
+      "display_id": "32",
+      "fingerprint": "ae0345af45bf3c2429da25f4d5b9d42e615d6b22",
       "company": "Euphoric Thought Technologies",
       "title": "Devops Engineer",
       "location": "Bengaluru (Bangalore)",
@@ -129,10 +147,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 26,
+      "display_id": "26",
+      "fingerprint": "99c94a24a11a1412a163758434af52d6724360e9",
       "company": "VY SYSTEMS PRIVATE LIMITED",
       "title": "SRE DevOps",
       "location": "Mumbai",
@@ -158,10 +181,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 29,
+      "display_id": "29",
+      "fingerprint": "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc",
       "company": "Taxmann",
       "title": "AWS DevOps Engineer",
       "location": "Delhi",
@@ -187,10 +215,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 1,
+      "display_id": "1",
+      "fingerprint": "7fdfdc87d7fe5188a959a493156f8d38d214ffc6",
       "company": "Okta",
       "title": "Senior Site Reliability Engineer - Kubernetes & AWS",
       "location": "Bengaluru",
@@ -217,10 +250,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 23,
+      "display_id": "23",
+      "fingerprint": "12bcb2a7790c099dbd44f22483bf2c082e52b259",
       "company": "VY SYSTEMS PRIVATE LIMITED",
       "title": "GCP Devops",
       "location": "Bengaluru (Bangalore)",
@@ -243,10 +281,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": true,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 31,
+      "display_id": "31",
+      "fingerprint": "35b459d704519e037e709362e87e8e3c81675d97",
       "company": "TeleApps",
       "title": "DevOps Engineer",
       "location": "Chennai",
@@ -268,10 +311,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 30,
+      "display_id": "30",
+      "fingerprint": "db005c8e01598c9cd5dccb1f9cb1a1450b3d4613",
       "company": "Improving",
       "title": "Cloud Engineer (Remote)",
       "location": "",
@@ -297,10 +345,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 24,
+      "display_id": "24",
+      "fingerprint": "7d002b433208ece14238be200ba3845e32dec16f",
       "company": "Neuvamacro Technology Pvt Ltd",
       "title": "DevOps / Integration Engineer (Remote)",
       "location": "",
@@ -323,10 +376,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 5,
+      "display_id": "5",
+      "fingerprint": "517c2a12850975eb941f69b19343cfbad4438062",
       "company": "Cisco",
       "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)",
       "location": "Bangalore, India",
@@ -346,10 +404,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 14,
+      "display_id": "14",
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
       "company": "Canonical",
       "title": "Senior Site Reliability / Gitops Engineer",
       "location": "Anywhere",
@@ -373,10 +436,15 @@
       "salary": "",
       "employment_type": "Full-Time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 12,
+      "display_id": "12",
+      "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167",
       "company": "Canonical",
       "title": "Site Reliability / Gitops Engineer",
       "location": "Anywhere",
@@ -400,10 +468,15 @@
       "salary": "",
       "employment_type": "Full-Time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 4,
+      "display_id": "4",
+      "fingerprint": "5fe80fb6e71a7070c8068079719f7dd34e25bf3c",
       "company": "Cisco",
       "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)",
       "location": "Bangalore, India",
@@ -423,10 +496,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 13,
+      "display_id": "13",
+      "fingerprint": "ecde082daecb069fcede292ed91970788c13b0d2",
       "company": "Canonical",
       "title": "Site Reliability Engineer",
       "location": "Anywhere",
@@ -448,10 +526,15 @@
       "salary": "",
       "employment_type": "Full-Time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 19,
+      "display_id": "19",
+      "fingerprint": "21b483e4c4b93c66600e0707dc77303274f9bba5",
       "company": "Cutshort Lightning",
       "title": "Cloud Platform Engineer(GCP)",
       "location": "Bengaluru (Bangalore)",
@@ -471,10 +554,15 @@
       "salary": "",
       "employment_type": "FULL_TIME",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 33,
+      "display_id": "33",
+      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
       "company": "Accenture",
       "title": "Data Platform Engineer",
       "location": "ATCI-5908774-S2077336, Pune",
@@ -493,10 +581,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 6,
+      "display_id": "6",
+      "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30",
       "company": "Cisco",
       "title": "Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
       "location": "Bangalore, India",
@@ -516,10 +609,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 11,
+      "display_id": "11",
+      "fingerprint": "c868ddc828674b298e422a38fd8c1db2f9157bb3",
       "company": "Canonical",
       "title": "Senior Site Reliability Engineer",
       "location": "Anywhere",
@@ -539,10 +637,15 @@
       "salary": "",
       "employment_type": "Full-Time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 34,
+      "display_id": "34",
+      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
       "company": "Accenture",
       "title": "Cloud Platform Engineer",
       "location": "ATCI-5769704-S2068895, Bengaluru",
@@ -561,10 +664,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 17,
+      "display_id": "17",
+      "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
       "company": "NVIDIA",
       "title": "Senior DevOps Engineer",
       "location": "India, Remote",
@@ -583,10 +691,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 3,
+      "display_id": "3",
+      "fingerprint": "4ebf24cae9c43a118177aa5e3926cf9db73b7c50",
       "company": "Cisco",
       "title": "Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)",
       "location": "Bangalore, India",
@@ -606,10 +719,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 10,
+      "display_id": "10",
+      "fingerprint": "627bf003d18b1a417379f32b286984d0437a20be",
       "company": "Supabase",
       "title": "Platform Engineer - Compute Capacity",
       "location": "Anywhere",
@@ -633,10 +751,15 @@
       "salary": "",
       "employment_type": "Full-Time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 20,
+      "display_id": "20",
+      "fingerprint": "b670db53800e6686903fdfa0e5588d3d90b7e8e5",
       "company": "Accenture",
       "title": "DevOps Engineer",
       "location": "",
@@ -655,10 +778,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 7,
+      "display_id": "7",
+      "fingerprint": "9595fe7b997fc0644337e61e81a8205fb31231e4",
       "company": "Accenture",
       "title": "Data Platform Engineer",
       "location": "",
@@ -677,10 +805,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 21,
+      "display_id": "21",
+      "fingerprint": "4b99a15ab3b336b950fca8deb2ff1ef60dd94b48",
       "company": "Supabase",
       "title": "Storage Platform Engineer",
       "location": "Remote, Global",
@@ -700,10 +833,15 @@
       "salary": "",
       "employment_type": "FullTime",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 9,
+      "display_id": "9",
+      "fingerprint": "cb708ee01160a44fa6ecae9cfaed5ad3f33dc1a5",
       "company": "Accenture",
       "title": "Kubernetes/OpenShift Administrator",
       "location": "",
@@ -725,10 +863,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 18,
+      "display_id": "18",
+      "fingerprint": "5dc3fc561995541f7a909fea611904a65f94d3a7",
       "company": "Accenture",
       "title": "Cloud Platform Engineer",
       "location": "",
@@ -747,10 +890,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 15,
+      "display_id": "15",
+      "fingerprint": "3339ba521fa0062703f066faec4c4726f9fc9afc",
       "company": "Accenture",
       "title": "Senior Linux Cloud Engineer",
       "location": "",
@@ -770,10 +918,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 25,
+      "display_id": "25",
+      "fingerprint": "ee636d3a092cdc9c0108fb5986b41072f512c4e5",
       "company": "Accenture",
       "title": "Cloud Engineer",
       "location": "",
@@ -792,10 +945,15 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     },
     {
       "id": 16,
+      "display_id": "16",
+      "fingerprint": "f2fb2c6b6fd8c117d615d1e2adcce292c0909133",
       "company": "Accenture",
       "title": "Senior Cloud Engineer",
       "location": "",
@@ -814,7 +972,10 @@
       "salary": "",
       "employment_type": "Full-time",
       "has_pack": false,
-      "applied_at": null
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
     }
   ]
 }

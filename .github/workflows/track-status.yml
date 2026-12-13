@@ -1,0 +1,118 @@
+name: Update application tracking
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: job-dashboard
+  cancel-in-progress: false
+
+jobs:
+  track:
+    if: github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.apply.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: job-agent/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r job-agent/requirements.txt
+
+      - name: Apply tracking update
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python job-agent/run.py \
+            --profile job-agent/profile/public.json \
+            --config job-agent/config.json \
+            --db job-agent/data/jobs.db \
+            track-issue
+
+      - name: Commit tracking
+        if: steps.apply.outputs.ok == 'true'
+        run: |
+          git config user.name "job-agent[bot]"
+          git config user.email "job-agent[bot]@users.noreply.github.com"
+          git add job-agent/data/tracking.json
+          if git diff --cached --quiet; then
+            echo "No tracking change"
+          else
+            git commit -m "Track application status from issue #${{ github.event.issue.number }}"
+            git push
+          fi
+
+      - name: Check document secrets
+        if: steps.apply.outputs.ok == 'true'
+        env:
+          PROFILE_JSON: ${{ secrets.PROFILE_JSON }}
+          PACK_PASSWORD: ${{ secrets.PACK_PASSWORD }}
+        run: |
+          if [ -n "$PROFILE_JSON" ] && [ -n "$PACK_PASSWORD" ]; then
+            echo "JOB_AGENT_DOCS=enabled" >> "$GITHUB_ENV"
+          else
+            echo "JOB_AGENT_DOCS=disabled" >> "$GITHUB_ENV"
+          fi
+
+      - name: Rebuild dashboard
+        if: steps.apply.outputs.ok == 'true'
+        run: |
+          python job-agent/run.py \
+            --profile job-agent/profile/public.json \
+            --config job-agent/config.json \
+            --db job-agent/data/jobs.db \
+            dashboard
+
+      - uses: actions/configure-pages@v5
+        if: steps.apply.outputs.ok == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.apply.outputs.ok == 'true'
+        with:
+          path: job-agent/dashboard
+
+      - name: Comment and close issue
+        if: steps.apply.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" \
+            --repo "${{ github.repository }}" \
+            --body "$MESSAGE"
+          gh issue close "${{ github.event.issue.number }}" \
+            --repo "${{ github.repository }}"
+
+      - name: Summary
+        if: always()
+        env:
+          MESSAGE: ${{ steps.apply.outputs.message }}
+        run: |
+          echo "### Tracking update" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "$MESSAGE" >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: track
+    if: needs.track.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

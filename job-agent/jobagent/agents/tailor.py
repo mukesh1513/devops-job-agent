@@ -30,6 +30,7 @@ from reportlab.platypus import (
     Spacer,
 )
 
+from .. import tracking
 from ..db import DB
 from ..utils import OUTPUT_DIR, PROFILE_DIR, clean, ensure_dir, load_json, slugify, truncate
 
@@ -778,6 +779,7 @@ def run(
 ) -> list[dict[str, Any]]:
     metrics = load_json(PROFILE_DIR / "metrics.json", {}) or {}
     answers = load_json(PROFILE_DIR / "answers.json", {}) or {}
+    tracked_statuses = tracking.load()
 
     if job_id:
         job = db.get_job(job_id)
@@ -786,6 +788,12 @@ def run(
         jobs = [job]
     else:
         jobs = db.jobs_for_tailoring(min_score=min_score, limit=top)
+        jobs = [
+            job
+            for job in jobs
+            if (tracked_statuses.get(job.get("fingerprint", ""), {}).get("status") or "new")
+            in ("new", "shortlisted")
+        ]
 
     if not jobs:
         log("No jobs to tailor. Run search + match first, or lower --min-score.")
@@ -824,13 +832,20 @@ def run(
         pack_path.write_text(build_pack(profile, job, answers, paths), encoding="utf-8")
         prompt_path.write_text(build_llm_prompt(profile, job, _resume_text(data)), encoding="utf-8")
 
+        current_status = (
+            tracked_statuses.get(job.get("fingerprint", ""), {}).get("status")
+            or job.get("status")
+            or "new"
+        )
+        next_status = "shortlisted" if current_status in ("new", "shortlisted") else current_status
         db.set_status(
             job["id"],
-            "shortlisted",
+            next_status,
             resume_path=str(resume_pdf),
             cover_path=str(cover_pdf),
             pack_path=str(pack_path),
         )
+        tracking.record(job, next_status, has_pack=True)
 
         results.append(
             {
@@ -847,4 +862,6 @@ def run(
         log(f"        -> {folder}")
 
     log(f"\nGenerated {len(results)} application pack(s) in {APPLICATIONS_DIR}")
+    if results:
+        log("Tracking updated. Run `python run.py sync` to publish the statuses.")
     return results

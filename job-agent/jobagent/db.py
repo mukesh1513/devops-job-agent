@@ -146,10 +146,20 @@ class DB:
     def get_job(self, job_id: int) -> dict[str, Any] | None:
         row = self.conn.execute(
             """SELECT j.*, a.status, a.applied_at, a.resume_path, a.cover_path,
-                      a.pack_path, a.notes, a.follow_up_at
+                      a.pack_path, a.notes, a.follow_up_at, a.updated_at AS status_updated_at
                FROM jobs j LEFT JOIN applications a ON a.job_id = j.id
                WHERE j.id=?""",
             (job_id,),
+        ).fetchone()
+        return self._job_dict(row) if row else None
+
+    def get_job_by_fingerprint(self, fingerprint: str) -> dict[str, Any] | None:
+        row = self.conn.execute(
+            """SELECT j.*, a.status, a.applied_at, a.resume_path, a.cover_path,
+                      a.pack_path, a.notes, a.follow_up_at, a.updated_at AS status_updated_at
+               FROM jobs j LEFT JOIN applications a ON a.job_id = j.id
+               WHERE j.fingerprint=?""",
+            (fingerprint,),
         ).fetchone()
         return self._job_dict(row) if row else None
 
@@ -163,7 +173,7 @@ class DB:
     ) -> list[dict[str, Any]]:
         sql = [
             """SELECT j.*, a.status, a.applied_at, a.resume_path, a.cover_path,
-                      a.pack_path, a.notes, a.follow_up_at
+                      a.pack_path, a.notes, a.follow_up_at, a.updated_at AS status_updated_at
                FROM jobs j LEFT JOIN applications a ON a.job_id = j.id
                WHERE j.score >= ?"""
         ]

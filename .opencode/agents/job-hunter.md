@@ -29,7 +29,7 @@ Run these from the repository root:
 - `python job-agent/run.py apply --job ID --dry-run` - print the checklist
 - `python job-agent/run.py apply --job ID` - open browser and prefill, human submits
 - `python job-agent/run.py interview --job ID` - interview prep
-- `python job-agent/run.py mark ID applied` - track
+- `python job-agent/run.py mark ID applied` then `python job-agent/run.py sync` - track and publish
 - `python job-agent/run.py stats` / `followups` / `dashboard`
 
 The dashboard is static: `job-agent/dashboard/index.html`. It can be hosted free on GitHub Pages, Cloudflare Pages, or Netlify. Never publish `profile/profile.json`, `profile/answers.json`, or generated resumes to a public host.

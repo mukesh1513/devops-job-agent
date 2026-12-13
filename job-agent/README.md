@@ -52,6 +52,8 @@ python run.py serve
 | `python run.py apply --job 22` | Open browser, prefill, review, submit manually |
 | `python run.py interview --job 22` | Interview questions + STAR stories + study plan |
 | `python run.py mark 22 applied` | Track an application and set a 7-day follow-up |
+| `python run.py mark --fingerprint FP applied` | Track a baseline job that is not in the local DB |
+| `python run.py sync` | Pull hosted tracking, refresh the baseline, rebuild the dashboard |
 | `python run.py stats` | Funnel and source stats |
 | `python run.py followups` | Applications due for follow-up |
 | `python run.py links` | LinkedIn/Naukri/Foundit/Instahyre search links |
@@ -78,23 +80,63 @@ git branch -M main
 git push -u origin main
 ```
 
-Create the empty repository on GitHub first. `profile/profile.json`, `profile/answers.json`, `data/`, and `output/` are gitignored and must stay private.
+Create the empty repository on GitHub first. `profile/profile.json`, `profile/answers.json`, `data/*.db`, and `output/` are gitignored and must stay private. The public baseline `data/jobs_seed.json` and `data/tracking.json` are committed on purpose.
 
 ### Option A - GitHub Pages (free, automated daily)
 
 1. Create the GitHub repository and push as shown above.
 2. In **Settings -> Pages**, set **Source** to **GitHub Actions**.
-4. The workflow `.github/workflows/job-agent.yml` runs daily at 08:00 IST and deploys `job-agent/dashboard`.
-5. Your dashboard: `https://<username>.github.io/<repo>/`.
+3. The workflow `.github/workflows/job-agent.yml` runs daily at 08:00 IST and deploys `job-agent/dashboard`.
+4. Your dashboard: `https://<username>.github.io/<repo>/`.
 
-The workflow uses `profile/public.json`, which has no phone, email, or resume data. Keep `profile/profile.json` and `profile/answers.json` out of public repos.
+Without the optional secrets, the daily workflow uses `profile/public.json` plus the committed `data/jobs_seed.json` baseline, so the page still shows real jobs when GitHub's runners are blocked by a board. With `PROFILE_JSON`, it uses the full private profile for matching and tailoring.
+
+#### One-click tracking from the hosted dashboard
+
+Each job card has **Update on GitHub**. It opens a pre-filled issue; submit it and `.github/workflows/track-status.yml`:
+
+1. validates that the issue came from the repository owner;
+2. updates `job-agent/data/tracking.json`;
+3. commits it and redeploys the dashboard;
+4. comments on and closes the issue.
+
+No backend, database, or paid service is needed. Local alternative:
+
+```powershell
+python run.py mark --fingerprint <fingerprint> applied
+python run.py sync
+git add data/tracking.json data/jobs_seed.json
+git commit -m "Update application tracking"
+git push
+```
+
+The hosted Action rebuilds the dashboard on the next run. You can also commit `dashboard/` if you want the generated HTML in the repository.
+
+#### Private resumes and cover letters in the Action
+
+The Action can generate real packs from your full profile and upload them as an **encrypted artifact**. They are never committed to the public site.
+
+Add these repository secrets under **Settings -> Secrets and variables -> Actions**:
+
+| Secret | Value |
+| --- | --- |
+| `PROFILE_JSON` | Entire contents of `job-agent/profile/profile.json` |
+| `ANSWERS_JSON` | Entire contents of `job-agent/profile/answers.json` (optional) |
+| `METRICS_JSON` | Entire contents of `job-agent/profile/metrics.json` (optional) |
+| `PACK_PASSWORD` | A strong password you choose for the encrypted artifact |
+
+With `PROFILE_JSON` and `PACK_PASSWORD` set, the daily run tailors the top 8 jobs and uploads `application-packs-<run>.7z` to the run's **Artifacts** section. The archive uses AES-256 with encrypted filenames; download it, open it with `PACK_PASSWORD`, and keep it private.
+
+If those secrets are absent, the Action still refreshes the dashboard and skips documents. Local generation remains available with `python run.py tailor --job ID`.
+
+`profile/profile.json`, `profile/answers.json`, `data/*.db`, and `output/` stay gitignored.
 
 ### Option B - Cloudflare Pages (free, private repo)
 
 Connect the repo, set the build command to:
 
 ```text
-python job-agent/run.py --profile job-agent/profile/public.json pipeline --days 7 --top 0 --no-tailor
+python job-agent/run.py --profile job-agent/profile/public.json pipeline --days 7 --top 0 --no-tailor --seed
 ```
 
 Set the output directory to `job-agent/dashboard`. Cloudflare's free tier supports private repos.
@@ -241,6 +283,9 @@ job-agent/
   jobagent/
     db.py                    SQLite jobs + applications
     dashboard.py             static dashboard builder
+    snapshot.py              public baseline + CI import
+    tracking.py              public-safe status persistence
+    github_issue.py          validates one-click tracking issues
     sources/                 Greenhouse, Ashby, Lever, Remotive, Jobicy,
                              Himalayas, Amazon, Workday, Cutshort, Adzuna, Jooble
     agents/
@@ -253,6 +298,8 @@ job-agent/
     templates/dashboard.html
   dashboard/                 generated static site (host this)
   output/applications/       generated resumes and packs (private)
+  data/jobs_seed.json        public baseline snapshot
+  data/tracking.json         public-safe application statuses
   data/jobs.db               SQLite database
 ```
 
@@ -308,6 +355,11 @@ job-agent/
 | PDF looks cramped | Shorten the summary or remove a skill category; keep one page |
 | Playwright missing | `pip install -r requirements-apply.txt` then `python -m playwright install chromium` |
 | Dashboard empty | Run `search`, `match`, then `dashboard` |
+| Only a few jobs on the hosted site | Run `python run.py sync` locally and push `data/jobs_seed.json`; the baseline survives fresh CI databases |
+| Action does not upload documents | Add `PROFILE_JSON` and `PACK_PASSWORD` repository secrets; check the run Summary for "Tailored packs" |
+| Tracking button does nothing | Submit the pre-filled issue; only the repo owner's issues are processed. Check the `Update application tracking` workflow |
+| Tracking workflow cannot push | **Settings -> Actions -> General -> Workflow permissions**: allow read and write. Branch protection must also permit the bot to push `main` |
+| `mark` says job not found | Use the numeric ID from `python run.py list`, or `--fingerprint` for a baseline job |
 | PowerShell blocks activation | Use `python -m pip` directly; no venv activation needed |
 | OneDrive path issues | The scripts use absolute paths from `run.py`; run from any directory |
 
@@ -316,6 +368,8 @@ job-agent/
 ## Data and privacy
 
 - `data/jobs.db`, `output/`, `profile/profile.json`, and `profile/answers.json` are gitignored.
+- `data/jobs_seed.json` and `data/tracking.json` are committed. They contain only public job fields, statuses, and scores - no email, phone, resume path, or notes.
 - The public dashboard excludes email, phone, LinkedIn, resumes, and notes.
+- Hosted resumes are uploaded only as an AES-256 encrypted artifact, never as site files.
 - `.env` is gitignored.
 - Nothing is sent to a third-party LLM by default.

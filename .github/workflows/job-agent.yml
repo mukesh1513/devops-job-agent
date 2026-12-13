@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: job-dashboard
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -29,17 +29,110 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r job-agent/requirements.txt
 
+      - name: Prepare private profile
+        env:
+          PROFILE_JSON: ${{ secrets.PROFILE_JSON }}
+          ANSWERS_JSON: ${{ secrets.ANSWERS_JSON }}
+          METRICS_JSON: ${{ secrets.METRICS_JSON }}
+          PACK_PASSWORD: ${{ secrets.PACK_PASSWORD }}
+        run: |
+          if [ -n "$PROFILE_JSON" ]; then
+            printf '%s' "$PROFILE_JSON" > job-agent/profile/profile.json
+            python -c "import json; json.load(open('job-agent/profile/profile.json', encoding='utf-8'))"
+            echo "PROFILE_READY=1" >> "$GITHUB_ENV"
+          else
+            echo "PROFILE_READY=0" >> "$GITHUB_ENV"
+          fi
+
+          if [ -n "$ANSWERS_JSON" ]; then
+            printf '%s' "$ANSWERS_JSON" > job-agent/profile/answers.json
+            python -c "import json; json.load(open('job-agent/profile/answers.json', encoding='utf-8'))"
+          fi
+
+          if [ -n "$METRICS_JSON" ]; then
+            printf '%s' "$METRICS_JSON" > job-agent/profile/metrics.json
+            python -c "import json; json.load(open('job-agent/profile/metrics.json', encoding='utf-8'))"
+          fi
+
+          if [ -n "$PROFILE_JSON" ] && [ -n "$PACK_PASSWORD" ]; then
+            echo "DOCS_ENABLED=1" >> "$GITHUB_ENV"
+            echo "JOB_AGENT_DOCS=enabled" >> "$GITHUB_ENV"
+          else
+            echo "DOCS_ENABLED=0" >> "$GITHUB_ENV"
+            echo "JOB_AGENT_DOCS=disabled" >> "$GITHUB_ENV"
+          fi
+
       - name: Refresh jobs and dashboard
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
         run: |
+          if [ "$DOCS_ENABLED" = "1" ]; then
+            python job-agent/run.py \
+              --profile job-agent/profile/profile.json \
+              --config job-agent/config.json \
+              --db job-agent/data/jobs.db \
+              pipeline --days 7 --top 8 --seed
+          else
+            python job-agent/run.py \
+              --profile job-agent/profile/public.json \
+              --config job-agent/config.json \
+              --db job-agent/data/jobs.db \
+              pipeline --days 7 --top 0 --no-tailor --seed
+          fi
+
+      - name: Refresh committed baseline
+        continue-on-error: true
+        run: |
           python job-agent/run.py \
             --profile job-agent/profile/public.json \
             --config job-agent/config.json \
             --db job-agent/data/jobs.db \
-            pipeline --days 7 --top 0 --no-tailor
+            seed
+          git config user.name "job-agent[bot]"
+          git config user.email "job-agent[bot]@users.noreply.github.com"
+          git add job-agent/data/jobs_seed.json
+          if git diff --cached --quiet; then
+            echo "Baseline unchanged"
+          else
+            git commit -m "Refresh job baseline [skip ci]"
+            git push
+          fi
+
+      - name: Encrypt application packs
+        if: env.DOCS_ENABLED == '1'
+        env:
+          PACK_PASSWORD: ${{ secrets.PACK_PASSWORD }}
+        run: |
+          if [ ! -d job-agent/output/applications ] || [ -z "$(ls -A job-agent/output/applications)" ]; then
+            echo "No application packs were generated."
+            exit 0
+          fi
+          if ! command -v 7z >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y p7zip-full
+          fi
+          cd job-agent/output
+          7z a -t7z -mhe=on -mx=9 -p"$PACK_PASSWORD" application-packs.7z applications >/dev/null
+          ls -lh application-packs.7z
+
+      - name: Upload encrypted packs
+        if: env.DOCS_ENABLED == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: application-packs-${{ github.run_number }}
+          path: job-agent/output/application-packs.7z
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Summary
+        run: |
+          echo "### Job dashboard" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Private profile: $([ "$PROFILE_READY" = "1" ] && echo loaded || echo public profile only)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Tailored packs: $([ "$DOCS_ENABLED" = "1" ] && echo generated and encrypted || echo disabled - set PROFILE_JSON and PACK_PASSWORD to enable)" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dashboard: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/configure-pages@v5
 

@@ -11,12 +11,15 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import json
+import os
 import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 
+from jobagent import github_issue, snapshot, tracking  # noqa: E402
 from jobagent.agents import apply as apply_agent  # noqa: E402
 from jobagent.agents import interview as interview_agent  # noqa: E402
 from jobagent.agents import match as match_agent  # noqa: E402
@@ -77,6 +80,15 @@ def cmd_pipeline(args, config, profile, db) -> None:
     print("=" * 72)
     match_agent.run(db, profile, config)
 
+    if getattr(args, "seed", False):
+        imported = snapshot.import_seed(db)
+        if imported:
+            print(f"Imported {imported} baseline job(s) from data/jobs_seed.json")
+
+    applied_tracking = tracking.apply_to_db(db)
+    if applied_tracking:
+        print(f"Applied {applied_tracking} status update(s) from data/tracking.json")
+
     if not args.no_tailor and args.top > 0:
         print("\n" + "=" * 72)
         print("STEP 3/4  Tailor resumes + cover letters")
@@ -116,7 +128,38 @@ def cmd_list(args, config, profile, db) -> None:
 
 
 def cmd_mark(args, config, profile, db) -> None:
-    tracker.mark(db, args.job, args.status, notes=args.notes or "", follow_up_days=args.follow_up)
+    tokens = list(args.target)
+    fingerprint = args.fingerprint
+
+    if len(tokens) == 2 and not fingerprint:
+        if not tokens[0].isdigit():
+            raise SystemExit("Usage: python run.py mark JOB_ID STATUS")
+        job_id = int(tokens[0])
+        status = tokens[1]
+    elif len(tokens) == 1:
+        job_id = None
+        status = tokens[0]
+    else:
+        raise SystemExit(
+            "Usage: python run.py mark JOB_ID STATUS\n"
+            "   or: python run.py mark --fingerprint FINGERPRINT STATUS"
+        )
+
+    if job_id is None and not fingerprint:
+        raise SystemExit(
+            "Provide a job ID or --fingerprint.\n"
+            "Usage: python run.py mark JOB_ID STATUS\n"
+            "   or: python run.py mark --fingerprint FINGERPRINT STATUS"
+        )
+
+    tracker.mark(
+        db,
+        status,
+        job_id=job_id,
+        fingerprint=fingerprint,
+        notes=args.notes or "",
+        follow_up_days=args.follow_up,
+    )
 
 
 def cmd_stats(args, config, profile, db) -> None:
@@ -143,6 +186,42 @@ def cmd_interview(args, config, profile, db) -> None:
 
 def cmd_dashboard(args, config, profile, db) -> None:
     build_dashboard(db, profile, config)
+
+
+def cmd_sync(args, config, profile, db) -> None:
+    pulled = tracking.apply_to_db(db)
+    jobs = db.list_jobs(min_score=0, limit=2000)
+    changed = tracking.sync_from_db(jobs)
+    seed_path = snapshot.write_seed(jobs)
+    index = build_dashboard(db, profile, config)
+
+    print(f"Pulled {pulled} tracked status(es) into the local database.")
+    print(f"Wrote {changed} tracked status(es) and {len(jobs)} baseline job(s).")
+    print(f"  Tracking : {tracking.TRACKING_FILE}")
+    print(f"  Baseline : {seed_path}")
+    print(f"  Dashboard: {index}")
+    print("Commit job-agent/data/tracking.json and job-agent/data/jobs_seed.json, "
+          "then push. The hosted Action rebuilds the dashboard.")
+
+
+def cmd_seed(args, config, profile, db) -> None:
+    jobs = db.list_jobs(min_score=0, limit=5000)
+    path = snapshot.write_seed(jobs)
+    print(f"Wrote {len(jobs)} baseline job(s) to {path}")
+
+
+def cmd_track_issue(args, config, profile, db) -> None:
+    body = args.body if args.body is not None else os.environ.get("ISSUE_BODY", "")
+    result = github_issue.apply(body, db=db)
+    print(json.dumps(result, ensure_ascii=False))
+
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as fh:
+            fh.write(f"ok={'true' if result.get('ok') else 'false'}\n")
+            for key in ("status", "company", "title", "fingerprint", "message"):
+                value = str(result.get(key, "")).replace("\n", " ").strip()
+                fh.write(f"{key}={value}\n")
 
 
 def cmd_serve(args, config, profile, db) -> None:
@@ -238,6 +317,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--top", type=int, default=8)
     p.add_argument("--min-score", type=int, default=55)
     p.add_argument("--source", type=str, default=None)
+    p.add_argument("--seed", action="store_true", help="Import the committed baseline into a fresh DB")
     p.add_argument("--no-tailor", action="store_true")
     p.add_argument("--no-dashboard", action="store_true")
     p.set_defaults(func=cmd_pipeline)
@@ -249,12 +329,34 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--search", type=str, default=None)
     p.set_defaults(func=cmd_list)
 
-    p = sub.add_parser("mark", help="Update application status")
-    p.add_argument("job", type=int)
-    p.add_argument("status", choices=["new", "shortlisted", "applied", "interview", "offer", "rejected", "skipped"])
+    p = sub.add_parser(
+        "mark",
+        help="Update application status",
+        usage="%(prog)s [--fingerprint FINGERPRINT] (JOB_ID STATUS | STATUS)",
+        description=(
+            "Examples:\n"
+            "  python run.py mark 22 applied\n"
+            "  python run.py mark --fingerprint <fingerprint> applied"
+        ),
+    )
+    p.add_argument("target", nargs="+", metavar="ARG")
+    p.add_argument("--fingerprint", type=str, default=None, help="Track a baseline job by fingerprint")
     p.add_argument("--notes", type=str, default=None)
     p.add_argument("--follow-up", type=int, default=7, help="Follow-up in N days (applied)")
     p.set_defaults(func=cmd_mark)
+
+    p = sub.add_parser("sync", help="Publish tracking and the job baseline, then rebuild the dashboard")
+    p.set_defaults(func=cmd_sync)
+
+    p = sub.add_parser("seed", help="Write the public baseline snapshot from the current database")
+    p.set_defaults(func=cmd_seed)
+
+    p = sub.add_parser(
+        "track-issue",
+        help="Internal: apply a tracking update from a GitHub issue",
+    )
+    p.add_argument("--body", type=str, default=None)
+    p.set_defaults(func=cmd_track_issue)
 
     p = sub.add_parser("stats", help="Show pipeline statistics")
     p.set_defaults(func=cmd_stats)
