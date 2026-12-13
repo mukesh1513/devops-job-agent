@@ -86,7 +86,7 @@ Create the empty repository on GitHub first. `profile/profile.json`, `profile/an
 
 1. Create the GitHub repository and push as shown above.
 2. In **Settings -> Pages**, set **Source** to **GitHub Actions**.
-3. The workflow `.github/workflows/job-agent.yml` runs daily at 08:00 IST and deploys `job-agent/dashboard`.
+3. The workflow `.github/workflows/job-agent.yml` runs daily at 08:00 IST, and on every push to `main`, deploying `job-agent/dashboard`.
 4. Your dashboard: `https://<username>.github.io/<repo>/`.
 
 Without the optional secrets, the daily workflow uses `profile/public.json` plus the committed `data/jobs_seed.json` baseline, so the page still shows real jobs when GitHub's runners are blocked by a board. With `PROFILE_JSON`, it uses the full private profile for matching and tailoring.
