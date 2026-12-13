@@ -68,6 +68,7 @@
   .btn.primary{background:linear-gradient(180deg,#2f7ddb,#235fae);border-color:#3f8fe8;color:white;font-weight:600}
   .btn:hover{filter:brightness(1.08)}
   .status-select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 9px;font-size:12px;max-width:150px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
   .pack{font-size:11px;color:var(--green)}
   .copy{font-size:11px;color:var(--muted)}
   .links{display:flex;gap:8px;flex-wrap:wrap}
@@ -285,7 +286,7 @@ function jobCard(j){
         <option value="">Update status...</option>
         ${statuses.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
       </select>
-      <button class="btn" data-track="${esc(j.fingerprint)}">Update on GitHub &#8599;</button>` : "";
+      <button class="btn" data-track="${esc(j.fingerprint)}" disabled title="Choose a status first">Update on GitHub &#8599;</button>` : "";
   return `
   <article class="job">
     <div class="job-top">
@@ -342,9 +343,12 @@ function render(){
   });
 
   document.querySelectorAll("[data-track]").forEach(btn => {
+    const card = btn.closest(".job");
+    const select = card ? card.querySelector(".status-select") : null;
+    if (select) {
+      select.addEventListener("change", () => { btn.disabled = !select.value; });
+    }
     btn.addEventListener("click", () => {
-      const card = btn.closest(".job");
-      const select = card ? card.querySelector(".status-select") : null;
       const status = select ? select.value : "";
       if (!status) {
         if (select) select.focus();
