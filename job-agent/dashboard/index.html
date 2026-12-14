@@ -1,195 +1,1050 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Hunt Dashboard - Mukeshkannan M</title>
+<meta name="description" content="A private, static job-search command center for Mukeshkannan M.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Job Search Command Center - Mukeshkannan M</title>
+<script>
+  try {
+    var savedTheme = localStorage.getItem("ja-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (e) {}
+</script>
 <style>
-  :root{
-    --bg:#0a1120; --bg2:#0e1729; --panel:#121d31; --panel2:#16233a;
-    --text:#e8eef8; --muted:#8fa2bd; --line:#22324d; --accent:#4da3ff;
-    --green:#35d07f; --amber:#ffb84d; --red:#ff6b6b; --purple:#a78bfa;
-    --shadow:0 18px 40px rgba(0,0,0,.28);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-    background:radial-gradient(1100px 600px at 12% -8%, #15305a 0%, transparent 55%),
-               radial-gradient(900px 500px at 100% 0%, #1b2347 0%, transparent 45%),
-               var(--bg);
-    color:var(--text); min-height:100vh;
-  }
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
-  header{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
-  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  h1{font-size:30px;margin:6px 0 4px;letter-spacing:-.02em}
-  .sub{color:var(--muted);font-size:13px}
-  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(18,29,49,.75);padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
-  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
-  .kpi .label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .kpi .value{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
-  .kpi .hint{font-size:11px;color:var(--muted);margin-top:2px}
-  .panel{background:linear-gradient(180deg,rgba(18,29,49,.92),rgba(14,23,41,.92));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:14px 0}
-  .panel h2{font-size:13px;margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  input,select,button{font:inherit}
-  .controls input[type=text],.controls select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;outline:none}
-  .controls input[type=text]{flex:1 1 260px;min-width:220px}
-  .controls input[type=range]{accent-color:var(--accent);width:150px}
-  .controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
-  .count{font-size:12px;color:var(--muted);margin-left:auto}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .job{background:linear-gradient(180deg,rgba(22,35,58,.95),rgba(15,24,41,.95));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
-  .job:hover{border-color:#35507a;transform:translateY(-1px)}
-  .job-top{display:flex;gap:12px;align-items:flex-start}
-  .score{min-width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;border:1px solid var(--line);background:var(--bg2)}
-  .score.high{color:var(--green);border-color:rgba(53,208,127,.35);background:rgba(53,208,127,.08)}
-  .score.mid{color:var(--amber);border-color:rgba(255,184,77,.35);background:rgba(255,184,77,.08)}
-  .score.low{color:var(--red);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.07)}
-  .job h3{font-size:15px;margin:0 0 3px;line-height:1.3}
-  .company{font-size:12.5px;color:var(--text);opacity:.92}
-  .loc{font-size:11.5px;color:var(--muted);margin-top:2px}
-  .status{margin-left:auto;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-  .status.applied{color:var(--accent);border-color:rgba(77,163,255,.4);background:rgba(77,163,255,.08)}
-  .status.interview,.status.offer{color:var(--green);border-color:rgba(53,208,127,.4);background:rgba(53,208,127,.08)}
-  .status.rejected{color:var(--red);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.07)}
-  .status.shortlisted{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
-  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
-  .pill{border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:rgba(10,17,32,.5)}
-  .reasons{margin:0;padding-left:16px;font-size:12px;color:#c8d5e8;line-height:1.45}
-  .reasons li{margin:2px 0}
-  .gaps{font-size:11.5px;color:var(--amber);background:rgba(255,184,77,.06);border:1px solid rgba(255,184,77,.18);border-radius:10px;padding:7px 9px}
-  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
-  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:9px;font-size:12px;cursor:pointer}
-  .btn.primary{background:linear-gradient(180deg,#2f7ddb,#235fae);border-color:#3f8fe8;color:white;font-weight:600}
-  .btn:hover{filter:brightness(1.08)}
-  .status-select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 9px;font-size:12px;max-width:150px}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .pack{font-size:11px;color:var(--green)}
-  .copy{font-size:11px;color:var(--muted)}
-  .links{display:flex;gap:8px;flex-wrap:wrap}
-  .link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);padding:8px 11px;border-radius:10px;font-size:12px;color:var(--text)}
-  .link:hover{border-color:#3f6ea8;text-decoration:none}
-  .funnel{display:grid;gap:8px}
-  .frow{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
-  .bar{height:8px;border-radius:999px;background:#0b1424;overflow:hidden;border:1px solid var(--line)}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#2f7ddb,#4da3ff)}
-  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  .step{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,17,32,.35)}
-  .step b{display:block;font-size:12px;margin-bottom:4px}
-  .step code{font-size:11px;color:#9fd0ff;word-break:break-all}
-  code{font-family:Consolas,monospace;font-size:.92em;background:rgba(10,17,32,.6);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
-  .step p{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
-  footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.6}
-  .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
-  @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}h1{font-size:24px}}
+:root{
+  color-scheme: dark;
+  --font: "Segoe UI Variable", "Segoe UI", Inter, system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  --mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --bg:#060b14;
+  --bg-2:#0a1220;
+  --panel:rgba(14,23,40,.82);
+  --panel-solid:#0e1728;
+  --panel-2:#111c30;
+  --card:#0d1727;
+  --text:#e9f0fa;
+  --muted:#8fa2bd;
+  --line:rgba(126,156,196,.17);
+  --line-strong:rgba(126,156,196,.34);
+  --ring-track:#1b2942;
+  --topbar:rgba(6,11,20,.76);
+  --code-bg:#0a1423;
+  --code-text:#9ecbff;
+  --toast-bg:#e9f0fa;
+  --toast-text:#07101f;
+
+  --accent:#60a5fa;
+  --accent-2:#8b5cf6;
+  --cyan:#22d3ee;
+  --green:#34d399;
+  --amber:#fbbf24;
+  --red:#fb7185;
+  --purple:#a78bfa;
+
+  --score-high:#34d399;
+  --score-mid:#fbbf24;
+  --score-low:#64748b;
+
+  --s-new:#94a3b8;
+  --s-shortlisted:#a78bfa;
+  --s-applied:#60a5fa;
+  --s-interview:#34d399;
+  --s-offer:#10b981;
+  --s-rejected:#fb7185;
+  --s-skipped:#64748b;
+
+  --tone-blue:#60a5fa;
+  --tone-violet:#a78bfa;
+  --tone-green:#34d399;
+  --tone-amber:#fbbf24;
+  --tone-cyan:#22d3ee;
+  --tone-rose:#fb7185;
+
+  --shadow:0 18px 44px rgba(0,0,0,.34);
+  --shadow-lg:0 30px 80px rgba(0,0,0,.46);
+  --radius:18px;
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f4f7fb;
+  --bg-2:#eaf0f8;
+  --panel:rgba(255,255,255,.88);
+  --panel-solid:#ffffff;
+  --panel-2:#f5f8fc;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#5b6b84;
+  --line:#dbe3ee;
+  --line-strong:#bccbdd;
+  --ring-track:#e4eaf2;
+  --topbar:rgba(248,250,253,.84);
+  --code-bg:#eef3fa;
+  --code-text:#1d4ed8;
+  --toast-bg:#0f172a;
+  --toast-text:#ffffff;
+
+  --accent:#2563eb;
+  --accent-2:#7c3aed;
+  --cyan:#0891b2;
+  --green:#059669;
+  --amber:#b45309;
+  --red:#e11d48;
+  --purple:#7c3aed;
+
+  --score-high:#059669;
+  --score-mid:#b45309;
+  --score-low:#64748b;
+
+  --s-new:#64748b;
+  --s-shortlisted:#7c3aed;
+  --s-applied:#2563eb;
+  --s-interview:#059669;
+  --s-offer:#047857;
+  --s-rejected:#e11d48;
+  --s-skipped:#475569;
+
+  --tone-blue:#2563eb;
+  --tone-violet:#7c3aed;
+  --tone-green:#059669;
+  --tone-amber:#b45309;
+  --tone-cyan:#0891b2;
+  --tone-rose:#e11d48;
+
+  --shadow:0 14px 36px rgba(15,23,42,.07);
+  --shadow-lg:0 24px 60px rgba(15,23,42,.12);
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--text);
+  background:
+    radial-gradient(1000px 620px at 12% -12%, rgba(59,130,246,.20), transparent 60%),
+    radial-gradient(900px 540px at 102% -4%, rgba(139,92,246,.16), transparent 58%),
+    radial-gradient(720px 500px at 48% 108%, rgba(34,211,238,.07), transparent 62%),
+    var(--bg);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html[data-theme="light"] body{
+  background:
+    radial-gradient(1000px 620px at 12% -12%, rgba(37,99,235,.12), transparent 60%),
+    radial-gradient(900px 540px at 102% -4%, rgba(124,58,237,.10), transparent 58%),
+    radial-gradient(720px 500px at 48% 108%, rgba(8,145,178,.06), transparent 62%),
+    var(--bg);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%, #000 18%, transparent 72%);
+  mask-image:radial-gradient(ellipse at 50% 0%, #000 18%, transparent 72%);
+}
+html[data-theme="light"] body::before{opacity:.55}
+.site{position:relative;z-index:1}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+code{
+  font-family:var(--mono);
+  font-size:.9em;
+  color:var(--code-text);
+  background:var(--code-bg);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:1px 5px;
+}
+::selection{background:rgba(96,165,250,.35);color:var(--text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--topbar);
+  border-bottom:1px solid var(--line);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.topbar-inner{
+  max-width:1280px;
+  margin:0 auto;
+  padding:11px 20px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;min-width:0}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  width:38px;height:38px;flex:0 0 auto;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#22d3ee 0%,#3b82f6 48%,#8b5cf6 100%);
+  color:#fff;font-weight:800;font-size:16px;letter-spacing:-.04em;
+  box-shadow:0 8px 22px rgba(59,130,246,.34), inset 0 1px 0 rgba(255,255,255,.28);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text b{font-size:13.5px;letter-spacing:-.01em}
+.brand-text small{font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.topnav{display:flex;align-items:center;gap:2px;margin-left:10px}
+.topnav a{
+  color:var(--muted);font-size:12px;font-weight:600;
+  padding:8px 10px;border-radius:8px;transition:color .15s,background .15s;
+}
+.topnav a:hover{color:var(--text);background:var(--panel-2);text-decoration:none}
+.topbar-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--line);
+  background:var(--panel-2);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:9px;
+  font:inherit;font-size:11.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+  transition:border-color .15s,background .15s,transform .15s,box-shadow .15s,filter .15s;
+}
+.btn:hover{border-color:var(--line-strong);background:var(--panel-solid);text-decoration:none}
+.btn svg{width:13px;height:13px}
+.btn.primary{
+  background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%);
+  border-color:#4f46e5;color:#fff;
+  box-shadow:0 8px 22px rgba(37,99,235,.28);
+}
+.btn.primary:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 12px 28px rgba(37,99,235,.36)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 10px;font-size:11px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.icon-btn{
+  width:36px;height:36px;flex:0 0 auto;
+  display:grid;place-items:center;
+  border:1px solid var(--line);
+  background:var(--panel-2);
+  color:var(--muted);
+  border-radius:9px;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.icon-btn:hover{color:var(--text);border-color:var(--line-strong);background:var(--panel-solid)}
+.icon-btn svg{width:16px;height:16px}
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px 64px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;
+}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(52,211,153,.42), 0 0 12px rgba(52,211,153,.6)}
+  70%{box-shadow:0 0 0 8px rgba(52,211,153,0), 0 0 12px rgba(52,211,153,.6)}
+  100%{box-shadow:0 0 0 0 rgba(52,211,153,0), 0 0 12px rgba(52,211,153,.6)}
+}
+
+/* ---------- hero ---------- */
+.hero{
+  display:grid;
+  grid-template-columns:minmax(0,1.6fr) minmax(320px,.86fr);
+  gap:28px;
+  align-items:stretch;
+  padding:50px 0 26px;
+}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+h1{
+  font-size:clamp(2.2rem,4.6vw,3.55rem);
+  line-height:1.02;
+  letter-spacing:-.045em;
+  margin:14px 0 13px;
+  font-weight:800;
+  max-width:760px;
+}
+.gradient{
+  background:linear-gradient(102deg,#67e8f9 0%,#60a5fa 36%,#a78bfa 72%,#f0abfc 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+}
+html[data-theme="light"] .gradient{background:linear-gradient(102deg,#0891b2 0%,#2563eb 40%,#7c3aed 78%,#c026d3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline{
+  font-size:clamp(.95rem,1.3vw,1.08rem);
+  line-height:1.55;
+  color:var(--text);
+  opacity:.82;
+  margin:0;
+  max-width:640px;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:19px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);
+  background:rgba(17,28,48,.55);
+  padding:6px 9px;border-radius:8px;
+}
+html[data-theme="light"] .chip{background:rgba(255,255,255,.72)}
+.chip svg{width:12px;height:12px;opacity:.75;flex:0 0 auto}
+.chip-accent{color:var(--green);border-color:rgba(52,211,153,.28);background:rgba(52,211,153,.08)}
+html[data-theme="light"] .chip-accent{background:rgba(5,150,105,.07);border-color:rgba(5,150,105,.24)}
+.chip-muted{opacity:.8}
+.chip.sm{font-size:10px;padding:4px 7px;border-radius:6px;font-weight:500;color:var(--text);background:var(--panel-2)}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:25px}
+.hero-actions .btn{padding:10px 15px;font-size:12px}
+
+/* ---------- status card ---------- */
+.status-card{
+  position:relative;
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:17px;
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;
+}
+.status-card::before{
+  content:"";position:absolute;inset:0 0 auto;height:2px;
+  background:linear-gradient(90deg,#22d3ee,#3b82f6 48%,#8b5cf6);
+  opacity:.9;
+}
+.status-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.live-label{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.live-label i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+.mono{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:-.02em;white-space:nowrap}
+.status-list{display:grid;gap:3px;margin:11px 0}
+.status-item{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:11px;border:1px solid transparent;transition:background .15s,border-color .15s}
+.status-item:hover{background:rgba(255,255,255,.025);border-color:var(--line)}
+html[data-theme="light"] .status-item:hover{background:rgba(15,23,42,.025)}
+.status-item > div{flex:1;min-width:0}
+.status-item > div span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.status-item > div b{display:block;font-size:12px;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.si-icon{width:32px;height:32px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;border:1px solid var(--line);color:var(--tone,var(--accent));background:var(--panel-2)}
+.si-icon svg{width:15px;height:15px}
+.state{
+  font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  padding:4px 7px;border-radius:999px;white-space:nowrap;
+  border:1px solid var(--line);color:var(--muted);background:var(--panel-2);
+}
+.state.ok{color:var(--green);border-color:rgba(52,211,153,.26);background:rgba(52,211,153,.07)}
+.state.warn{color:var(--amber);border-color:rgba(251,191,36,.26);background:rgba(251,191,36,.07)}
+html[data-theme="light"] .state.ok{background:rgba(5,150,105,.06);border-color:rgba(5,150,105,.22)}
+html[data-theme="light"] .state.warn{background:rgba(180,83,9,.06);border-color:rgba(180,83,9,.22)}
+.status-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:11px;font-size:10.5px;color:var(--muted)}
+.status-foot a{font-size:10.5px;font-weight:600}
+
+/* ---------- tone helpers ---------- */
+.tone-blue{--tone:var(--tone-blue)}
+.tone-violet{--tone:var(--tone-violet)}
+.tone-green{--tone:var(--tone-green)}
+.tone-amber{--tone:var(--tone-amber)}
+.tone-cyan{--tone:var(--tone-cyan)}
+.tone-rose{--tone:var(--tone-rose)}
+
+/* ---------- kpis ---------- */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:8px 0 22px}
+.kpi{
+  position:relative;overflow:hidden;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  box-shadow:var(--shadow);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.kpi:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+.kpi::before{
+  content:"";position:absolute;top:0;left:12px;right:12px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--tone,var(--accent)),transparent);
+  opacity:.65;
+}
+.kpi-head{display:flex;align-items:center;gap:8px;min-width:0}
+.kpi-icon{
+  width:27px;height:27px;flex:0 0 auto;border-radius:8px;
+  display:grid;place-items:center;
+  color:var(--tone,var(--accent));
+  background:var(--panel-2);
+  border:1px solid var(--line);
+}
+.kpi-icon svg{width:14px;height:14px}
+.kpi-label{font-size:9.5px;line-height:1.2;letter-spacing:.065em;text-transform:uppercase;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi-value{font-size:27px;line-height:1.1;font-weight:800;letter-spacing:-.045em;margin:10px 0 0;font-variant-numeric:tabular-nums}
+.kpi-value small{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:1px}
+.kpi-bar{height:4px;border-radius:999px;background:var(--ring-track);overflow:hidden;margin-top:9px}
+.kpi-bar i{display:block;height:100%;width:calc(var(--pct,0)*1%);border-radius:999px;background:linear-gradient(90deg,var(--tone,var(--accent)),color-mix(in srgb,var(--tone,var(--accent)) 55%,#fff));transition:width .4s ease}
+html[data-theme="light"] .kpi-bar i{background:var(--tone,var(--accent))}
+.kpi-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--muted);margin-top:6px}
+.kpi-foot b{color:var(--tone,var(--accent));font-weight:700}
+
+/* ---------- panels ---------- */
+.panel{
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:17px;
+  box-shadow:var(--shadow);
+}
+.panel-head{display:flex;align-items:flex-start;gap:11px;justify-content:space-between;margin-bottom:14px}
+.panel-head h2{font-size:14.5px;line-height:1.25;letter-spacing:-.015em;margin:0;font-weight:700}
+.panel-head p{font-size:11px;line-height:1.45;color:var(--muted);margin:3px 0 0}
+.panel-head > div{min-width:0}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--muted);
+  border:1px solid var(--line);
+  background:var(--panel-2);
+  padding:4px 7px;border-radius:999px;white-space:nowrap;
+}
+.fineprint{font-size:10.2px;line-height:1.55;color:var(--muted);margin:12px 0 0}
+.fineprint.inline{margin:0}
+.fineprint b{color:var(--text)}
+.overview{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:12px;margin-bottom:30px;scroll-margin-top:82px}
+.funnel-panel{display:flex;flex-direction:column}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.stage{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--panel-2);
+  padding:11px 10px;
+  transition:border-color .15s,transform .15s;
+}
+.stage:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.stage::before{content:"";position:absolute;top:0;left:9px;right:9px;height:2px;border-radius:2px;background:var(--tone,var(--accent));opacity:.75}
+.stage:not(:last-child)::after{
+  content:"";position:absolute;right:-6px;top:50%;
+  width:5px;height:5px;
+  border-top:1.5px solid var(--muted);
+  border-right:1.5px solid var(--muted);
+  transform:translateY(-50%) rotate(45deg);
+  opacity:.55;z-index:2;
+}
+.stage span{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.065em;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage strong{display:block;font-size:25px;line-height:1.1;letter-spacing:-.045em;font-weight:800;color:var(--tone,var(--accent));margin:3px 0 1px;font-variant-numeric:tabular-nums}
+.stage small{display:block;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mixbar{display:flex;gap:2px;height:11px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--ring-track);overflow:hidden}
+.mixbar i{display:block;height:100%;min-width:2px;border-radius:3px;transition:flex .3s ease}
+.mix-new{background:var(--s-new)}
+.mix-shortlisted{background:var(--s-shortlisted)}
+.mix-applied{background:var(--s-applied)}
+.mix-interview{background:var(--s-interview)}
+.mix-offer{background:var(--s-offer)}
+.mix-rejected{background:var(--s-rejected)}
+.mix-skipped{background:var(--s-skipped)}
+.legend{display:flex;flex-wrap:wrap;gap:5px 13px;margin-top:10px}
+.legend-item{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);text-transform:capitalize;white-space:nowrap}
+.legend-item i{width:7px;height:7px;border-radius:2px;flex:0 0 auto}
+.legend-item b{color:var(--text);font-size:10.5px;margin-left:1px;font-variant-numeric:tabular-nums}
+
+/* ---------- brief ---------- */
+.brief-card{display:flex;flex-direction:column}
+.brief-block + .brief-block{margin-top:13px}
+.brief-label{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+.brief-stat b{display:block;font-size:13px;letter-spacing:-.015em;line-height:1.3}
+.brief-stat span{display:block;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-top:3px}
+
+/* ---------- roles ---------- */
+.roles{margin:0 0 30px;scroll-margin-top:82px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:13px}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.75rem);letter-spacing:-.035em;margin:4px 0 0;font-weight:800}
+.section-head p{font-size:11.5px;color:var(--muted);margin:5px 0 0}
+.quick-filters{display:flex;gap:5px;flex-wrap:wrap}
+.qf{
+  font:inherit;font-size:10.5px;font-weight:600;
+  color:var(--muted);
+  background:transparent;
+  border:1px solid var(--line);
+  padding:6px 10px;border-radius:999px;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s;
+}
+.qf:hover{color:var(--text);border-color:var(--line-strong);background:var(--panel-2)}
+.qf.active{background:var(--text);color:var(--bg);border-color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+html[data-theme="light"] .qf.active{background:#0f172a;color:#fff;border-color:#0f172a}
+.filterbar{
+  display:flex;gap:7px;flex-wrap:wrap;align-items:center;
+  padding:9px;
+  margin-bottom:13px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--panel);
+  box-shadow:var(--shadow);
+}
+@media (min-width:900px){
+  .filterbar{position:sticky;top:61px;z-index:30;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+}
+.search-field{position:relative;flex:1 1 250px;min-width:210px}
+.search-field > svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--muted);pointer-events:none}
+.search-field input{
+  width:100%;padding:9px 32px;
+  border:1px solid var(--line);border-radius:8px;
+  background:var(--bg-2);color:var(--text);
+  font:inherit;font-size:11.5px;outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.search-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.search-field input::placeholder{color:var(--muted);opacity:.8}
+.clear-q{
+  position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;display:grid;place-items:center;
+  border:0;border-radius:6px;background:transparent;color:var(--muted);
+  font-size:16px;line-height:1;cursor:pointer;
+}
+.clear-q:hover{background:var(--panel-2);color:var(--text)}
+.filterbar select{
+  padding:9px 28px 9px 9px;
+  border:1px solid var(--line);border-radius:8px;
+  background:var(--bg-2);color:var(--text);
+  font:inherit;font-size:11px;outline:none;cursor:pointer;
+  max-width:170px;
+}
+.filterbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.range-wrap{
+  display:flex;align-items:center;gap:7px;
+  padding:7px 9px;border:1px solid var(--line);border-radius:8px;
+  background:var(--bg-2);color:var(--muted);
+  font-size:10.5px;font-weight:600;white-space:nowrap;
+}
+.range-wrap input[type=range]{width:84px;accent-color:var(--accent);cursor:pointer}
+.range-wrap output{font-family:var(--mono);font-size:10.5px;color:var(--text);min-width:23px;text-align:right}
+.count{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ---------- job grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.job{
+  position:relative;
+  display:flex;flex-direction:column;gap:11px;
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  background:linear-gradient(180deg,var(--panel),var(--panel-2));
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.job::before{
+  content:"";position:absolute;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,var(--job-tone,var(--accent)),transparent);
+  opacity:.45;transition:opacity .18s;
+}
+.job:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow-lg)}
+.job:hover::before{opacity:.95}
+.job.s-new{--job-tone:var(--s-new)}
+.job.s-shortlisted{--job-tone:var(--s-shortlisted)}
+.job.s-applied{--job-tone:var(--s-applied)}
+.job.s-interview{--job-tone:var(--s-interview)}
+.job.s-offer{--job-tone:var(--s-offer)}
+.job.s-rejected{--job-tone:var(--s-rejected)}
+.job.s-skipped{--job-tone:var(--s-skipped)}
+.job-head{display:flex;gap:11px;align-items:flex-start}
+.score-ring{
+  --ring:var(--score-low);
+  width:54px;height:54px;flex:0 0 auto;
+  border-radius:50%;
+  display:grid;place-items:center;
+  position:relative;
+  background:conic-gradient(var(--ring) calc(var(--score,0)*1%), var(--ring-track) 0);
+}
+.score-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.score-ring span{position:relative;z-index:1;font-size:15.5px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.score-ring.high{--ring:var(--score-high)}
+.score-ring.mid{--ring:var(--score-mid)}
+.score-ring.low{--ring:var(--score-low)}
+.job-main{flex:1;min-width:0}
+.job-title-line{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.job h3{
+  font-size:14px;line-height:1.35;letter-spacing:-.012em;font-weight:650;
+  margin:0;min-width:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.job-sub{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:5px}
+.job-sub b{color:var(--text);font-weight:600;font-size:11.5px}
+.job-sub .sep{opacity:.4}
+.avatar{
+  width:17px;height:17px;flex:0 0 auto;border-radius:5px;
+  display:grid;place-items:center;
+  font-size:7.5px;font-weight:800;letter-spacing:-.02em;
+  background:hsl(var(--hue,215) 55% 22%);
+  color:hsl(var(--hue,215) 85% 76%);
+  border:1px solid hsl(var(--hue,215) 60% 38% / .5);
+}
+html[data-theme="light"] .avatar{background:hsl(var(--hue,215) 70% 94%);color:hsl(var(--hue,215) 55% 32%);border-color:hsl(var(--hue,215) 45% 78% / .7)}
+.status{
+  font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.055em;
+  padding:4px 7px;border-radius:999px;white-space:nowrap;
+  color:var(--muted);border:1px solid var(--line);background:var(--panel-2);
+  flex:0 0 auto;
+}
+.status-new{color:var(--s-new);border-color:color-mix(in srgb,var(--s-new) 28%,transparent);background:color-mix(in srgb,var(--s-new) 8%,transparent)}
+.status-shortlisted{color:var(--s-shortlisted);border-color:color-mix(in srgb,var(--s-shortlisted) 30%,transparent);background:color-mix(in srgb,var(--s-shortlisted) 8%,transparent)}
+.status-applied{color:var(--s-applied);border-color:color-mix(in srgb,var(--s-applied) 30%,transparent);background:color-mix(in srgb,var(--s-applied) 8%,transparent)}
+.status-interview,.status-offer{color:var(--s-interview);border-color:color-mix(in srgb,var(--s-interview) 30%,transparent);background:color-mix(in srgb,var(--s-interview) 8%,transparent)}
+.status-rejected{color:var(--s-rejected);border-color:color-mix(in srgb,var(--s-rejected) 28%,transparent);background:color-mix(in srgb,var(--s-rejected) 7%,transparent)}
+.status-skipped{color:var(--s-skipped);border-color:color-mix(in srgb,var(--s-skipped) 28%,transparent);background:color-mix(in srgb,var(--s-skipped) 7%,transparent)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:9.5px;font-weight:500;color:var(--muted);
+  border:1px solid var(--line);
+  background:rgba(17,28,48,.45);
+  padding:3px 6px;border-radius:5px;white-space:nowrap;
+}
+html[data-theme="light"] .tag{background:rgba(255,255,255,.72)}
+.tag svg{width:10px;height:10px;opacity:.75;flex:0 0 auto}
+.tag.pack{color:var(--green);border-color:rgba(52,211,153,.25);background:rgba(52,211,153,.07)}
+html[data-theme="light"] .tag.pack{background:rgba(5,150,105,.06);border-color:rgba(5,150,105,.22)}
+.tag.top{color:#e879f9;border-color:rgba(232,121,249,.28);background:rgba(232,121,249,.07)}
+html[data-theme="light"] .tag.top{color:#a21caf;background:rgba(162,28,175,.05);border-color:rgba(162,28,175,.2)}
+.reasons{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.reasons li{position:relative;padding-left:15px;font-size:10.8px;line-height:1.45;color:var(--text);opacity:.82}
+.reasons li::before{content:"";position:absolute;left:1px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.6;box-shadow:0 0 0 3px rgba(52,211,153,.08)}
+.gaps{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.gap-label{font-size:8.5px;text-transform:uppercase;letter-spacing:.065em;color:var(--amber);font-weight:700;margin-right:2px}
+.gap-chip{font-size:9px;color:var(--amber);background:rgba(251,191,36,.06);border:1px solid rgba(251,191,36,.18);padding:2px 5px;border-radius:4px;white-space:nowrap}
+html[data-theme="light"] .gap-chip{color:#92400e;background:rgba(180,83,9,.05);border-color:rgba(180,83,9,.18)}
+.gap-more{font-size:9px;color:var(--muted)}
+.job-footer{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.job-footer .btn{padding:7px 10px;font-size:10.5px}
+.track{display:flex;align-items:center;gap:4px;margin-left:auto}
+.status-select{
+  max-width:112px;
+  padding:7px 22px 7px 8px;
+  border:1px solid var(--line);border-radius:7px;
+  background:var(--bg-2);color:var(--text);
+  font:inherit;font-size:10.5px;outline:none;cursor:pointer;
+}
+.status-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.track-btn:not(:disabled){color:var(--accent);border-color:color-mix(in srgb,var(--accent) 34%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.copy-btn{width:32px;height:32px;border-radius:7px;margin-left:auto}
+.track + .copy-btn{margin-left:0}
+.copy-btn svg{width:14px;height:14px}
+.empty{
+  grid-column:1/-1;
+  padding:42px 20px;text-align:center;
+  border:1px dashed var(--line-strong);border-radius:14px;
+  background:var(--panel);color:var(--muted);
+}
+.empty svg{width:28px;height:28px;opacity:.45;margin-bottom:7px}
+.empty b{display:block;font-size:13px;color:var(--text);margin-bottom:3px}
+.empty span{font-size:11px}
+.empty .btn{margin-top:13px}
+
+/* ---------- documents / tracker ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;scroll-margin-top:82px}
+.doc-card,.tracker-card{display:flex;flex-direction:column}
+.panel-icon{width:35px;height:35px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel-2);color:var(--tone,var(--accent))}
+.panel-icon svg{width:16px;height:16px}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check-list li{position:relative;padding-left:21px;font-size:11px;line-height:1.5;color:var(--muted)}
+.check-list li::before{content:"";position:absolute;left:0;top:2px;width:13px;height:13px;border-radius:50%;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.check-list li::after{content:"";position:absolute;left:4px;top:5px;width:4px;height:7px;border-right:1.5px solid var(--green);border-bottom:1.5px solid var(--green);transform:rotate(40deg)}
+.card-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.mini-steps{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.mini-steps li{display:flex;gap:9px;align-items:flex-start}
+.mini-steps li > span{width:21px;height:21px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:800;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.mini-steps b{display:block;font-size:11px;line-height:1.3}
+.mini-steps p{font-size:10.2px;line-height:1.45;color:var(--muted);margin:2px 0 0}
+
+/* ---------- search links ---------- */
+.search-panel{margin-bottom:22px;scroll-margin-top:82px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.link{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 10px;
+  border:1px solid var(--line);border-radius:9px;
+  background:var(--panel-2);color:var(--text);
+  font-size:11px;font-weight:600;
+  transition:border-color .15s,transform .15s,background .15s;
+}
+.link:hover{border-color:var(--line-strong);transform:translateY(-1px);background:var(--panel-solid);text-decoration:none}
+.link-mark{
+  width:25px;height:25px;flex:0 0 auto;border-radius:7px;
+  display:grid;place-items:center;
+  font-size:9px;font-weight:800;letter-spacing:-.02em;
+  background:hsl(var(--hue,215) 55% 24%);
+  color:hsl(var(--hue,215) 85% 78%);
+  border:1px solid hsl(var(--hue,215) 55% 38% / .5);
+}
+html[data-theme="light"] .link-mark{background:hsl(var(--hue,215) 75% 94%);color:hsl(var(--hue,215) 55% 32%);border-color:hsl(var(--hue,215) 45% 80% / .7)}
+.link-arrow{width:12px;height:12px;margin-left:auto;color:var(--muted);opacity:.7;flex:0 0 auto}
+
+/* ---------- workflow ---------- */
+.workflow{margin-bottom:22px;scroll-margin-top:82px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.step{position:relative;border:1px solid var(--line);border-radius:11px;background:var(--panel-2);padding:11px}
+.step-num{font-family:var(--mono);font-size:9px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.step b{display:block;font-size:11.5px;margin:3px 0 6px}
+.step code{display:block;font-family:var(--mono);font-size:9.5px;line-height:1.45;background:var(--code-bg);border:1px solid var(--line);color:var(--code-text);padding:6px 7px;border-radius:5px;overflow-wrap:anywhere}
+.step p{font-size:10px;line-height:1.45;color:var(--muted);margin:6px 0 0}
+.step p code{display:inline;padding:1px 4px;font-size:.95em}
+
+/* ---------- footer / toast ---------- */
+footer{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:start;gap:18px;
+  border-top:1px solid var(--line);
+  margin-top:30px;padding:22px 0 0;
+  color:var(--muted);font-size:10.5px;line-height:1.65;
+}
+.footer-left{max-width:620px}
+.footer-left b{color:var(--text);font-weight:600}
+.footer-right{text-align:right}
+.toast{
+  position:fixed;left:50%;bottom:22px;z-index:100;
+  transform:translate(-50%,18px);
+  max-width:min(92vw,560px);
+  padding:9px 13px;
+  border-radius:9px;
+  background:var(--toast-bg);color:var(--toast-text);
+  font-size:11px;font-weight:600;line-height:1.45;
+  box-shadow:var(--shadow-lg);
+  opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1160px){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hero{grid-template-columns:1fr;gap:18px;padding-top:38px}
+  .status-card{max-width:640px}
+  .overview{grid-template-columns:1fr}
+  .links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .topnav{display:none}
+  .grid{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topbar-inner{gap:12px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px 46px}
+  .topbar-inner{padding:10px 14px}
+  .brand-text small{display:none}
+  .topbar-actions .btn.ghost{display:none}
+  .hero{padding-top:30px}
+  h1{font-size:clamp(2rem,10vw,2.7rem)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .kpi{padding:11px}
+  .kpi-value{font-size:23px}
+  .kpi-label{white-space:normal}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage:not(:last-child)::after{display:none}
+  .filterbar{position:static}
+  .search-field{flex-basis:100%}
+  .filterbar select{flex:1 1 120px;max-width:none}
+  .range-wrap{flex:1 1 100%;justify-content:space-between}
+  .range-wrap input[type=range]{flex:1}
+  .count{margin-left:0;width:100%}
+  .job{padding:13px}
+  .job-footer .track{margin-left:0;width:100%;order:3}
+  .job-footer .copy-btn{order:2;margin-left:auto}
+  .status-select{flex:1;max-width:none}
+  .links{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+  .section-head{align-items:flex-start}
+  .quick-filters{width:100%}
+  .brief-grid{grid-template-columns:1fr 1fr}
+  .footer-right{text-align:left}
+  .status-card{padding:14px}
+}
+@media (max-width:420px){
+  .kpis{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr}
+  .job-head{gap:9px}
+  .score-ring{width:48px;height:48px}
+  .score-ring::before{inset:4px}
+  .score-ring span{font-size:14px}
+  .job-title-line{flex-direction:column;gap:5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="eyebrow">Job hunt dashboard</div>
-      <h1>Mukeshkannan M</h1>
-      <div class="sub">DevOps Engineer | Azure | Kubernetes (AKS) | Terraform | CI/CD</div>
-      <div class="sub">Thuraiyur, Trichy, Tamil Nadu, India &nbsp;|&nbsp; Target: 7.5 - 8.0 LPA</div>
-      <div class="sub">Baseline snapshot: 2026-12-13 (33 jobs)</div>
+<div class="site">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" title="Back to top">
+        <span class="brand-mark">M</span>
+        <span class="brand-text"><b>Job Search</b><small>Command center</small></span>
+      </a>
+      <nav class="topnav" aria-label="Dashboard sections">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#roles">Roles</a>
+        <a href="#documents">Documents</a>
+        <a href="#workflow">Workflow</a>
+      </nav>
+      <div class="topbar-actions">
+        <a class="btn ghost sm" href="https://github.com/mukesh1513/devops-job-agent/actions/workflows/job-agent.yml" target="_blank" rel="noopener">Latest run</a>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="badge"><span class="dot"></span> Updated 13 Dec 2026, 01:28 PM</div>
   </header>
 
-  <section class="kpis" id="kpis"></section>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> Personal job search command center</div>
+        <h1>Hi, I&rsquo;m <span class="gradient">Mukeshkannan M</span></h1>
+        <p class="headline">DevOps Engineer | Azure | Kubernetes (AKS) | Terraform | CI/CD</p>
+        <div class="hero-chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>Tamil Nadu, India</span>
+          <span class="chip chip-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12M6 8h12M6 21l6-5 6 5M6 13h6a4 4 0 0 0 0-8"/></svg>Target 7.5 - 8.0 LPA</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>3+ years experience</span>
+          <span class="chip chip-muted">Open to relocation</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#roles">Browse 33 roles
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="#pipeline">View pipeline</a>
+        </div>
+      </div>
 
-  <section class="panel">
-    <h2>Pipeline funnel</h2>
-    <div class="funnel" id="funnel"></div>
-  </section>
+      <aside class="status-card" aria-label="Workspace status">
+        <div class="status-head">
+          <span class="live-label"><i></i> Live workspace</span>
+          <span class="mono">14 Dec 2026, 11:10 PM</span>
+        </div>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="si-icon tone-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+            <div><span>Job baseline</span><b>33 roles synced</b></div>
+            <span class="state ok">Ready</span>
+          </div>
+          <div class="status-item">
+            <span class="si-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+            <div><span>Tracker</span><b>8 status updates</b></div>
+            <span class="state ok">Live</span>
+          </div>
+          <div class="status-item">
+            <span class="si-icon tone-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <div><span>Documents</span><b>Local generation</b></div>
+            <span class="state warn">Setup</span>
+          </div>
+        </div>
+        <div class="status-foot">
+          <span>Static on GitHub Pages</span>
+          <a href="https://github.com/mukesh1513/devops-job-agent/actions/workflows/job-agent.yml" target="_blank" rel="noopener">View runs &rarr;</a>
+        </div>
+      </aside>
+    </section>
 
-  <section class="panel">
-    <h2>Tracking</h2>
-    <p class="sub" style="margin:0 0 8px;line-height:1.55">
-      Use <b>Update on GitHub</b> on any job card. It opens a pre-filled issue; submit it and the Action updates
-      <code>data/tracking.json</code> and redeploys this page. Each update is auto-closed.
-      Only <b>@mukesh1513</b> can change the tracker.
-    </p>
-    <p class="sub" style="margin:0;line-height:1.55">
-      Local alternative: <code>python run.py mark --fingerprint FP applied</code>, then
-      <code>python run.py sync</code>, then push. Only company, title, URL, and status are published - never your
-      phone, email, resume, or notes.
-    </p>
-  </section>
+    <section class="kpis" id="kpis" aria-label="Key metrics"></section>
 
-  <section class="panel">
-    <h2>Documents</h2>
-    
-    <p class="sub" style="margin:0 0 8px;line-height:1.55">
-      Hosted document generation is off. Add the <code>PROFILE_JSON</code> and <code>PACK_PASSWORD</code>
-      repository secrets to enable it. Until then, generate packs locally.
-    </p>
-    
-    <p class="sub" style="margin:0;line-height:1.55">
-      Locally: <code>python run.py tailor --job ID</code> writes to
-      <code>job-agent/output/applications/</code>.
-      
-      <br><a href="https://github.com/mukesh1513/devops-job-agent/actions/workflows/job-agent.yml" target="_blank" rel="noopener">Open the latest Action run</a> &rarr;
-      Artifacts &rarr; <code>application-packs</code>.
-      
-    </p>
-  </section>
+    <section class="overview" id="pipeline">
+      <article class="panel funnel-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Pipeline health</h2>
+            <p>Where the 33 roles in this workspace stand right now.</p>
+          </div>
+          <span class="pill">Live</span>
+        </div>
+        <div class="stages" id="stages"></div>
+        <div class="mixbar" id="mixbar" aria-hidden="true"></div>
+        <div class="legend" id="legend"></div>
+        <p class="fineprint">Stages count every role in the baseline plus your tracked statuses. Rejected and skipped roles are exits, not failures.</p>
+      </article>
 
-  <section class="panel">
-    <h2>Find a role</h2>
-    <div class="controls">
-      <input id="q" type="text" placeholder="Search title, company, or location...">
-      <label>Min score <input id="minScore" type="range" min="0" max="100" value="0" step="5"><span id="minScoreVal">0</span></label>
-      <select id="status">
-        <option value="">All statuses</option>
-        <option value="new">New</option>
-        <option value="shortlisted">Shortlisted</option>
-        <option value="applied">Applied</option>
-        <option value="interview">Interview</option>
-        <option value="offer">Offer</option>
-        <option value="rejected">Rejected</option>
-        <option value="skipped">Skipped</option>
-      </select>
-      <select id="source"><option value="">All sources</option><option value="ashby:supabase">ashby:supabase</option><option value="cutshort">cutshort</option><option value="greenhouse:okta">greenhouse:okta</option><option value="jobicy">jobicy</option><option value="workday:accenture">workday:accenture</option><option value="workday:cisco">workday:cisco</option><option value="workday:nvidia">workday:nvidia</option></select>
-      <select id="sort">
-        <option value="score">Sort: best match</option>
-        <option value="posted">Sort: newest</option>
-        <option value="company">Sort: company</option>
-      </select>
-      <span class="count" id="count"></span>
-    </div>
-  </section>
+      <article class="panel brief-card">
+        <div class="panel-head">
+          <div>
+            <h2>Search brief</h2>
+            <p>The filters behind every match.</p>
+          </div>
+          <span class="pill">Target</span>
+        </div>
+        
+        <div class="brief-block">
+          <span class="brief-label">Target roles</span>
+          <div class="chips">
+            <span class="chip sm">DevOps Engineer</span><span class="chip sm">Azure DevOps Engineer</span><span class="chip sm">Cloud DevOps Engineer</span><span class="chip sm">Platform Engineer</span><span class="chip sm">Site Reliability Engineer</span><span class="chip sm">Cloud Engineer</span><span class="chip sm">Infrastructure Engineer</span><span class="chip sm">Build and Release Engineer</span><span class="chip sm">AIOps Engineer</span>
+          </div>
+        </div>
+        
+        
+        <div class="brief-block">
+          <span class="brief-label">Preferred locations</span>
+          <div class="chips">
+            <span class="chip sm">Bengaluru</span><span class="chip sm">Hyderabad</span><span class="chip sm">Chennai</span><span class="chip sm">Pune</span><span class="chip sm">Mumbai</span><span class="chip sm">Remote (India)</span>
+          </div>
+        </div>
+        
+        <div class="brief-grid">
+          <div class="brief-stat"><b>Tamil Nadu, India</b><span>Current base</span></div>
+          <div class="brief-stat"><b>7.5 - 8.0 LPA</b><span>Salary target</span></div>
+        </div>
+        <p class="fineprint">Baseline snapshot 2026-12-13 &middot; 33 roles. Local SQLite is the source of truth; this page is the public sync layer.</p>
+      </article>
+    </section>
 
-  <main class="grid" id="jobs"></main>
+    <section class="roles" id="roles">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Opportunities</div>
+          <h2>Your role shortlist</h2>
+          <p id="count">Loading roles&hellip;</p>
+        </div>
+        <div class="quick-filters" id="quick" aria-label="Quick filters">
+          <button class="qf active" type="button" data-quick="all">All</button>
+          <button class="qf" type="button" data-quick="strong">Top 75+</button>
+          <button class="qf" type="button" data-quick="shortlisted">Shortlisted</button>
+          <button class="qf" type="button" data-quick="packs">With pack</button>
+        </div>
+      </div>
 
-  <section class="panel">
-    <h2>Search directly (login-safe)</h2>
-    <div class="links" id="links"></div>
-    <p class="sub" style="margin:10px 0 0;font-size:11.5px">LinkedIn and Naukri block automated scraping. These links open real searches you can apply through manually or with the assisted-apply agent.</p>
-  </section>
+      <div class="filterbar">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+          <input id="q" type="text" placeholder="Search title, company, or location..." autocomplete="off" aria-label="Search roles">
+          <button class="clear-q" id="clearQ" type="button" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <label class="range-wrap">Match
+          <input id="minScore" type="range" min="0" max="100" value="0" step="5" aria-label="Minimum match score">
+          <output id="minScoreVal">0+</output>
+        </label>
+        <select id="status" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="shortlisted">Shortlisted</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+          <option value="skipped">Skipped</option>
+        </select>
+        <select id="source" aria-label="Filter by source"><option value="">All sources</option></select>
+        <select id="sort" aria-label="Sort roles">
+          <option value="score">Sort: best match</option>
+          <option value="posted">Sort: newest</option>
+          <option value="company">Sort: company</option>
+        </select>
+      </div>
 
-  <section class="panel">
-    <h2>Daily workflow</h2>
-    <div class="steps">
-      <div class="step"><b>1. Refresh jobs</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrapes, scores, tailors resumes, and rebuilds this dashboard.</p></div>
-      <div class="step"><b>2. Review matches</b><code>python run.py list --min-score 60</code><p>Open the pack for the top roles and check the gaps.</p></div>
-      <div class="step"><b>3. Apply</b><code>python run.py apply --job ID</code><p>Opens the posting and prefills known fields. You review and submit.</p></div>
-      <div class="step"><b>4. Track</b><code>python run.py mark ID applied</code><p>Updates the local tracker. Then run <code>python run.py sync</code> to publish it here.</p></div>
-    </div>
-  </section>
+      <div class="grid" id="jobs"></div>
+    </section>
 
-  <footer>
-    Static dashboard - no server, no database, no hosting bill. Deploy this folder to GitHub Pages, Cloudflare Pages, or Netlify.<br>
-    Status updates use short-lived GitHub issues. Contact details and resume files are never included here; packs are uploaded only as an encrypted Action artifact.
-  </footer>
+    <section class="split" id="documents">
+      <article class="panel doc-card">
+        <div class="panel-head">
+          <span class="panel-icon tone-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div>
+            <h2>Application packs</h2>
+            <p>Tailored resumes and cover letters, kept private.</p>
+          </div>
+          <span class="state warn">Setup needed</span>
+        </div>
+        <ul class="check-list">
+          <li>Generated from your private profile inside GitHub Actions.</li>
+          <li>Encrypted with <code>PACK_PASSWORD</code> as a 7z artifact.</li>
+          <li>Never published to this page or committed to the repository.</li>
+        </ul>
+        <p class="fineprint">
+          
+          Add the <code>PROFILE_JSON</code> and <code>PACK_PASSWORD</code> repository secrets to enable hosted packs. Until then, generate them locally.
+          
+        </p>
+        <div class="card-actions">
+          <a class="btn" href="https://github.com/mukesh1513/devops-job-agent/actions/workflows/job-agent.yml" target="_blank" rel="noopener">Open Actions <span aria-hidden="true">&rarr;</span></a>
+          <span class="fineprint inline">Local: <code>python run.py tailor --job ID</code></span>
+        </div>
+      </article>
+
+      <article class="panel tracker-card">
+        <div class="panel-head">
+          <span class="panel-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+          <div>
+            <h2>One-click tracker</h2>
+            <p>Update a role without editing files.</p>
+          </div>
+          <span class="state ok">Live</span>
+        </div>
+        <ol class="mini-steps">
+          <li><span>1</span><div><b>Pick a status</b><p>Choose applied, interview, offer, or any stage on a role card.</p></div></li>
+          <li><span>2</span><div><b>Open the pre-filled issue</b><p>Submit it from the GitHub account that owns the repository.</p></div></li>
+          <li><span>3</span><div><b>It syncs automatically</b><p>The Action updates <code>tracking.json</code>, redeploys this page, and closes the issue.</p></div></li>
+        </ol>
+        <p class="fineprint">
+          Only <b>@mukesh1513</b> can change the tracker. 
+          Company, title, URL, and status are public. Contact details and notes never are.
+        </p>
+      </article>
+    </section>
+
+    <section class="panel search-panel" id="search">
+      <div class="panel-head">
+        <div>
+          <h2>Search directly</h2>
+          <p>Login-safe searches on sites that block automated scraping.</p>
+        </div>
+        <span class="pill">Manual</span>
+      </div>
+      <div class="links" id="links"></div>
+      <p class="fineprint">LinkedIn and Naukri require a real session. These links open genuine searches you can apply through manually or with the assisted-apply agent.</p>
+    </section>
+
+    <section class="panel workflow" id="workflow">
+      <div class="panel-head">
+        <div>
+          <h2>Daily workflow</h2>
+          <p>Local-first commands. The hosted Action runs the same pipeline every morning.</p>
+        </div>
+        <span class="pill">Local-first</span>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><b>Refresh</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrape, score, tailor, and rebuild this page.</p></div>
+        <div class="step"><span class="step-num">02</span><b>Review</b><code>python run.py list --min-score 60</code><p>Open the best packs and check the skill gaps.</p></div>
+        <div class="step"><span class="step-num">03</span><b>Apply</b><code>python run.py apply --job ID</code><p>Prefills known fields; you review and submit.</p></div>
+        <div class="step"><span class="step-num">04</span><b>Track</b><code>python run.py mark ID applied</code><p>Then <code>python run.py sync</code> to publish the change here.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left">
+        <b>Static dashboard &middot; zero hosting bill.</b> No server, no database, no analytics. Deploy the folder to GitHub Pages, Cloudflare Pages, or Netlify.
+      </div>
+      <div class="footer-right">
+        Status updates use short-lived GitHub issues.<br>
+        Contact details and resume files are never published here.
+      </div>
+    </footer>
+  </main>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const JOBS = [{"id": 22, "display_id": "22", "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b", "company": "Gemba Concepts", "title": "Devops Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Gemba-Concepts-0DNrBkap", "source": "cutshort", "posted_date": "2026-11-19", "score": 95, "status": "shortlisted", "reasons": ["Title match: Devops Engineer", "15 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python", "Early-career range (1+ yrs)", "Preferred location: Bengaluru (Bangalore)", "Posted 10d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Istio", "Service Mesh"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 27, "display_id": "27", "fingerprint": "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c", "company": "RockED", "title": "DevOps & AI Infrastructure Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/DevOps-AI-Infrastructure-Engineer-Bengaluru-Bangalore-RockED-lKwbOsFF", "source": "cutshort", "posted_date": "2026-11-13", "score": 94, "status": "shortlisted", "reasons": ["Title match: DevOps & AI Infrastructure Engineer", "12 core skills matched: azure, kubernetes, docker, terraform, ci/cd, cicd, python, git", "Experience fit (3-5 yrs)", "Preferred location: Bengaluru (Bangalore)", "Posted 16d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "FinOps", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 1, "display_id": "S1", "fingerprint": "c96b6a228e82105e33eee987d87f616008650002", "company": "VY SYSTEMS PRIVATE LIMITED", "title": "Devops Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Hyderabad-VY-SYSTEMS-PRIVATE-LIMITED-ictkgYFA", "source": "cutshort", "posted_date": "2026-12-07", "score": 92, "status": "new", "reasons": ["Title match: Devops Engineer", "13 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, python, ansible", "Slight stretch (5+ yrs required)", "Preferred location: Bengaluru (Bangalore)", "Posted 6d ago"], "missing": ["GitHub Actions", "Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": "", "follow_up_at": "", "baseline": true, "tracked_only": false}, {"id": 28, "display_id": "28", "fingerprint": "9c9ed3c68c4d3694f29c12afe4901751873d06cb", "company": "VY SYSTEMS PRIVATE LIMITED", "title": "Devops Engineer", "location": "Mumbai", "url": "https://cutshort.io/job/Devops-Engineer-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-uyt4kl1J", "source": "cutshort", "posted_date": "2026-11-12", "score": 90, "status": "shortlisted", "reasons": ["Title match: Devops Engineer", "12 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python", "Experience level not specified", "Preferred location: Mumbai", "Posted 17d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 32, "display_id": "32", "fingerprint": "ae0345af45bf3c2429da25f4d5b9d42e615d6b22", "company": "Euphoric Thought Technologies", "title": "Devops Engineer", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Devops-Engineer-Bengaluru-Bangalore-Euphoric-Thought-Technologies-HJfkzE4I", "source": "cutshort", "posted_date": "2026-11-09", "score": 88, "status": "shortlisted", "reasons": ["Title match: Devops Engineer", "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, linux, ansible", "Experience level not specified", "Preferred location: Bengaluru (Bangalore)", "Posted 20d ago"], "missing": ["Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 26, "display_id": "26", "fingerprint": "99c94a24a11a1412a163758434af52d6724360e9", "company": "VY SYSTEMS PRIVATE LIMITED", "title": "SRE DevOps", "location": "Mumbai", "url": "https://cutshort.io/job/SRE-DevOps-Mumbai-VY-SYSTEMS-PRIVATE-LIMITED-nuUJkCg1", "source": "cutshort", "posted_date": "2026-11-14", "score": 87, "status": "shortlisted", "reasons": ["Title match: SRE DevOps", "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, git, github", "Experience level not specified", "Preferred location: Mumbai", "Posted 15d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 29, "display_id": "29", "fingerprint": "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc", "company": "Taxmann", "title": "AWS DevOps Engineer", "location": "Delhi", "url": "https://cutshort.io/job/AWS-DevOps-Engineer-Delhi-taxmann-publications-gIClNa2P", "source": "cutshort", "posted_date": "2026-11-12", "score": 86, "status": "shortlisted", "reasons": ["Title match: AWS DevOps Engineer", "17 core skills matched: azure, kubernetes, aks, docker, terraform, azure pipelines, ci/cd, cicd", "Experience fit (4-6 yrs)", "Location: Delhi", "Posted 17d ago"], "missing": ["GitHub Actions", "Jenkins", "Prometheus", "Grafana", "Datadog"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 1, "display_id": "1", "fingerprint": "7fdfdc87d7fe5188a959a493156f8d38d214ffc6", "company": "Okta", "title": "Senior Site Reliability Engineer - Kubernetes & AWS", "location": "Bengaluru", "url": "https://www.okta.com/company/careers/opportunity/8255907?gh_jid=8255907", "source": "greenhouse:okta", "posted_date": "2026-11-24", "score": 85, "status": "shortlisted", "reasons": ["Title match: Senior Site Reliability Engineer - Kubernetes & AWS", "11 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, linux, ansible", "Senior title - possible stretch", "Preferred location: Bengaluru", "Posted 5d ago"], "missing": ["Helm", "ArgoCD", "GitOps", "Prometheus", "Grafana", "Vault"], "salary": "", "employment_type": "Full-time", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 23, "display_id": "23", "fingerprint": "12bcb2a7790c099dbd44f22483bf2c082e52b259", "company": "VY SYSTEMS PRIVATE LIMITED", "title": "GCP Devops", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/GCP-Devops-Bengaluru-Bangalore-VY-SYSTEMS-PRIVATE-LIMITED-wthLlFO1", "source": "cutshort", "posted_date": "2026-11-18", "score": 81, "status": "shortlisted", "reasons": ["Title match: GCP Devops", "10 core skills matched: azure, kubernetes, docker, terraform, ci/cd, cicd, git, github", "Senior stretch (7+ yrs required)", "Preferred location: Bengaluru (Bangalore)", "Posted 11d ago"], "missing": ["GitHub Actions", "Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": true, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 31, "display_id": "31", "fingerprint": "35b459d704519e037e709362e87e8e3c81675d97", "company": "TeleApps", "title": "DevOps Engineer", "location": "Chennai", "url": "https://cutshort.io/job/DevOps-Engineer-Chennai-TeleApps-yQgkWYHG", "source": "cutshort", "posted_date": "2026-11-10", "score": 77, "status": "new", "reasons": ["Title match: DevOps Engineer", "7 core skills matched: azure, ci/cd, cicd, linux, ansible, gcp, aws", "Slight stretch (5+ yrs required)", "Preferred location: Chennai", "Posted 19d ago"], "missing": ["Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 30, "display_id": "30", "fingerprint": "db005c8e01598c9cd5dccb1f9cb1a1450b3d4613", "company": "Improving", "title": "Cloud Engineer (Remote)", "location": "", "url": "https://cutshort.io/job/Cloud-Engineer-Improving-7k4CzZwb", "source": "cutshort", "posted_date": "2026-11-11", "score": 74, "status": "new", "reasons": ["Title match: Cloud Engineer (Remote)", "13 core skills matched: azure, terraform, azure pipelines, ci/cd, cicd, python, git, github", "Slight stretch (5+ yrs required)", "Location not listed", "Posted 18d ago"], "missing": ["GitHub Actions", "RAG", "MCP", "Databricks", "Vault"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 24, "display_id": "24", "fingerprint": "7d002b433208ece14238be200ba3845e32dec16f", "company": "Neuvamacro Technology Pvt Ltd", "title": "DevOps / Integration Engineer (Remote)", "location": "", "url": "https://cutshort.io/job/DevOps-Integration-Engineer-Neuvamacro-Technology-Pvt-Ltd-wL9RgWlH", "source": "cutshort", "posted_date": "2026-11-17", "score": 73, "status": "new", "reasons": ["Title match: DevOps / Integration Engineer (Remote)", "10 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, python, git, github", "Senior stretch (8+ yrs required)", "Location not listed", "Posted 12d ago"], "missing": ["GitHub Actions", "Jenkins"], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 5, "display_id": "5", "fingerprint": "517c2a12850975eb941f69b19343cfbad4438062", "company": "Cisco", "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineer--Backend--Python--Docker--Kubernetes---3-6-Years-_2031321", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 69, "status": "new", "reasons": ["Title match: Software Engineer (Backend| Python| Docker| Kubernetes| 3-6 Years)", "3 core skills matched: kubernetes, docker, python", "Experience fit (3-6 yrs)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 12, "display_id": "12", "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167", "company": "Canonical", "title": "Site Reliability / Gitops Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149553-site-reliability-gitops-engineer", "source": "jobicy", "posted_date": "2026-11-25", "score": 69, "status": "new", "reasons": ["Title match: Site Reliability / Gitops Engineer", "6 core skills matched: docker, ci/cd, cicd, python, linux, ubuntu", "Experience level not specified", "Location: Anywhere", "Posted 4d ago"], "missing": ["GitOps", "Prometheus", "Grafana"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 14, "display_id": "14", "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a", "company": "Canonical", "title": "Senior Site Reliability / Gitops Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer", "source": "jobicy", "posted_date": "2026-11-25", "score": 69, "status": "new", "reasons": ["Title match: Senior Site Reliability / Gitops Engineer", "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu", "Senior title - possible stretch", "Location: Anywhere", "Posted 4d ago"], "missing": ["GitOps", "Prometheus", "Grafana"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 4, "display_id": "4", "fingerprint": "5fe80fb6e71a7070c8068079719f7dd34e25bf3c", "company": "Cisco", "title": "Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineer---Backend--Python--Docker--Kubernetes--6-8-Years-_2031328", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 63, "status": "new", "reasons": ["Title match: Software Engineer (Backend| Python| Docker| Kubernetes| 6-8 Years)", "3 core skills matched: kubernetes, docker, python", "Slight stretch (6+ yrs required)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 13, "display_id": "13", "fingerprint": "ecde082daecb069fcede292ed91970788c13b0d2", "company": "Canonical", "title": "Site Reliability Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149547-site-reliability-engineer", "source": "jobicy", "posted_date": "2026-11-25", "score": 63, "status": "new", "reasons": ["Title match: Site Reliability Engineer", "4 core skills matched: kubernetes, python, linux, ubuntu", "Experience level not specified", "Location: Anywhere", "Posted 4d ago"], "missing": ["Kafka"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 19, "display_id": "19", "fingerprint": "21b483e4c4b93c66600e0707dc77303274f9bba5", "company": "Cutshort Lightning", "title": "Cloud Platform Engineer(GCP)", "location": "Bengaluru (Bangalore)", "url": "https://cutshort.io/job/Cloud-Platform-Engineer-GCP-Bengaluru-Bangalore-Cutshort-Lightning-Q68QoYgc", "source": "cutshort", "posted_date": "2026-11-20", "score": 62, "status": "new", "reasons": ["Title match: Cloud Platform Engineer(GCP)", "5 core skills matched: terraform, ci/cd, cicd, git, gcp", "Senior stretch (8+ yrs required)", "Preferred location: Bengaluru (Bangalore)", "Posted 9d ago"], "missing": [], "salary": "", "employment_type": "FULL_TIME", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 6, "display_id": "6", "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30", "company": "Cisco", "title": "Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Site-Reliability-Engineer---Devops--AWS--Python-GO----8-to-10-years_2028704", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 61, "status": "new", "reasons": ["Title match: Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years", "2 core skills matched: python, aws", "Senior stretch (8+ yrs required)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 33, "display_id": "33", "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e", "company": "Accenture", "title": "Data Platform Engineer", "location": "ATCI-5908774-S2077336, Pune", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336", "source": "workday:accenture", "posted_date": "2026-11-27", "score": 61, "status": "new", "reasons": ["Title match: Data Platform Engineer", "Experience level not specified", "Preferred location: ATCI-5908774-S2077336, Pune", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 11, "display_id": "11", "fingerprint": "c868ddc828674b298e422a38fd8c1db2f9157bb3", "company": "Canonical", "title": "Senior Site Reliability Engineer", "location": "Anywhere", "url": "https://jobicy.com/jobs/149557-senior-site-reliability-engineer-5", "source": "jobicy", "posted_date": "2026-11-25", "score": 59, "status": "new", "reasons": ["Title match: Senior Site Reliability Engineer", "4 core skills matched: kubernetes, python, linux, ubuntu", "Senior title - possible stretch", "Location: Anywhere", "Posted 4d ago"], "missing": [], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 17, "display_id": "17", "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e", "company": "NVIDIA", "title": "Senior DevOps Engineer", "location": "India, Remote", "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109", "source": "workday:nvidia", "posted_date": "2026-11-23", "score": 59, "status": "new", "reasons": ["Title match: Senior DevOps Engineer", "Senior title - possible stretch", "India-based: India, Remote", "Posted 6d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 34, "display_id": "34", "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6", "company": "Accenture", "title": "Cloud Platform Engineer", "location": "ATCI-5769704-S2068895, Bengaluru", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1", "source": "workday:accenture", "posted_date": "2026-11-23", "score": 59, "status": "new", "reasons": ["Title match: Cloud Platform Engineer", "Experience level not specified", "Preferred location: ATCI-5769704-S2068895, Bengaluru", "Posted 6d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 3, "display_id": "3", "fingerprint": "4ebf24cae9c43a118177aa5e3926cf9db73b7c50", "company": "Cisco", "title": "Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)", "location": "Bangalore, India", "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Software-Engineering-Technical-Leader--Backend--Python--Docker--Kubernetes--8--Years-_2031322", "source": "workday:cisco", "posted_date": "2026-11-27", "score": 56, "status": "new", "reasons": ["Title match: Software Engineering Technical Leader (Backend| Python| Docker| Kubernetes| 8+ Years)", "3 core skills matched: kubernetes, docker, python", "Senior stretch (8+ yrs required)", "Preferred location: Bangalore, India", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 10, "display_id": "10", "fingerprint": "627bf003d18b1a417379f32b286984d0437a20be", "company": "Supabase", "title": "Platform Engineer - Compute Capacity", "location": "Anywhere", "url": "https://jobicy.com/jobs/156946-platform-engineer-compute-capacity", "source": "jobicy", "posted_date": "2026-11-25", "score": 56, "status": "new", "reasons": ["Title match: Platform Engineer - Compute Capacity", "3 core skills matched: terraform, python, aws", "Slight stretch (5+ yrs required)", "Location: Anywhere", "Posted 4d ago"], "missing": ["Prometheus", "Grafana", "Pulumi"], "salary": "", "employment_type": "Full-Time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 20, "display_id": "20", "fingerprint": "b670db53800e6686903fdfa0e5588d3d90b7e8e5", "company": "Accenture", "title": "DevOps Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/DevOps-Engineer_ATCI-5547530-S2021541", "source": "workday:accenture", "posted_date": "2026-11-20", "score": 55, "status": "new", "reasons": ["Title match: DevOps Engineer", "Experience level not specified", "Location not listed", "Posted 9d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 7, "display_id": "7", "fingerprint": "9595fe7b997fc0644337e61e81a8205fb31231e4", "company": "Accenture", "title": "Data Platform Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336", "source": "workday:accenture", "posted_date": "2026-11-27", "score": 54, "status": "new", "reasons": ["Title match: Data Platform Engineer", "Experience level not specified", "Location not listed", "Posted 2d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 21, "display_id": "21", "fingerprint": "4b99a15ab3b336b950fca8deb2ff1ef60dd94b48", "company": "Supabase", "title": "Storage Platform Engineer", "location": "Remote, Global", "url": "https://jobs.ashbyhq.com/supabase/463d8cd7-3092-44eb-b80e-8d21008e569e", "source": "ashby:supabase", "posted_date": "2026-11-19", "score": 53, "status": "new", "reasons": ["Title match: Storage Platform Engineer", "3 core skills matched: kubernetes, linux, aws", "Senior stretch (7+ yrs required)", "Remote-friendly: Remote, Global", "Posted 10d ago"], "missing": [], "salary": "", "employment_type": "FullTime", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 9, "display_id": "9", "fingerprint": "cb708ee01160a44fa6ecae9cfaed5ad3f33dc1a5", "company": "Accenture", "title": "Kubernetes/OpenShift Administrator", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Oslo/Kubernetes-OpenShift-Administrator_R00368019", "source": "workday:accenture", "posted_date": "2026-11-26", "score": 52, "status": "new", "reasons": ["Title match: Kubernetes/OpenShift Administrator", "1 core skills matched: kubernetes", "Experience level not specified", "Location not listed", "Posted 3d ago"], "missing": ["OpenShift"], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 18, "display_id": "18", "fingerprint": "5dc3fc561995541f7a909fea611904a65f94d3a7", "company": "Accenture", "title": "Cloud Platform Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1", "source": "workday:accenture", "posted_date": "2026-11-23", "score": 52, "status": "new", "reasons": ["Title match: Cloud Platform Engineer", "Experience level not specified", "Location not listed", "Posted 6d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 15, "display_id": "15", "fingerprint": "3339ba521fa0062703f066faec4c4726f9fc9afc", "company": "Accenture", "title": "Senior Linux Cloud Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Sofia/Senior-Linux-Cloud-Engineer_R00374501", "source": "workday:accenture", "posted_date": "2026-11-25", "score": 49, "status": "new", "reasons": ["Title match: Senior Linux Cloud Engineer", "1 core skills matched: linux", "Senior title - possible stretch", "Location not listed", "Posted 4d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 25, "display_id": "25", "fingerprint": "ee636d3a092cdc9c0108fb5986b41072f512c4e5", "company": "Accenture", "title": "Cloud Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Canberra-65-Canberra-Avenue-Bldg/Cloud-Engineer_R00371526", "source": "workday:accenture", "posted_date": "2026-11-16", "score": 48, "status": "new", "reasons": ["Title match: Cloud Engineer", "Experience level not specified", "Location not listed", "Posted 13d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}, {"id": 16, "display_id": "16", "fingerprint": "f2fb2c6b6fd8c117d615d1e2adcce292c0909133", "company": "Accenture", "title": "Senior Cloud Engineer", "location": "", "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Athens/Senior-Cloud-Engineer_R00347961", "source": "workday:accenture", "posted_date": "2026-11-24", "score": 46, "status": "new", "reasons": ["Title match: Senior Cloud Engineer", "Senior title - possible stretch", "Location not listed", "Posted 5d ago"], "missing": [], "salary": "", "employment_type": "Full-time", "has_pack": false, "applied_at": null, "follow_up_at": null, "baseline": true, "tracked_only": false}];
@@ -200,20 +1055,104 @@ const REPO_OWNER = "mukesh1513";
 const ACTIONS_URL = "https://github.com/mukesh1513/devops-job-agent/actions/workflows/job-agent.yml";
 const DOCS_ENABLED = false;
 
+const STATUS_ORDER = ["new", "shortlisted", "applied", "interview", "offer", "rejected", "skipped"];
+const STATUS_LABELS = {
+  new: "New",
+  shortlisted: "Shortlisted",
+  applied: "Applied",
+  interview: "Interview",
+  offer: "Offer",
+  rejected: "Rejected",
+  skipped: "Skipped",
+};
+const STATUS_OPTIONS = [
+  ["shortlisted", "Shortlisted"],
+  ["applied", "Applied"],
+  ["interview", "Interview"],
+  ["offer", "Offer"],
+  ["rejected", "Rejected"],
+  ["skipped", "Skipped"],
+  ["new", "Reset to new"],
+];
+
+const ICON = {
+  briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+  gauge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>',
+  calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3l2.1 5.2L19.5 9l-4 3.9.9 5.5L12 15.8 7.6 18.4l.9-5.5-4-3.9 5.4-.8z"/></svg>',
+  searchOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3M8 8l6 6M14 8l-6 6"/></svg>',
+};
+
 const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ESC_MAP[char]);
 
-function scoreClass(s){ return s >= 75 ? "high" : s >= 55 ? "mid" : "low"; }
-function statusClass(s){ return ["applied","interview","offer","rejected","shortlisted"].includes(s) ? s : ""; }
+const EMPTY = `
+  <div class="empty">
+    ${ICON.searchOff}
+    <b>No roles match these filters</b>
+    <span>Widen the score range, clear the search, or reset the filters.</span>
+    <button class="btn" type="button" data-reset>Reset filters</button>
+  </div>`;
 
-function b64url(text){
+let quick = "all";
+let toastTimer = null;
+
+function scoreClass(score) {
+  return score >= 75 ? "high" : score >= 55 ? "mid" : "low";
+}
+
+function statusKey(status) {
+  const value = String(status || "new");
+  return STATUS_ORDER.includes(value) ? value : "new";
+}
+
+function prettySource(source) {
+  const raw = String(source || "").trim();
+  if (!raw) return "Direct";
+  const tail = raw.includes(":") ? raw.split(":").pop() : raw;
+  return tail.replace(/[-_]/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function initials(value) {
+  const words = String(value || "").trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return "?";
+  return words.slice(0, 2).map((word) => word[0]).join("").toUpperCase().slice(0, 2);
+}
+
+function hueFor(value) {
+  const text = String(value || "");
+  let hash = 0;
+  for (let index = 0; index < text.length; index += 1) {
+    hash = (hash * 31 + text.charCodeAt(index)) % 360;
+  }
+  return hash;
+}
+
+function shortDate(value) {
+  const raw = String(value || "");
+  if (!raw) return "";
+  const date = new Date(raw.includes("T") ? raw : `${raw}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return raw;
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+}
+
+function b64url(text) {
   const bytes = new TextEncoder().encode(text);
   let binary = "";
-  bytes.forEach(b => { binary += String.fromCharCode(b); });
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-function trackIssueUrl(job, status){
+function trackIssueUrl(job, status) {
   const payload = {
     fingerprint: job.fingerprint,
     status,
@@ -230,138 +1169,361 @@ function trackIssueUrl(job, status){
   return `https://github.com/${REPO_SLUG}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
-function renderKpis(){
-  const items = [
-    ["Jobs tracked", STATS.total_jobs, "all sources"],
-    ["Strong matches", STATS.high_matches, "score 70+"],
-    ["Avg match", STATS.avg_score, "out of 100"],
-    ["Applications", STATS.applied, "submitted"],
-    ["Interviews", STATS.interviews, "incl. offers"],
-    ["Response rate", STATS.applied ? Math.round(100*STATS.interviews/STATS.applied)+"%" : "0%", "interviews / applied"],
-  ];
-  $("kpis").innerHTML = items.map(([label,value,hint]) => `
-    <div class="kpi"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="hint">${esc(hint)}</div></div>
-  `).join("");
-}
-
-function renderFunnel(){
-  const order = ["new","shortlisted","applied","interview","offer","rejected","skipped"];
+function renderKpis() {
+  const total = Number(STATS.total_jobs) || 0;
   const counts = STATS.status_counts || {};
-  const max = Math.max(1, ...order.map(s => counts[s] || 0));
-  $("funnel").innerHTML = order.map(s => `
-    <div class="frow"><span>${esc(s)}</span><span class="bar"><i style="width:${Math.round(100*(counts[s]||0)/max)}%"></i></span><span>${counts[s]||0}</span></div>
-  `).join("");
-}
-
-function renderLinks(){
-  $("links").innerHTML = LINKS.map(l => `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join("");
-}
-
-function jobCard(j){
-  const reasons = (j.reasons || []).slice(0,3).map(r => `<li>${esc(r)}</li>`).join("");
-  const gaps = (j.missing || []).length ? `<div class="gaps">Gaps: ${esc(j.missing.slice(0,5).join(", "))}</div>` : "";
-  const salary = j.salary ? `<span class="pill">${esc(j.salary)}</span>` : "";
-  const posted = j.posted_date ? `<span class="pill">Posted ${esc(j.posted_date)}</span>` : "";
-  const baseline = j.baseline ? '<span class="pill">Baseline</span>' : "";
-  const tracked = j.tracked_only ? '<span class="pill">Tracked</span>' : "";
-  const cmd = j.fingerprint
-    ? `python run.py mark --fingerprint ${j.fingerprint} applied`
-    : `python run.py mark ${j.id} applied`;
-  const statuses = [
-    ["shortlisted", "Shortlisted"],
-    ["applied", "Applied"],
-    ["interview", "Interview"],
-    ["offer", "Offer"],
-    ["rejected", "Rejected"],
-    ["skipped", "Skipped"],
-    ["new", "Reset to new"],
+  const pct = (value) => total ? Math.max(0, Math.min(100, Math.round((100 * (Number(value) || 0)) / total))) : 0;
+  const items = [
+    { label: "Roles tracked", value: total, hint: "baseline + live", icon: ICON.briefcase, tone: "blue", bar: 100, foot: "synced" },
+    { label: "Strong matches", value: STATS.high_matches || 0, hint: "score 70+", icon: ICON.target, tone: "violet", bar: pct(STATS.high_matches), foot: `${pct(STATS.high_matches)}%` },
+    { label: "Avg match", value: STATS.avg_score ?? 0, hint: "out of 100", icon: ICON.gauge, tone: "cyan", bar: pct(STATS.avg_score), foot: `${Math.round(Number(STATS.avg_score) || 0)}%` },
+    { label: "Shortlisted", value: counts.shortlisted || 0, hint: "ready to review", icon: ICON.bookmark, tone: "amber", bar: pct(counts.shortlisted), foot: `${pct(counts.shortlisted)}%` },
+    { label: "Applications", value: STATS.applied || 0, hint: "submitted", icon: ICON.send, tone: "green", bar: pct(STATS.applied), foot: `${pct(STATS.applied)}%` },
+    { label: "Interviews", value: STATS.interviews || 0, hint: "incl. offers", icon: ICON.chat, tone: "rose", bar: pct(STATS.interviews), foot: `${pct(STATS.interviews)}%` },
   ];
-  const trackControls = (REPO_SLUG && j.fingerprint) ? `
-      <select class="status-select" aria-label="New status">
-        <option value="">Update status...</option>
-        ${statuses.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
-      </select>
-      <button class="btn" data-track="${esc(j.fingerprint)}" disabled title="Choose a status first">Update on GitHub &#8599;</button>` : "";
-  return `
-  <article class="job">
-    <div class="job-top">
-      <div class="score ${scoreClass(j.score)}">${esc(j.score)}</div>
-      <div style="min-width:0">
-        <h3>${esc(j.title)}</h3>
-        <div class="company">${esc(j.company)}</div>
-        <div class="loc">${esc(j.location || "Location not listed")}</div>
+  $("kpis").innerHTML = items.map((item) => `
+    <div class="kpi tone-${item.tone}">
+      <div class="kpi-head">
+        <span class="kpi-icon">${item.icon}</span>
+        <span class="kpi-label">${esc(item.label)}</span>
       </div>
-      <span class="status ${statusClass(j.status)}">${esc(j.status)}</span>
+      <div class="kpi-value">${esc(item.value)}</div>
+      <div class="kpi-bar"><i style="--pct:${item.bar}"></i></div>
+      <div class="kpi-foot"><span>${esc(item.hint)}</span><b>${esc(item.foot)}</b></div>
+    </div>`).join("");
+}
+
+function renderPipeline() {
+  const counts = STATS.status_counts || {};
+  const total = Number(STATS.total_jobs) || 0;
+  const pct = (value) => total ? Math.round((100 * (Number(value) || 0)) / total) : 0;
+  const stages = [
+    { label: "Discovered", value: total, sub: `${total} scored`, tone: "blue" },
+    { label: "Shortlisted", value: counts.shortlisted || 0, sub: `${pct(counts.shortlisted)}% of pool`, tone: "violet" },
+    { label: "Applied", value: STATS.applied || 0, sub: "submitted", tone: "cyan" },
+    { label: "Interviews", value: STATS.interviews || 0, sub: "incl. offers", tone: "green" },
+  ];
+  $("stages").innerHTML = stages.map((stage) => `
+    <div class="stage tone-${stage.tone}">
+      <span>${esc(stage.label)}</span>
+      <strong>${esc(stage.value)}</strong>
+      <small>${esc(stage.sub)}</small>
+    </div>`).join("");
+
+  const active = STATUS_ORDER.filter((status) => (counts[status] || 0) > 0);
+  $("mixbar").innerHTML = active.length
+    ? active.map((status) => `<i class="mix-${status}" style="flex:${counts[status]}" title="${esc(STATUS_LABELS[status])}: ${counts[status]}"></i>`).join("")
+    : '<i class="mix-new" style="flex:1"></i>';
+
+  $("legend").innerHTML = STATUS_ORDER.map((status) => `
+    <span class="legend-item"><i class="mix-${status}"></i>${esc(STATUS_LABELS[status])}<b>${counts[status] || 0}</b></span>`).join("");
+}
+
+function renderLinks() {
+  $("links").innerHTML = LINKS.map((link, index) => `
+    <a class="link" href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">
+      <span class="link-mark" style="--hue:${(index * 47 + 195) % 360}">${esc(initials(link.name))}</span>
+      <span>${esc(link.name)}</span>
+      <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>
+    </a>`).join("");
+}
+
+function populateSources() {
+  const sources = [...new Set(JOBS.map((job) => job.source).filter(Boolean))]
+    .sort((left, right) => prettySource(left).localeCompare(prettySource(right)));
+  $("source").innerHTML = '<option value="">All sources</option>' + sources
+    .map((source) => `<option value="${esc(source)}">${esc(prettySource(source))}</option>`)
+    .join("");
+}
+
+function jobCard(job) {
+  const status = statusKey(job.status);
+  const score = Math.max(0, Math.min(100, Number(job.score) || 0));
+  const reasons = (job.reasons || []).filter(Boolean).slice(0, 3);
+  const gaps = (job.missing || []).filter(Boolean);
+  const company = job.company || "Company not listed";
+  const command = job.fingerprint
+    ? `python run.py mark --fingerprint ${job.fingerprint} applied`
+    : (job.id ? `python run.py mark ${job.id} applied` : "");
+
+  const reasonsHtml = reasons.length
+    ? `<ul class="reasons">${reasons.map((reason) => `<li>${esc(reason)}</li>`).join("")}</ul>`
+    : "";
+  const gapsHtml = gaps.length
+    ? `<div class="gaps" title="Missing: ${esc(gaps.join(", "))}">
+        <span class="gap-label">Gaps</span>
+        ${gaps.slice(0, 4).map((gap) => `<span class="gap-chip">${esc(gap)}</span>`).join("")}
+        ${gaps.length > 4 ? `<span class="gap-more">+${gaps.length - 4}</span>` : ""}
+      </div>`
+    : "";
+
+  const sourceTag = job.source
+    ? `<span class="tag" title="Source: ${esc(job.source)}">${ICON.globe}${esc(prettySource(job.source))}</span>`
+    : "";
+  const postedTag = job.posted_date
+    ? `<span class="tag" title="Posted date">${ICON.calendar}${esc(shortDate(job.posted_date))}</span>`
+    : "";
+  const salaryTag = job.salary ? `<span class="tag">${esc(job.salary)}</span>` : "";
+  const topTag = score >= 85 ? `<span class="tag top" title="Top match in this workspace">${ICON.star} Top match</span>` : "";
+  const packTag = job.has_pack
+    ? `<span class="tag pack" title="Tailored pack generated and stored in the encrypted artifact">${ICON.lock} Pack ready</span>`
+    : "";
+  const baselineTag = job.baseline
+    ? '<span class="tag" title="Committed baseline snapshot, refreshed daily">Snapshot</span>'
+    : "";
+  const trackedTag = job.tracked_only
+    ? '<span class="tag" title="Tracking entry without a current live listing">Tracked</span>'
+    : "";
+
+  const trackControls = (REPO_SLUG && job.fingerprint)
+    ? `<div class="track">
+        <select class="status-select" aria-label="New status for ${esc(job.title)} at ${esc(company)}">
+          <option value="">Set status...</option>
+          ${STATUS_OPTIONS.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
+        </select>
+        <button class="btn track-btn" type="button" data-track="${esc(job.fingerprint)}" disabled title="Choose a status first">Update on GitHub &#8599;</button>
+      </div>`
+    : "";
+
+  const openButton = job.url
+    ? `<a class="btn primary" href="${esc(job.url)}" target="_blank" rel="noopener noreferrer">View role ${ICON.arrow}</a>`
+    : "";
+  const copyButton = command
+    ? `<button class="icon-btn copy-btn" type="button" data-cmd="${esc(command)}" title="Copy: ${esc(command)}" aria-label="Copy local tracking command">${ICON.copy}</button>`
+    : "";
+
+  return `
+  <article class="job s-${status}">
+    <div class="job-head">
+      <div class="score-ring ${scoreClass(score)}" style="--score:${score}" role="img" aria-label="Match score ${score} out of 100" title="Match score ${score} out of 100"><span>${esc(score)}</span></div>
+      <div class="job-main">
+        <div class="job-title-line">
+          <h3 title="${esc(job.title)}">${esc(job.title)}</h3>
+          <span class="status status-${status}">${esc(STATUS_LABELS[status])}</span>
+        </div>
+        <div class="job-sub">
+          <span class="avatar" style="--hue:${hueFor(company)}">${esc(initials(company))}</span>
+          <b>${esc(company)}</b>
+          <span class="sep">&middot;</span>
+          <span>${esc(job.location || "Location not listed")}</span>
+        </div>
+      </div>
     </div>
-    <div class="meta">
-      <span class="pill">${esc(j.source)}</span>
-      ${posted}${salary}${baseline}${tracked}
-      ${j.has_pack ? '<span class="pill" style="color:var(--green);border-color:rgba(53,208,127,.3)">Pack (private)</span>' : ""}
-    </div>
-    <ul class="reasons">${reasons}</ul>
-    ${gaps}
-    <div class="actions">
-      <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting &#8599;</a>
+    <div class="tags">${topTag}${sourceTag}${postedTag}${salaryTag}${packTag}${baselineTag}${trackedTag}</div>
+    ${reasonsHtml}
+    ${gapsHtml}
+    <div class="job-footer">
+      ${openButton}
       ${trackControls}
-      <button class="btn" data-cmd="${esc(cmd)}">Copy local command</button>
-      <span class="copy">#${esc(j.display_id || j.id || "baseline")}</span>
+      ${copyButton}
     </div>
   </article>`;
 }
 
-function render(){
-  const q = $("q").value.toLowerCase().trim();
-  const min = Number($("minScore").value);
+function render() {
+  const query = $("q").value.trim().toLowerCase();
+  const minScore = Number($("minScore").value) || 0;
   const status = $("status").value;
   const source = $("source").value;
   const sort = $("sort").value;
 
-  let rows = JOBS.filter(j =>
-    j.score >= min &&
-    (!status || j.status === status) &&
-    (!source || j.source === source) &&
-    (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q))
-  );
-
-  if (sort === "posted") rows.sort((a,b) => String(b.posted_date).localeCompare(String(a.posted_date)));
-  else if (sort === "company") rows.sort((a,b) => String(a.company).localeCompare(String(b.company)));
-  else rows.sort((a,b) => b.score - a.score);
-
-  $("count").textContent = `${rows.length} of ${JOBS.length} jobs`;
-  $("jobs").innerHTML = rows.length ? rows.map(jobCard).join("") : `<div class="empty">No jobs match these filters. Run the pipeline or widen the score range.</div>`;
-
-  document.querySelectorAll("[data-cmd]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy local command", 1200); }
-      catch { btn.textContent = btn.dataset.cmd; }
-    });
+  const rows = JOBS.filter((job) => {
+    const score = Number(job.score) || 0;
+    if (score < minScore) return false;
+    if (status && job.status !== status) return false;
+    if (source && job.source !== source) return false;
+    if (quick === "packs" && !job.has_pack) return false;
+    if (query && !`${job.title} ${job.company} ${job.location} ${job.source}`.toLowerCase().includes(query)) return false;
+    return true;
   });
 
-  document.querySelectorAll("[data-track]").forEach(btn => {
-    const card = btn.closest(".job");
-    const select = card ? card.querySelector(".status-select") : null;
-    if (select) {
-      select.addEventListener("change", () => { btn.disabled = !select.value; });
-    }
-    btn.addEventListener("click", () => {
-      const status = select ? select.value : "";
-      if (!status) {
-        if (select) select.focus();
-        return;
-      }
-      const job = JOBS.find(item => item.fingerprint === btn.dataset.track);
-      if (job) window.open(trackIssueUrl(job, status), "_blank", "noopener");
-    });
+  if (sort === "posted") {
+    rows.sort((left, right) => String(right.posted_date || "").localeCompare(String(left.posted_date || "")));
+  } else if (sort === "company") {
+    rows.sort((left, right) => String(left.company || "").localeCompare(String(right.company || "")));
+  } else {
+    rows.sort((left, right) => (Number(right.score) || 0) - (Number(left.score) || 0)
+      || String(right.posted_date || "").localeCompare(String(left.posted_date || "")));
+  }
+
+  $("count").textContent = `${rows.length} of ${JOBS.length} roles`;
+  $("jobs").innerHTML = rows.length ? rows.map(jobCard).join("") : EMPTY;
+}
+
+function setQuickUI(name) {
+  document.querySelectorAll("[data-quick]").forEach((button) => {
+    const active = button.dataset.quick === name;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
   });
 }
 
-["q","minScore","status","source","sort"].forEach(id => {
-  const el = $(id);
-  el.addEventListener("input", () => { if(id==="minScore") $("minScoreVal").textContent = el.value; render(); });
-  el.addEventListener("change", render);
+function applyQuick(name) {
+  quick = name;
+  const minScore = $("minScore");
+  if (name === "strong") {
+    minScore.value = 75;
+    $("minScoreVal").textContent = "75+";
+    $("status").value = "";
+  } else if (name === "shortlisted") {
+    minScore.value = 0;
+    $("minScoreVal").textContent = "0+";
+    $("status").value = "shortlisted";
+  } else if (name === "packs") {
+    minScore.value = 0;
+    $("minScoreVal").textContent = "0+";
+    $("status").value = "";
+  } else {
+    minScore.value = 0;
+    $("minScoreVal").textContent = "0+";
+    $("status").value = "";
+  }
+  setQuickUI(name);
+  render();
+}
+
+function clearQuick() {
+  if (quick !== "all") {
+    quick = "all";
+    setQuickUI("all");
+  }
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (error) {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    let copied = false;
+    try { copied = document.execCommand("copy"); } catch (fallbackError) { copied = false; }
+    area.remove();
+    return copied;
+  }
+}
+
+function toast(message, duration = 2200) {
+  const element = $("toast");
+  element.textContent = message;
+  element.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => element.classList.remove("show"), duration);
+}
+
+function applyTheme(theme) {
+  const next = theme === "light" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("ja-theme", next); } catch (error) {}
+  const button = $("themeToggle");
+  const isLight = next === "light";
+  button.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  button.setAttribute("aria-pressed", isLight ? "true" : "false");
+}
+
+$("themeToggle").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 });
 
-renderKpis(); renderFunnel(); renderLinks(); render();
+$("quick").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-quick]");
+  if (button) applyQuick(button.dataset.quick);
+});
+
+const queryInput = $("q");
+queryInput.addEventListener("input", () => {
+  $("clearQ").hidden = !queryInput.value;
+  clearQuick();
+  render();
+});
+
+$("clearQ").addEventListener("click", () => {
+  queryInput.value = "";
+  $("clearQ").hidden = true;
+  clearQuick();
+  render();
+  queryInput.focus();
+});
+
+$("minScore").addEventListener("input", () => {
+  $("minScoreVal").textContent = `${$("minScore").value}+`;
+  clearQuick();
+  render();
+});
+
+$("status").addEventListener("change", () => { clearQuick(); render(); });
+$("source").addEventListener("change", () => { clearQuick(); render(); });
+$("sort").addEventListener("change", render);
+
+$("jobs").addEventListener("change", (event) => {
+  const select = event.target.closest(".status-select");
+  if (!select) return;
+  const card = select.closest(".job");
+  const button = card ? card.querySelector(".track-btn") : null;
+  if (button) {
+    button.disabled = !select.value;
+    button.title = select.value ? "Opens a pre-filled GitHub issue" : "Choose a status first";
+  }
+});
+
+$("jobs").addEventListener("click", async (event) => {
+  const trackButton = event.target.closest("[data-track]");
+  if (trackButton) {
+    const card = trackButton.closest(".job");
+    const select = card ? card.querySelector(".status-select") : null;
+    const status = select ? select.value : "";
+    if (!status) {
+      if (select) select.focus();
+      return;
+    }
+    const job = JOBS.find((item) => item.fingerprint === trackButton.dataset.track);
+    if (job) window.open(trackIssueUrl(job, status), "_blank", "noopener");
+    return;
+  }
+
+  const copyButton = event.target.closest("[data-cmd]");
+  if (copyButton) {
+    const command = copyButton.dataset.cmd;
+    const copied = await copyText(command);
+    toast(copied ? "Local tracking command copied." : `Copy failed. Command:\n${command}`, copied ? 2200 : 6000);
+    return;
+  }
+
+  const resetButton = event.target.closest("[data-reset]");
+  if (resetButton) {
+    queryInput.value = "";
+    $("clearQ").hidden = true;
+    $("minScore").value = 0;
+    $("minScoreVal").textContent = "0+";
+    $("status").value = "";
+    $("source").value = "";
+    $("sort").value = "score";
+    quick = "all";
+    setQuickUI("all");
+    render();
+    queryInput.focus();
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+  event.preventDefault();
+  queryInput.focus();
+});
+
+populateSources();
+renderKpis();
+renderPipeline();
+renderLinks();
+setQuickUI("all");
+applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+render();
 </script>
 </body>
 </html>

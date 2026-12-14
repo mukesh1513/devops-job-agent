@@ -1,200 +1,282 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Hunt Dashboard - {{ name }}</title>
+<meta name="description" content="A private, static job-search command center for {{ name }}.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Job Search Command Center - {{ name }}</title>
+<script>
+  try {
+    var savedTheme = localStorage.getItem("ja-theme");
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (e) {}
+</script>
 <style>
-  :root{
-    --bg:#0a1120; --bg2:#0e1729; --panel:#121d31; --panel2:#16233a;
-    --text:#e8eef8; --muted:#8fa2bd; --line:#22324d; --accent:#4da3ff;
-    --green:#35d07f; --amber:#ffb84d; --red:#ff6b6b; --purple:#a78bfa;
-    --shadow:0 18px 40px rgba(0,0,0,.28);
-  }
-  *{box-sizing:border-box}
-  body{
-    margin:0; font-family:Inter,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-    background:radial-gradient(1100px 600px at 12% -8%, #15305a 0%, transparent 55%),
-               radial-gradient(900px 500px at 100% 0%, #1b2347 0%, transparent 45%),
-               var(--bg);
-    color:var(--text); min-height:100vh;
-  }
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
-  header{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
-  .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  h1{font-size:30px;margin:6px 0 4px;letter-spacing:-.02em}
-  .sub{color:var(--muted);font-size:13px}
-  .badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:rgba(18,29,49,.75);padding:8px 12px;border-radius:999px;font-size:12px;color:var(--muted)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-  .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
-  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
-  .kpi .label{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-  .kpi .value{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
-  .kpi .hint{font-size:11px;color:var(--muted);margin-top:2px}
-  .panel{background:linear-gradient(180deg,rgba(18,29,49,.92),rgba(14,23,41,.92));border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin:14px 0}
-  .panel h2{font-size:13px;margin:0 0 12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  .controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  input,select,button{font:inherit}
-  .controls input[type=text],.controls select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 11px;outline:none}
-  .controls input[type=text]{flex:1 1 260px;min-width:220px}
-  .controls input[type=range]{accent-color:var(--accent);width:150px}
-  .controls label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
-  .count{font-size:12px;color:var(--muted);margin-left:auto}
-  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .job{background:linear-gradient(180deg,rgba(22,35,58,.95),rgba(15,24,41,.95));border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
-  .job:hover{border-color:#35507a;transform:translateY(-1px)}
-  .job-top{display:flex;gap:12px;align-items:flex-start}
-  .score{min-width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;border:1px solid var(--line);background:var(--bg2)}
-  .score.high{color:var(--green);border-color:rgba(53,208,127,.35);background:rgba(53,208,127,.08)}
-  .score.mid{color:var(--amber);border-color:rgba(255,184,77,.35);background:rgba(255,184,77,.08)}
-  .score.low{color:var(--red);border-color:rgba(255,107,107,.3);background:rgba(255,107,107,.07)}
-  .job h3{font-size:15px;margin:0 0 3px;line-height:1.3}
-  .company{font-size:12.5px;color:var(--text);opacity:.92}
-  .loc{font-size:11.5px;color:var(--muted);margin-top:2px}
-  .status{margin-left:auto;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-  .status.applied{color:var(--accent);border-color:rgba(77,163,255,.4);background:rgba(77,163,255,.08)}
-  .status.interview,.status.offer{color:var(--green);border-color:rgba(53,208,127,.4);background:rgba(53,208,127,.08)}
-  .status.rejected{color:var(--red);border-color:rgba(255,107,107,.35);background:rgba(255,107,107,.07)}
-  .status.shortlisted{color:var(--purple);border-color:rgba(167,139,250,.4);background:rgba(167,139,250,.08)}
-  .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
-  .pill{border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:rgba(10,17,32,.5)}
-  .reasons{margin:0;padding-left:16px;font-size:12px;color:#c8d5e8;line-height:1.45}
-  .reasons li{margin:2px 0}
-  .gaps{font-size:11.5px;color:var(--amber);background:rgba(255,184,77,.06);border:1px solid rgba(255,184,77,.18);border-radius:10px;padding:7px 9px}
-  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
-  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:9px;font-size:12px;cursor:pointer}
-  .btn.primary{background:linear-gradient(180deg,#2f7ddb,#235fae);border-color:#3f8fe8;color:white;font-weight:600}
-  .btn:hover{filter:brightness(1.08)}
-  .status-select{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 9px;font-size:12px;max-width:150px}
-  .btn:disabled{opacity:.45;cursor:not-allowed}
-  .pack{font-size:11px;color:var(--green)}
-  .copy{font-size:11px;color:var(--muted)}
-  .links{display:flex;gap:8px;flex-wrap:wrap}
-  .link{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg2);padding:8px 11px;border-radius:10px;font-size:12px;color:var(--text)}
-  .link:hover{border-color:#3f6ea8;text-decoration:none}
-  .funnel{display:grid;gap:8px}
-  .frow{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;font-size:12px;color:var(--muted)}
-  .bar{height:8px;border-radius:999px;background:#0b1424;overflow:hidden;border:1px solid var(--line)}
-  .bar > i{display:block;height:100%;background:linear-gradient(90deg,#2f7ddb,#4da3ff)}
-  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-  .step{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(10,17,32,.35)}
-  .step b{display:block;font-size:12px;margin-bottom:4px}
-  .step code{font-size:11px;color:#9fd0ff;word-break:break-all}
-  code{font-family:Consolas,monospace;font-size:.92em;background:rgba(10,17,32,.6);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
-  .step p{font-size:11.5px;color:var(--muted);margin:5px 0 0;line-height:1.45}
-  footer{color:var(--muted);font-size:11.5px;text-align:center;margin-top:26px;line-height:1.6}
-  .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;grid-column:1/-1}
-  @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}h1{font-size:24px}}
+{% include "_dashboard_styles.css" %}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <div class="eyebrow">Job hunt dashboard</div>
-      <h1>{{ name }}</h1>
-      <div class="sub">{{ headline }}</div>
-      <div class="sub">{{ location }}{% if target_salary %} &nbsp;|&nbsp; Target: {{ target_salary }}{% endif %}</div>
-      {% if snapshot_at %}<div class="sub">Baseline snapshot: {{ snapshot_at }} ({{ seed_count }} jobs)</div>{% endif %}
+<div class="site">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" title="Back to top">
+        <span class="brand-mark">{{ name[:1]|upper }}</span>
+        <span class="brand-text"><b>Job Search</b><small>Command center</small></span>
+      </a>
+      <nav class="topnav" aria-label="Dashboard sections">
+        <a href="#pipeline">Pipeline</a>
+        <a href="#roles">Roles</a>
+        <a href="#documents">Documents</a>
+        <a href="#workflow">Workflow</a>
+      </nav>
+      <div class="topbar-actions">
+        {% if actions_url %}<a class="btn ghost sm" href="{{ actions_url }}" target="_blank" rel="noopener">Latest run</a>{% endif %}
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="badge"><span class="dot"></span> Updated {{ generated_at }}</div>
   </header>
 
-  <section class="kpis" id="kpis"></section>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> Personal job search command center</div>
+        <h1>Hi, I&rsquo;m <span class="gradient">{{ name }}</span></h1>
+        <p class="headline">{{ headline }}</p>
+        <div class="hero-chips">
+          {% if location %}<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>{{ location }}</span>{% endif %}
+          {% if target_salary %}<span class="chip chip-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12M6 8h12M6 21l6-5 6 5M6 13h6a4 4 0 0 0 0-8"/></svg>Target {{ target_salary }}</span>{% endif %}
+          {% if years_experience %}<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>{{ years_experience }}+ years experience</span>{% endif %}
+          {% if preferred_locations %}<span class="chip chip-muted">Open to relocation</span>{% endif %}
+        </div>
+        <div class="hero-actions">
+          <a class="btn primary" href="#roles">Browse {{ job_count }} roles
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn" href="#pipeline">View pipeline</a>
+        </div>
+      </div>
 
-  <section class="panel">
-    <h2>Pipeline funnel</h2>
-    <div class="funnel" id="funnel"></div>
-  </section>
+      <aside class="status-card" aria-label="Workspace status">
+        <div class="status-head">
+          <span class="live-label"><i></i> Live workspace</span>
+          <span class="mono">{{ generated_at }}</span>
+        </div>
+        <div class="status-list">
+          <div class="status-item">
+            <span class="si-icon tone-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span>
+            <div><span>Job baseline</span><b>{{ seed_count }} roles synced</b></div>
+            <span class="state ok">Ready</span>
+          </div>
+          <div class="status-item">
+            <span class="si-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+            <div><span>Tracker</span><b>{{ tracking_count }} status updates</b></div>
+            <span class="state ok">Live</span>
+          </div>
+          <div class="status-item">
+            <span class="si-icon tone-amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <div><span>Documents</span><b>{% if docs_enabled %}Encrypted packs{% else %}Local generation{% endif %}</b></div>
+            <span class="state {% if docs_enabled %}ok{% else %}warn{% endif %}">{% if docs_enabled %}On{% else %}Setup{% endif %}</span>
+          </div>
+        </div>
+        <div class="status-foot">
+          <span>Static on GitHub Pages</span>
+          {% if actions_url %}<a href="{{ actions_url }}" target="_blank" rel="noopener">View runs &rarr;</a>{% endif %}
+        </div>
+      </aside>
+    </section>
 
-  <section class="panel">
-    <h2>Tracking</h2>
-    <p class="sub" style="margin:0 0 8px;line-height:1.55">
-      Use <b>Update on GitHub</b> on any job card. It opens a pre-filled issue; submit it and the Action updates
-      <code>data/tracking.json</code> and redeploys this page. Each update is auto-closed.
-      {% if repo_owner %}Only <b>@{{ repo_owner }}</b> can change the tracker.{% endif %}
-    </p>
-    <p class="sub" style="margin:0;line-height:1.55">
-      Local alternative: <code>python run.py mark --fingerprint FP applied</code>, then
-      <code>python run.py sync</code>, then push. Only company, title, URL, and status are published - never your
-      phone, email, resume, or notes.
-    </p>
-  </section>
+    <section class="kpis" id="kpis" aria-label="Key metrics"></section>
 
-  <section class="panel">
-    <h2>Documents</h2>
-    {% if docs_enabled %}
-    <p class="sub" style="margin:0 0 8px;line-height:1.55">
-      The daily Action generates tailored resumes and cover letters from your private profile and uploads them as an
-      <b>encrypted artifact</b>. They are never published on this site.
-    </p>
-    {% else %}
-    <p class="sub" style="margin:0 0 8px;line-height:1.55">
-      Hosted document generation is off. Add the <code>PROFILE_JSON</code> and <code>PACK_PASSWORD</code>
-      repository secrets to enable it. Until then, generate packs locally.
-    </p>
-    {% endif %}
-    <p class="sub" style="margin:0;line-height:1.55">
-      Locally: <code>python run.py tailor --job ID</code> writes to
-      <code>job-agent/output/applications/</code>.
-      {% if actions_url %}
-      <br><a href="{{ actions_url }}" target="_blank" rel="noopener">Open the latest Action run</a> &rarr;
-      Artifacts &rarr; <code>application-packs</code>.
-      {% endif %}
-    </p>
-  </section>
+    <section class="overview" id="pipeline">
+      <article class="panel funnel-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Pipeline health</h2>
+            <p>Where the {{ job_count }} roles in this workspace stand right now.</p>
+          </div>
+          <span class="pill">Live</span>
+        </div>
+        <div class="stages" id="stages"></div>
+        <div class="mixbar" id="mixbar" aria-hidden="true"></div>
+        <div class="legend" id="legend"></div>
+        <p class="fineprint">Stages count every role in the baseline plus your tracked statuses. Rejected and skipped roles are exits, not failures.</p>
+      </article>
 
-  <section class="panel">
-    <h2>Find a role</h2>
-    <div class="controls">
-      <input id="q" type="text" placeholder="Search title, company, or location...">
-      <label>Min score <input id="minScore" type="range" min="0" max="100" value="0" step="5"><span id="minScoreVal">0</span></label>
-      <select id="status">
-        <option value="">All statuses</option>
-        <option value="new">New</option>
-        <option value="shortlisted">Shortlisted</option>
-        <option value="applied">Applied</option>
-        <option value="interview">Interview</option>
-        <option value="offer">Offer</option>
-        <option value="rejected">Rejected</option>
-        <option value="skipped">Skipped</option>
-      </select>
-      <select id="source"><option value="">All sources</option>{% for s in sources %}<option value="{{ s }}">{{ s }}</option>{% endfor %}</select>
-      <select id="sort">
-        <option value="score">Sort: best match</option>
-        <option value="posted">Sort: newest</option>
-        <option value="company">Sort: company</option>
-      </select>
-      <span class="count" id="count"></span>
-    </div>
-  </section>
+      <article class="panel brief-card">
+        <div class="panel-head">
+          <div>
+            <h2>Search brief</h2>
+            <p>The filters behind every match.</p>
+          </div>
+          <span class="pill">Target</span>
+        </div>
+        {% if target_titles %}
+        <div class="brief-block">
+          <span class="brief-label">Target roles</span>
+          <div class="chips">
+            {% for role in target_titles %}<span class="chip sm">{{ role }}</span>{% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% if preferred_locations %}
+        <div class="brief-block">
+          <span class="brief-label">Preferred locations</span>
+          <div class="chips">
+            {% for place in preferred_locations %}<span class="chip sm">{{ place }}</span>{% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        <div class="brief-grid">
+          <div class="brief-stat"><b>{{ location or "India" }}</b><span>Current base</span></div>
+          <div class="brief-stat"><b>{{ target_salary or "Open" }}</b><span>Salary target</span></div>
+        </div>
+        {% if snapshot_at %}<p class="fineprint">Baseline snapshot {{ snapshot_at }} &middot; {{ seed_count }} roles. Local SQLite is the source of truth; this page is the public sync layer.</p>{% endif %}
+      </article>
+    </section>
 
-  <main class="grid" id="jobs"></main>
+    <section class="roles" id="roles">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Opportunities</div>
+          <h2>Your role shortlist</h2>
+          <p id="count">Loading roles&hellip;</p>
+        </div>
+        <div class="quick-filters" id="quick" aria-label="Quick filters">
+          <button class="qf active" type="button" data-quick="all">All</button>
+          <button class="qf" type="button" data-quick="strong">Top 75+</button>
+          <button class="qf" type="button" data-quick="shortlisted">Shortlisted</button>
+          <button class="qf" type="button" data-quick="packs">With pack</button>
+        </div>
+      </div>
 
-  <section class="panel">
-    <h2>Search directly (login-safe)</h2>
-    <div class="links" id="links"></div>
-    <p class="sub" style="margin:10px 0 0;font-size:11.5px">LinkedIn and Naukri block automated scraping. These links open real searches you can apply through manually or with the assisted-apply agent.</p>
-  </section>
+      <div class="filterbar">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3-3"/></svg>
+          <input id="q" type="text" placeholder="Search title, company, or location..." autocomplete="off" aria-label="Search roles">
+          <button class="clear-q" id="clearQ" type="button" aria-label="Clear search" hidden>&times;</button>
+        </div>
+        <label class="range-wrap">Match
+          <input id="minScore" type="range" min="0" max="100" value="0" step="5" aria-label="Minimum match score">
+          <output id="minScoreVal">0+</output>
+        </label>
+        <select id="status" aria-label="Filter by status">
+          <option value="">All statuses</option>
+          <option value="new">New</option>
+          <option value="shortlisted">Shortlisted</option>
+          <option value="applied">Applied</option>
+          <option value="interview">Interview</option>
+          <option value="offer">Offer</option>
+          <option value="rejected">Rejected</option>
+          <option value="skipped">Skipped</option>
+        </select>
+        <select id="source" aria-label="Filter by source"><option value="">All sources</option></select>
+        <select id="sort" aria-label="Sort roles">
+          <option value="score">Sort: best match</option>
+          <option value="posted">Sort: newest</option>
+          <option value="company">Sort: company</option>
+        </select>
+      </div>
 
-  <section class="panel">
-    <h2>Daily workflow</h2>
-    <div class="steps">
-      <div class="step"><b>1. Refresh jobs</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrapes, scores, tailors resumes, and rebuilds this dashboard.</p></div>
-      <div class="step"><b>2. Review matches</b><code>python run.py list --min-score 60</code><p>Open the pack for the top roles and check the gaps.</p></div>
-      <div class="step"><b>3. Apply</b><code>python run.py apply --job ID</code><p>Opens the posting and prefills known fields. You review and submit.</p></div>
-      <div class="step"><b>4. Track</b><code>python run.py mark ID applied</code><p>Updates the local tracker. Then run <code>python run.py sync</code> to publish it here.</p></div>
-    </div>
-  </section>
+      <div class="grid" id="jobs"></div>
+    </section>
 
-  <footer>
-    Static dashboard - no server, no database, no hosting bill. Deploy this folder to GitHub Pages, Cloudflare Pages, or Netlify.<br>
-    Status updates use short-lived GitHub issues. Contact details and resume files are never included here; packs are uploaded only as an encrypted Action artifact.
-  </footer>
+    <section class="split" id="documents">
+      <article class="panel doc-card">
+        <div class="panel-head">
+          <span class="panel-icon tone-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <div>
+            <h2>Application packs</h2>
+            <p>Tailored resumes and cover letters, kept private.</p>
+          </div>
+          <span class="state {% if docs_enabled %}ok{% else %}warn{% endif %}">{% if docs_enabled %}Encrypted{% else %}Setup needed{% endif %}</span>
+        </div>
+        <ul class="check-list">
+          <li>Generated from your private profile inside GitHub Actions.</li>
+          <li>Encrypted with <code>PACK_PASSWORD</code> as a 7z artifact.</li>
+          <li>Never published to this page or committed to the repository.</li>
+        </ul>
+        <p class="fineprint">
+          {% if docs_enabled %}
+          Hosted generation is on. Open the latest run, then download the <code>application-packs</code> artifact.
+          {% else %}
+          Add the <code>PROFILE_JSON</code> and <code>PACK_PASSWORD</code> repository secrets to enable hosted packs. Until then, generate them locally.
+          {% endif %}
+        </p>
+        <div class="card-actions">
+          {% if actions_url %}<a class="btn" href="{{ actions_url }}" target="_blank" rel="noopener">Open Actions <span aria-hidden="true">&rarr;</span></a>{% endif %}
+          <span class="fineprint inline">Local: <code>python run.py tailor --job ID</code></span>
+        </div>
+      </article>
+
+      <article class="panel tracker-card">
+        <div class="panel-head">
+          <span class="panel-icon tone-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+          <div>
+            <h2>One-click tracker</h2>
+            <p>Update a role without editing files.</p>
+          </div>
+          <span class="state ok">Live</span>
+        </div>
+        <ol class="mini-steps">
+          <li><span>1</span><div><b>Pick a status</b><p>Choose applied, interview, offer, or any stage on a role card.</p></div></li>
+          <li><span>2</span><div><b>Open the pre-filled issue</b><p>Submit it from the GitHub account that owns the repository.</p></div></li>
+          <li><span>3</span><div><b>It syncs automatically</b><p>The Action updates <code>tracking.json</code>, redeploys this page, and closes the issue.</p></div></li>
+        </ol>
+        <p class="fineprint">
+          {% if repo_owner %}Only <b>@{{ repo_owner }}</b> can change the tracker. {% endif %}
+          Company, title, URL, and status are public. Contact details and notes never are.
+        </p>
+      </article>
+    </section>
+
+    <section class="panel search-panel" id="search">
+      <div class="panel-head">
+        <div>
+          <h2>Search directly</h2>
+          <p>Login-safe searches on sites that block automated scraping.</p>
+        </div>
+        <span class="pill">Manual</span>
+      </div>
+      <div class="links" id="links"></div>
+      <p class="fineprint">LinkedIn and Naukri require a real session. These links open genuine searches you can apply through manually or with the assisted-apply agent.</p>
+    </section>
+
+    <section class="panel workflow" id="workflow">
+      <div class="panel-head">
+        <div>
+          <h2>Daily workflow</h2>
+          <p>Local-first commands. The hosted Action runs the same pipeline every morning.</p>
+        </div>
+        <span class="pill">Local-first</span>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">01</span><b>Refresh</b><code>python run.py pipeline --days 7 --top 8</code><p>Scrape, score, tailor, and rebuild this page.</p></div>
+        <div class="step"><span class="step-num">02</span><b>Review</b><code>python run.py list --min-score 60</code><p>Open the best packs and check the skill gaps.</p></div>
+        <div class="step"><span class="step-num">03</span><b>Apply</b><code>python run.py apply --job ID</code><p>Prefills known fields; you review and submit.</p></div>
+        <div class="step"><span class="step-num">04</span><b>Track</b><code>python run.py mark ID applied</code><p>Then <code>python run.py sync</code> to publish the change here.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left">
+        <b>Static dashboard &middot; zero hosting bill.</b> No server, no database, no analytics. Deploy the folder to GitHub Pages, Cloudflare Pages, or Netlify.
+      </div>
+      <div class="footer-right">
+        Status updates use short-lived GitHub issues.<br>
+        Contact details and resume files are never published here.
+      </div>
+    </footer>
+  </main>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const JOBS = {{ jobs_json|safe }};
@@ -205,168 +287,7 @@ const REPO_OWNER = {{ repo_owner|tojson }};
 const ACTIONS_URL = {{ actions_url|tojson }};
 const DOCS_ENABLED = {{ docs_enabled|tojson }};
 
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-
-function scoreClass(s){ return s >= 75 ? "high" : s >= 55 ? "mid" : "low"; }
-function statusClass(s){ return ["applied","interview","offer","rejected","shortlisted"].includes(s) ? s : ""; }
-
-function b64url(text){
-  const bytes = new TextEncoder().encode(text);
-  let binary = "";
-  bytes.forEach(b => { binary += String.fromCharCode(b); });
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function trackIssueUrl(job, status){
-  const payload = {
-    fingerprint: job.fingerprint,
-    status,
-    company: job.company,
-    title: job.title,
-    url: job.url,
-    location: job.location,
-    source: job.source,
-    posted_date: job.posted_date,
-    score: job.score,
-  };
-  const body = `Tracking update from the job dashboard.\n\n<!-- track:${b64url(JSON.stringify(payload))} -->\n`;
-  const title = `Track ${status}: ${job.company} - ${job.title}`.slice(0, 200);
-  return `https://github.com/${REPO_SLUG}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
-}
-
-function renderKpis(){
-  const items = [
-    ["Jobs tracked", STATS.total_jobs, "all sources"],
-    ["Strong matches", STATS.high_matches, "score 70+"],
-    ["Avg match", STATS.avg_score, "out of 100"],
-    ["Applications", STATS.applied, "submitted"],
-    ["Interviews", STATS.interviews, "incl. offers"],
-    ["Response rate", STATS.applied ? Math.round(100*STATS.interviews/STATS.applied)+"%" : "0%", "interviews / applied"],
-  ];
-  $("kpis").innerHTML = items.map(([label,value,hint]) => `
-    <div class="kpi"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="hint">${esc(hint)}</div></div>
-  `).join("");
-}
-
-function renderFunnel(){
-  const order = ["new","shortlisted","applied","interview","offer","rejected","skipped"];
-  const counts = STATS.status_counts || {};
-  const max = Math.max(1, ...order.map(s => counts[s] || 0));
-  $("funnel").innerHTML = order.map(s => `
-    <div class="frow"><span>${esc(s)}</span><span class="bar"><i style="width:${Math.round(100*(counts[s]||0)/max)}%"></i></span><span>${counts[s]||0}</span></div>
-  `).join("");
-}
-
-function renderLinks(){
-  $("links").innerHTML = LINKS.map(l => `<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join("");
-}
-
-function jobCard(j){
-  const reasons = (j.reasons || []).slice(0,3).map(r => `<li>${esc(r)}</li>`).join("");
-  const gaps = (j.missing || []).length ? `<div class="gaps">Gaps: ${esc(j.missing.slice(0,5).join(", "))}</div>` : "";
-  const salary = j.salary ? `<span class="pill">${esc(j.salary)}</span>` : "";
-  const posted = j.posted_date ? `<span class="pill">Posted ${esc(j.posted_date)}</span>` : "";
-  const baseline = j.baseline ? '<span class="pill">Baseline</span>' : "";
-  const tracked = j.tracked_only ? '<span class="pill">Tracked</span>' : "";
-  const cmd = j.fingerprint
-    ? `python run.py mark --fingerprint ${j.fingerprint} applied`
-    : `python run.py mark ${j.id} applied`;
-  const statuses = [
-    ["shortlisted", "Shortlisted"],
-    ["applied", "Applied"],
-    ["interview", "Interview"],
-    ["offer", "Offer"],
-    ["rejected", "Rejected"],
-    ["skipped", "Skipped"],
-    ["new", "Reset to new"],
-  ];
-  const trackControls = (REPO_SLUG && j.fingerprint) ? `
-      <select class="status-select" aria-label="New status">
-        <option value="">Update status...</option>
-        ${statuses.map(([value, label]) => `<option value="${value}">${label}</option>`).join("")}
-      </select>
-      <button class="btn" data-track="${esc(j.fingerprint)}" disabled title="Choose a status first">Update on GitHub &#8599;</button>` : "";
-  return `
-  <article class="job">
-    <div class="job-top">
-      <div class="score ${scoreClass(j.score)}">${esc(j.score)}</div>
-      <div style="min-width:0">
-        <h3>${esc(j.title)}</h3>
-        <div class="company">${esc(j.company)}</div>
-        <div class="loc">${esc(j.location || "Location not listed")}</div>
-      </div>
-      <span class="status ${statusClass(j.status)}">${esc(j.status)}</span>
-    </div>
-    <div class="meta">
-      <span class="pill">${esc(j.source)}</span>
-      ${posted}${salary}${baseline}${tracked}
-      ${j.has_pack ? '<span class="pill" style="color:var(--green);border-color:rgba(53,208,127,.3)">Pack (private)</span>' : ""}
-    </div>
-    <ul class="reasons">${reasons}</ul>
-    ${gaps}
-    <div class="actions">
-      <a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">Open posting &#8599;</a>
-      ${trackControls}
-      <button class="btn" data-cmd="${esc(cmd)}">Copy local command</button>
-      <span class="copy">#${esc(j.display_id || j.id || "baseline")}</span>
-    </div>
-  </article>`;
-}
-
-function render(){
-  const q = $("q").value.toLowerCase().trim();
-  const min = Number($("minScore").value);
-  const status = $("status").value;
-  const source = $("source").value;
-  const sort = $("sort").value;
-
-  let rows = JOBS.filter(j =>
-    j.score >= min &&
-    (!status || j.status === status) &&
-    (!source || j.source === source) &&
-    (!q || `${j.title} ${j.company} ${j.location}`.toLowerCase().includes(q))
-  );
-
-  if (sort === "posted") rows.sort((a,b) => String(b.posted_date).localeCompare(String(a.posted_date)));
-  else if (sort === "company") rows.sort((a,b) => String(a.company).localeCompare(String(b.company)));
-  else rows.sort((a,b) => b.score - a.score);
-
-  $("count").textContent = `${rows.length} of ${JOBS.length} jobs`;
-  $("jobs").innerHTML = rows.length ? rows.map(jobCard).join("") : `<div class="empty">No jobs match these filters. Run the pipeline or widen the score range.</div>`;
-
-  document.querySelectorAll("[data-cmd]").forEach(btn => {
-    btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(btn.dataset.cmd); btn.textContent = "Copied"; setTimeout(()=>btn.textContent="Copy local command", 1200); }
-      catch { btn.textContent = btn.dataset.cmd; }
-    });
-  });
-
-  document.querySelectorAll("[data-track]").forEach(btn => {
-    const card = btn.closest(".job");
-    const select = card ? card.querySelector(".status-select") : null;
-    if (select) {
-      select.addEventListener("change", () => { btn.disabled = !select.value; });
-    }
-    btn.addEventListener("click", () => {
-      const status = select ? select.value : "";
-      if (!status) {
-        if (select) select.focus();
-        return;
-      }
-      const job = JOBS.find(item => item.fingerprint === btn.dataset.track);
-      if (job) window.open(trackIssueUrl(job, status), "_blank", "noopener");
-    });
-  });
-}
-
-["q","minScore","status","source","sort"].forEach(id => {
-  const el = $(id);
-  el.addEventListener("input", () => { if(id==="minScore") $("minScoreVal").textContent = el.value; render(); });
-  el.addEventListener("change", render);
-});
-
-renderKpis(); renderFunnel(); renderLinks(); render();
+{% include "_dashboard_app.js" %}
 </script>
 </body>
 </html>

@@ -74,6 +74,21 @@ def _build_stats(jobs: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _string_list(value: Any, limit: int = 12) -> list[str]:
+    if isinstance(value, str):
+        value = [value]
+    if not isinstance(value, (list, tuple)):
+        return []
+    items: list[str] = []
+    for item in value:
+        text = str(item).strip()
+        if text and text not in items:
+            items.append(text)
+        if len(items) >= limit:
+            break
+    return items
+
+
 def build(db: DB, profile: dict[str, Any], config: dict[str, Any], log=print) -> Path:
     seed_jobs, seed_meta = snapshot.load_seed()
     jobs = _merge_jobs(seed_jobs, db.list_jobs(min_score=0, limit=1000))
@@ -147,6 +162,9 @@ def build(db: DB, profile: dict[str, Any], config: dict[str, Any], log=print) ->
         target_salary=" - ".join(str(x) for x in (profile.get("expected_salary_lpa") or [])) + " LPA"
         if profile.get("expected_salary_lpa")
         else "",
+        target_titles=_string_list(profile.get("target_titles")),
+        preferred_locations=_string_list(profile.get("preferred_locations"), limit=8),
+        years_experience=profile.get("years_experience") or "",
         jobs_json=jobs_json,
         links_json=links_json,
         stats_json=stats_json,
@@ -184,6 +202,10 @@ def build(db: DB, profile: dict[str, Any], config: dict[str, Any], log=print) ->
         "No server, database, or paid hosting is required.\n"
         "Resumes and cover letters are never included here. The GitHub Action uploads "
         "them as a separate encrypted artifact.\n",
+        encoding="utf-8",
+    )
+    (DASHBOARD_DIR / "robots.txt").write_text(
+        "User-agent: *\nDisallow: /\n",
         encoding="utf-8",
     )
 

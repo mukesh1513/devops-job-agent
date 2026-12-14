@@ -68,7 +68,7 @@ Use `--profile`, `--config`, and `--db` before the subcommand to override paths.
 
 ## Free hosting (no monthly bill)
 
-The dashboard is a single static HTML file plus `jobs.json`. Pick one:
+The dashboard is a static site: `index.html` plus `jobs.json` and `robots.txt` (noindex). Pick one:
 
 ### Publish this folder first
 
@@ -296,6 +296,8 @@ job-agent/
       interview.py           interview prep
       tracker.py             status + follow-ups
     templates/dashboard.html
+    templates/_dashboard_styles.css
+    templates/_dashboard_app.js
   dashboard/                 generated static site (host this)
   output/applications/       generated resumes and packs (private)
   data/jobs_seed.json        public baseline snapshot
