@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T23:10:36",
-  "snapshot_at": "2026-12-13",
+  "generated_at": "2026-12-14T23:14:24",
+  "snapshot_at": "2026-12-14",
   "stats": {
-    "total_jobs": 33,
+    "total_jobs": 35,
     "high_matches": 12,
-    "avg_score": 67.8,
+    "avg_score": 66.8,
     "applied": 0,
     "interviews": 0,
     "status_counts": {
-      "new": 25,
+      "new": 27,
       "shortlisted": 8,
       "applied": 0,
       "interview": 0,
@@ -89,8 +89,8 @@
       "tracked_only": false
     },
     {
-      "id": 1,
-      "display_id": "S1",
+      "id": 3,
+      "display_id": "S3",
       "fingerprint": "c96b6a228e82105e33eee987d87f616008650002",
       "company": "VY SYSTEMS PRIVATE LIMITED",
       "title": "Devops Engineer",
@@ -105,7 +105,7 @@
         "13 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, python, ansible",
         "Slight stretch (5+ yrs required)",
         "Preferred location: Bengaluru (Bangalore)",
-        "Posted 6d ago"
+        "Posted 7d ago"
       ],
       "missing": [
         "GitHub Actions",
@@ -441,6 +441,38 @@
       "tracked_only": false
     },
     {
+      "id": 14,
+      "display_id": "14",
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "company": "Canonical",
+      "title": "Senior Site Reliability / Gitops Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "source": "jobicy",
+      "posted_date": "2026-11-25",
+      "score": 69,
+      "status": "new",
+      "reasons": [
+        "Title match: Senior Site Reliability / Gitops Engineer",
+        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Senior title - possible stretch",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing": [
+        "GitOps",
+        "Prometheus",
+        "Grafana"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "has_pack": false,
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
+    },
+    {
       "id": 12,
       "display_id": "12",
       "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167",
@@ -473,34 +505,33 @@
       "tracked_only": false
     },
     {
-      "id": 14,
-      "display_id": "14",
-      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
-      "company": "Canonical",
-      "title": "Senior Site Reliability / Gitops Engineer",
-      "location": "Anywhere",
-      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "id": 2,
+      "display_id": "S2",
+      "fingerprint": "6375583f075b038b78f4ab8736fa70c067726181",
+      "company": "Fueled",
+      "title": "Senior Systems Engineer",
+      "location": "APAC",
+      "url": "https://jobicy.com/jobs/155236-senior-systems-engineer-2",
       "source": "jobicy",
-      "posted_date": "2026-11-25",
-      "score": 69,
+      "posted_date": "2026-12-14",
+      "score": 64,
       "status": "new",
       "reasons": [
-        "Title match: Senior Site Reliability / Gitops Engineer",
-        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Title match: Senior Systems Engineer",
+        "14 core skills matched: azure, kubernetes, aks, terraform, azure pipelines, ci/cd, python, linux",
         "Senior title - possible stretch",
-        "Location: Anywhere",
-        "Posted 4d ago"
+        "Location: APAC",
+        "Posted 0d ago"
       ],
       "missing": [
-        "GitOps",
-        "Prometheus",
-        "Grafana"
+        "Helm",
+        "GitHub Actions"
       ],
       "salary": "",
       "employment_type": "Full-Time",
       "has_pack": false,
-      "applied_at": null,
-      "follow_up_at": null,
+      "applied_at": "",
+      "follow_up_at": "",
       "baseline": true,
       "tracked_only": false
     },
@@ -591,6 +622,33 @@
       "tracked_only": false
     },
     {
+      "id": 33,
+      "display_id": "33",
+      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
+      "company": "Accenture",
+      "title": "Data Platform Engineer",
+      "location": "ATCI-5908774-S2077336, Pune",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
+      "source": "workday:accenture",
+      "posted_date": "2026-11-27",
+      "score": 61,
+      "status": "new",
+      "reasons": [
+        "Title match: Data Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5908774-S2077336, Pune",
+        "Posted 2d ago"
+      ],
+      "missing": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "has_pack": false,
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
+    },
+    {
       "id": 6,
       "display_id": "6",
       "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30",
@@ -607,33 +665,6 @@
         "2 core skills matched: python, aws",
         "Senior stretch (8+ yrs required)",
         "Preferred location: Bangalore, India",
-        "Posted 2d ago"
-      ],
-      "missing": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "has_pack": false,
-      "applied_at": null,
-      "follow_up_at": null,
-      "baseline": true,
-      "tracked_only": false
-    },
-    {
-      "id": 33,
-      "display_id": "33",
-      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
-      "company": "Accenture",
-      "title": "Data Platform Engineer",
-      "location": "ATCI-5908774-S2077336, Pune",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
-      "source": "workday:accenture",
-      "posted_date": "2026-11-27",
-      "score": 61,
-      "status": "new",
-      "reasons": [
-        "Title match: Data Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5908774-S2077336, Pune",
         "Posted 2d ago"
       ],
       "missing": [],
@@ -674,33 +705,6 @@
       "tracked_only": false
     },
     {
-      "id": 17,
-      "display_id": "17",
-      "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
-      "company": "NVIDIA",
-      "title": "Senior DevOps Engineer",
-      "location": "India, Remote",
-      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109",
-      "source": "workday:nvidia",
-      "posted_date": "2026-11-23",
-      "score": 59,
-      "status": "new",
-      "reasons": [
-        "Title match: Senior DevOps Engineer",
-        "Senior title - possible stretch",
-        "India-based: India, Remote",
-        "Posted 6d ago"
-      ],
-      "missing": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "has_pack": false,
-      "applied_at": null,
-      "follow_up_at": null,
-      "baseline": true,
-      "tracked_only": false
-    },
-    {
       "id": 34,
       "display_id": "34",
       "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
@@ -716,6 +720,33 @@
         "Title match: Cloud Platform Engineer",
         "Experience level not specified",
         "Preferred location: ATCI-5769704-S2068895, Bengaluru",
+        "Posted 6d ago"
+      ],
+      "missing": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "has_pack": false,
+      "applied_at": null,
+      "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
+    },
+    {
+      "id": 17,
+      "display_id": "17",
+      "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
+      "company": "NVIDIA",
+      "title": "Senior DevOps Engineer",
+      "location": "India, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109",
+      "source": "workday:nvidia",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "status": "new",
+      "reasons": [
+        "Title match: Senior DevOps Engineer",
+        "Senior title - possible stretch",
+        "India-based: India, Remote",
         "Posted 6d ago"
       ],
       "missing": [],
@@ -1005,6 +1036,37 @@
       "has_pack": false,
       "applied_at": null,
       "follow_up_at": null,
+      "baseline": true,
+      "tracked_only": false
+    },
+    {
+      "id": 1,
+      "display_id": "S1",
+      "fingerprint": "c3cab8c1725c59272b5b69d24b53824728c5c4c2",
+      "company": "Supabase",
+      "title": "Software Engineer - AI Tooling Infrastructure",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/168891-software-engineer-ai-tooling-infrastructure",
+      "source": "jobicy",
+      "posted_date": "2026-12-14",
+      "score": 37,
+      "status": "new",
+      "reasons": [
+        "Title match: Software Engineer - AI Tooling Infrastructure",
+        "2 core skills matched: docker, ci/cd",
+        "Slight stretch (5+ yrs required)",
+        "Location: Anywhere",
+        "Posted 0d ago"
+      ],
+      "missing": [
+        "Grafana",
+        "MCP"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "has_pack": false,
+      "applied_at": "",
+      "follow_up_at": "",
       "baseline": true,
       "tracked_only": false
     }
