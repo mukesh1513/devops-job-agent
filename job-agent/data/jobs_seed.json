@@ -3,7 +3,7 @@
   "snapshot_at": "2026-12-14",
   "jobs": [
     {
-      "id": 5,
+      "id": 4,
       "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b",
       "source": "cutshort",
       "company": "Gemba Concepts",
@@ -32,7 +32,7 @@
       "remote": false
     },
     {
-      "id": 6,
+      "id": 5,
       "fingerprint": "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c",
       "source": "cutshort",
       "company": "RockED",
@@ -61,7 +61,7 @@
       "remote": false
     },
     {
-      "id": 4,
+      "id": 3,
       "fingerprint": "c96b6a228e82105e33eee987d87f616008650002",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -72,7 +72,7 @@
       "score": 92,
       "score_reasons": [
         "Title match: Devops Engineer",
-        "13 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, python, ansible",
+        "14 core skills matched: azure, kubernetes, docker, terraform, azure pipelines, ci/cd, cicd, python",
         "Slight stretch (5+ yrs required)",
         "Preferred location: Bengaluru (Bangalore)",
         "Posted 7d ago"
@@ -86,7 +86,7 @@
       "remote": false
     },
     {
-      "id": 7,
+      "id": 6,
       "fingerprint": "9c9ed3c68c4d3694f29c12afe4901751873d06cb",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -114,7 +114,7 @@
       "remote": false
     },
     {
-      "id": 8,
+      "id": 7,
       "fingerprint": "ae0345af45bf3c2429da25f4d5b9d42e615d6b22",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -138,7 +138,7 @@
       "remote": false
     },
     {
-      "id": 9,
+      "id": 8,
       "fingerprint": "99c94a24a11a1412a163758434af52d6724360e9",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -166,7 +166,7 @@
       "remote": false
     },
     {
-      "id": 10,
+      "id": 9,
       "fingerprint": "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc",
       "source": "cutshort",
       "company": "Taxmann",
@@ -194,7 +194,7 @@
       "remote": false
     },
     {
-      "id": 11,
+      "id": 10,
       "fingerprint": "7fdfdc87d7fe5188a959a493156f8d38d214ffc6",
       "source": "greenhouse:okta",
       "company": "Okta",
@@ -223,7 +223,7 @@
       "remote": false
     },
     {
-      "id": 12,
+      "id": 11,
       "fingerprint": "12bcb2a7790c099dbd44f22483bf2c082e52b259",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -248,7 +248,7 @@
       "remote": false
     },
     {
-      "id": 13,
+      "id": 12,
       "fingerprint": "35b459d704519e037e709362e87e8e3c81675d97",
       "source": "cutshort",
       "company": "TeleApps",
@@ -272,7 +272,7 @@
       "remote": false
     },
     {
-      "id": 14,
+      "id": 13,
       "fingerprint": "db005c8e01598c9cd5dccb1f9cb1a1450b3d4613",
       "source": "cutshort",
       "company": "Improving",
@@ -300,7 +300,7 @@
       "remote": false
     },
     {
-      "id": 15,
+      "id": 14,
       "fingerprint": "7d002b433208ece14238be200ba3845e32dec16f",
       "source": "cutshort",
       "company": "Neuvamacro Technology Pvt Ltd",
@@ -325,7 +325,7 @@
       "remote": false
     },
     {
-      "id": 16,
+      "id": 15,
       "fingerprint": "517c2a12850975eb941f69b19343cfbad4438062",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -345,32 +345,6 @@
       "salary": "",
       "employment_type": "Full-time",
       "remote": false
-    },
-    {
-      "id": 18,
-      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
-      "source": "jobicy",
-      "company": "Canonical",
-      "title": "Senior Site Reliability / Gitops Engineer",
-      "location": "Anywhere",
-      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
-      "posted_date": "2026-11-25",
-      "score": 69,
-      "score_reasons": [
-        "Title match: Senior Site Reliability / Gitops Engineer",
-        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
-        "Senior title - possible stretch",
-        "Location: Anywhere",
-        "Posted 4d ago"
-      ],
-      "missing_skills": [
-        "GitOps",
-        "Prometheus",
-        "Grafana"
-      ],
-      "salary": "",
-      "employment_type": "Full-Time",
-      "remote": true
     },
     {
       "id": 17,
@@ -399,6 +373,32 @@
       "remote": true
     },
     {
+      "id": 16,
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Senior Site Reliability / Gitops Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "posted_date": "2026-11-25",
+      "score": 69,
+      "score_reasons": [
+        "Title match: Senior Site Reliability / Gitops Engineer",
+        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Senior title - possible stretch",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "GitOps",
+        "Prometheus",
+        "Grafana"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
       "id": 2,
       "fingerprint": "6375583f075b038b78f4ab8736fa70c067726181",
       "source": "jobicy",
@@ -410,7 +410,7 @@
       "score": 64,
       "score_reasons": [
         "Title match: Senior Systems Engineer",
-        "14 core skills matched: azure, kubernetes, aks, terraform, azure pipelines, ci/cd, python, linux",
+        "15 core skills matched: azure, kubernetes, aks, terraform, azure pipelines, ci/cd, cicd, python",
         "Senior title - possible stretch",
         "Location: APAC",
         "Posted 0d ago"
@@ -424,7 +424,7 @@
       "remote": true
     },
     {
-      "id": 19,
+      "id": 18,
       "fingerprint": "5fe80fb6e71a7070c8068079719f7dd34e25bf3c",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -446,7 +446,7 @@
       "remote": false
     },
     {
-      "id": 20,
+      "id": 19,
       "fingerprint": "ecde082daecb069fcede292ed91970788c13b0d2",
       "source": "jobicy",
       "company": "Canonical",
@@ -470,7 +470,7 @@
       "remote": true
     },
     {
-      "id": 21,
+      "id": 20,
       "fingerprint": "21b483e4c4b93c66600e0707dc77303274f9bba5",
       "source": "cutshort",
       "company": "Cutshort Lightning",
@@ -489,27 +489,6 @@
       "missing_skills": [],
       "salary": "",
       "employment_type": "FULL_TIME",
-      "remote": false
-    },
-    {
-      "id": 23,
-      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Data Platform Engineer",
-      "location": "ATCI-5908774-S2077336, Pune",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
-      "posted_date": "2026-11-27",
-      "score": 61,
-      "score_reasons": [
-        "Title match: Data Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5908774-S2077336, Pune",
-        "Posted 2d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
       "remote": false
     },
     {
@@ -535,7 +514,28 @@
       "remote": false
     },
     {
-      "id": 3,
+      "id": 21,
+      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Data Platform Engineer",
+      "location": "ATCI-5908774-S2077336, Pune",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
+      "posted_date": "2026-11-27",
+      "score": 61,
+      "score_reasons": [
+        "Title match: Data Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5908774-S2077336, Pune",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 23,
       "fingerprint": "068bd622e7b5540b00aaad4b16e6e23eb73fe1d0",
       "source": "workday:nvidia",
       "company": "NVIDIA",
@@ -579,27 +579,6 @@
     },
     {
       "id": 26,
-      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Cloud Platform Engineer",
-      "location": "ATCI-5769704-S2068895, Bengaluru",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
-      "posted_date": "2026-11-23",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Cloud Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
-        "Posted 6d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 25,
       "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
       "source": "workday:nvidia",
       "company": "NVIDIA",
@@ -618,6 +597,27 @@
       "salary": "",
       "employment_type": "Full-time",
       "remote": true
+    },
+    {
+      "id": 25,
+      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "ATCI-5769704-S2068895, Bengaluru",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
     },
     {
       "id": 27,
@@ -849,10 +849,10 @@
       "location": "Anywhere",
       "url": "https://jobicy.com/jobs/168891-software-engineer-ai-tooling-infrastructure",
       "posted_date": "2026-12-14",
-      "score": 37,
+      "score": 41,
       "score_reasons": [
         "Title match: Software Engineer - AI Tooling Infrastructure",
-        "2 core skills matched: docker, ci/cd",
+        "3 core skills matched: docker, ci/cd, cicd",
         "Slight stretch (5+ yrs required)",
         "Location: Anywhere",
         "Posted 0d ago"
