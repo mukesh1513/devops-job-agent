@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "snapshot_at": "2026-12-16",
+  "snapshot_at": "2026-12-17",
   "jobs": [
     {
-      "id": 9,
+      "id": 8,
       "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b",
       "source": "cutshort",
       "company": "Gemba Concepts",
@@ -32,7 +32,7 @@
       "remote": false
     },
     {
-      "id": 6,
+      "id": 7,
       "fingerprint": "a52201ca7119d31c67cb90e0a82f0fdaf7a27b8b",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -46,7 +46,7 @@
         "17 core skills matched: azure, kubernetes, aks, docker, terraform, azure pipelines, ci/cd, cicd",
         "Experience level not specified",
         "Preferred location: Mumbai",
-        "Posted 6d ago"
+        "Posted 7d ago"
       ],
       "missing_skills": [
         "Jenkins",
@@ -57,7 +57,7 @@
       "remote": false
     },
     {
-      "id": 10,
+      "id": 9,
       "fingerprint": "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c",
       "source": "cutshort",
       "company": "RockED",
@@ -86,7 +86,7 @@
       "remote": false
     },
     {
-      "id": 5,
+      "id": 6,
       "fingerprint": "7c7999f40660a5080d47fd53f88cead3032d644d",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -100,7 +100,7 @@
         "9 core skills matched: azure, kubernetes, docker, azure pipelines, ci/cd, cicd, linux, ansible",
         "Experience level not specified",
         "Preferred location: Mumbai",
-        "Posted 6d ago"
+        "Posted 7d ago"
       ],
       "missing_skills": [
         "Jenkins"
@@ -110,7 +110,7 @@
       "remote": false
     },
     {
-      "id": 11,
+      "id": 10,
       "fingerprint": "9c9ed3c68c4d3694f29c12afe4901751873d06cb",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -138,7 +138,7 @@
       "remote": false
     },
     {
-      "id": 12,
+      "id": 11,
       "fingerprint": "ae0345af45bf3c2429da25f4d5b9d42e615d6b22",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -162,7 +162,7 @@
       "remote": false
     },
     {
-      "id": 13,
+      "id": 12,
       "fingerprint": "99c94a24a11a1412a163758434af52d6724360e9",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -190,7 +190,7 @@
       "remote": false
     },
     {
-      "id": 14,
+      "id": 13,
       "fingerprint": "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc",
       "source": "cutshort",
       "company": "Taxmann",
@@ -218,7 +218,7 @@
       "remote": false
     },
     {
-      "id": 15,
+      "id": 14,
       "fingerprint": "7fdfdc87d7fe5188a959a493156f8d38d214ffc6",
       "source": "greenhouse:okta",
       "company": "Okta",
@@ -247,7 +247,7 @@
       "remote": false
     },
     {
-      "id": 16,
+      "id": 15,
       "fingerprint": "12bcb2a7790c099dbd44f22483bf2c082e52b259",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -272,7 +272,7 @@
       "remote": false
     },
     {
-      "id": 8,
+      "id": 16,
       "fingerprint": "a1644781d091fca6e40484faa8f59565dc06273d",
       "source": "cutshort",
       "company": "Mactores Cognition Private Limited",
@@ -351,7 +351,7 @@
       "remote": false
     },
     {
-      "id": 7,
+      "id": 19,
       "fingerprint": "c96b6a228e82105e33eee987d87f616008650002",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -375,7 +375,7 @@
       "remote": false
     },
     {
-      "id": 19,
+      "id": 20,
       "fingerprint": "7d002b433208ece14238be200ba3845e32dec16f",
       "source": "cutshort",
       "company": "Neuvamacro Technology Pvt Ltd",
@@ -400,7 +400,7 @@
       "remote": false
     },
     {
-      "id": 20,
+      "id": 21,
       "fingerprint": "517c2a12850975eb941f69b19343cfbad4438062",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -420,6 +420,32 @@
       "salary": "",
       "employment_type": "Full-time",
       "remote": false
+    },
+    {
+      "id": 23,
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Senior Site Reliability / Gitops Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "posted_date": "2026-11-25",
+      "score": 69,
+      "score_reasons": [
+        "Title match: Senior Site Reliability / Gitops Engineer",
+        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Senior title - possible stretch",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "GitOps",
+        "Prometheus",
+        "Grafana"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
     },
     {
       "id": 22,
@@ -448,33 +474,34 @@
       "remote": true
     },
     {
-      "id": 21,
-      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "id": 1,
+      "fingerprint": "6750959d667e074efd268cde40b533af845944fc",
       "source": "jobicy",
-      "company": "Canonical",
-      "title": "Senior Site Reliability / Gitops Engineer",
-      "location": "Anywhere",
-      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
-      "posted_date": "2026-11-25",
-      "score": 69,
+      "company": "Tala",
+      "title": "Senior Cloud Infrastructure Engineer",
+      "location": "APAC",
+      "url": "https://jobicy.com/jobs/162556-senior-cloud-infrastructure-engineer",
+      "posted_date": "2026-12-17",
+      "score": 66,
       "score_reasons": [
-        "Title match: Senior Site Reliability / Gitops Engineer",
-        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Title match: Senior Cloud Infrastructure Engineer",
+        "7 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, ansible, aws",
         "Senior title - possible stretch",
-        "Location: Anywhere",
-        "Posted 4d ago"
+        "Location: APAC",
+        "Posted 0d ago"
       ],
       "missing_skills": [
-        "GitOps",
-        "Prometheus",
-        "Grafana"
+        "ArgoCD",
+        "Jenkins",
+        "Datadog",
+        "Splunk"
       ],
       "salary": "",
       "employment_type": "Full-Time",
       "remote": true
     },
     {
-      "id": 2,
+      "id": 3,
       "fingerprint": "f31335a80dd9b8e8ecb448920c5340a28bcdaea6",
       "source": "jobicy",
       "company": "Supabase",
@@ -488,7 +515,7 @@
         "5 core skills matched: docker, terraform, ci/cd, cicd, aws",
         "Slight stretch (5+ yrs required)",
         "Location: Anywhere",
-        "Posted 0d ago"
+        "Posted 1d ago"
       ],
       "missing_skills": [
         "Pulumi"
@@ -498,7 +525,7 @@
       "remote": true
     },
     {
-      "id": 4,
+      "id": 5,
       "fingerprint": "6375583f075b038b78f4ab8736fa70c067726181",
       "source": "jobicy",
       "company": "Fueled",
@@ -512,7 +539,7 @@
         "15 core skills matched: azure, kubernetes, aks, terraform, azure pipelines, ci/cd, cicd, python",
         "Senior title - possible stretch",
         "Location: APAC",
-        "Posted 2d ago"
+        "Posted 3d ago"
       ],
       "missing_skills": [
         "Helm",
@@ -523,7 +550,7 @@
       "remote": true
     },
     {
-      "id": 23,
+      "id": 24,
       "fingerprint": "5fe80fb6e71a7070c8068079719f7dd34e25bf3c",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -545,7 +572,7 @@
       "remote": false
     },
     {
-      "id": 24,
+      "id": 25,
       "fingerprint": "ecde082daecb069fcede292ed91970788c13b0d2",
       "source": "jobicy",
       "company": "Canonical",
@@ -569,7 +596,7 @@
       "remote": true
     },
     {
-      "id": 25,
+      "id": 26,
       "fingerprint": "21b483e4c4b93c66600e0707dc77303274f9bba5",
       "source": "cutshort",
       "company": "Cutshort Lightning",
@@ -591,7 +618,7 @@
       "remote": false
     },
     {
-      "id": 26,
+      "id": 27,
       "fingerprint": "753680293620878dafd4843dc06806af33f04862",
       "source": "himalayas",
       "company": "Akamai Technologies",
@@ -613,6 +640,27 @@
       "salary": "",
       "employment_type": "Full Time",
       "remote": true
+    },
+    {
+      "id": 29,
+      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Data Platform Engineer",
+      "location": "ATCI-5908774-S2077336, Pune",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
+      "posted_date": "2026-11-27",
+      "score": 61,
+      "score_reasons": [
+        "Title match: Data Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5908774-S2077336, Pune",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
     },
     {
       "id": 28,
@@ -637,70 +685,7 @@
       "remote": false
     },
     {
-      "id": 27,
-      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Data Platform Engineer",
-      "location": "ATCI-5908774-S2077336, Pune",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
-      "posted_date": "2026-11-27",
-      "score": 61,
-      "score_reasons": [
-        "Title match: Data Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5908774-S2077336, Pune",
-        "Posted 2d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 31,
-      "fingerprint": "677507fcbbae5860a315fc80bf57383609b1d768",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Technology Platform Engineer",
-      "location": "ATCI-5445121-S1995683, Bengaluru",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Technology-Platform-Engineer_ATCI-5445121-S1995683-1",
-      "posted_date": "2026-12-11",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Technology Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5445121-S1995683, Bengaluru",
-        "Posted 4d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 30,
-      "fingerprint": "dc18f1db077f9948cbc0715c14df39a04c0d91ae",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Cloud Platform Engineer",
-      "location": "ATCI-5272442-S2001061, Chennai",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/Cloud-Platform-Engineer_ATCI-5272442-S2001061-1",
-      "posted_date": "2026-12-11",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Cloud Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5272442-S2001061, Chennai",
-        "Posted 4d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 29,
+      "id": 32,
       "fingerprint": "068bd622e7b5540b00aaad4b16e6e23eb73fe1d0",
       "source": "workday:nvidia",
       "company": "NVIDIA",
@@ -721,7 +706,49 @@
       "remote": false
     },
     {
-      "id": 32,
+      "id": 31,
+      "fingerprint": "dc18f1db077f9948cbc0715c14df39a04c0d91ae",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "ATCI-5272442-S2001061, Chennai",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/Cloud-Platform-Engineer_ATCI-5272442-S2001061-1",
+      "posted_date": "2026-12-11",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5272442-S2001061, Chennai",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 30,
+      "fingerprint": "677507fcbbae5860a315fc80bf57383609b1d768",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Technology Platform Engineer",
+      "location": "ATCI-5445121-S1995683, Bengaluru",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Technology-Platform-Engineer_ATCI-5445121-S1995683-1",
+      "posted_date": "2026-12-11",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Technology Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5445121-S1995683, Bengaluru",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 33,
       "fingerprint": "0f691db73321ba33c6d397a8d11a7234dd4c93a9",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -742,7 +769,7 @@
       "remote": false
     },
     {
-      "id": 33,
+      "id": 34,
       "fingerprint": "c868ddc828674b298e422a38fd8c1db2f9157bb3",
       "source": "jobicy",
       "company": "Canonical",
@@ -762,6 +789,27 @@
       "salary": "",
       "employment_type": "Full-Time",
       "remote": true
+    },
+    {
+      "id": 36,
+      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "ATCI-5769704-S2068895, Bengaluru",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
     },
     {
       "id": 35,
@@ -785,28 +833,7 @@
       "remote": true
     },
     {
-      "id": 34,
-      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Cloud Platform Engineer",
-      "location": "ATCI-5769704-S2068895, Bengaluru",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
-      "posted_date": "2026-11-23",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Cloud Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
-        "Posted 6d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 36,
+      "id": 37,
       "fingerprint": "4ebf24cae9c43a118177aa5e3926cf9db73b7c50",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -828,7 +855,7 @@
       "remote": false
     },
     {
-      "id": 37,
+      "id": 38,
       "fingerprint": "627bf003d18b1a417379f32b286984d0437a20be",
       "source": "jobicy",
       "company": "Supabase",
@@ -854,7 +881,7 @@
       "remote": true
     },
     {
-      "id": 38,
+      "id": 39,
       "fingerprint": "b670db53800e6686903fdfa0e5588d3d90b7e8e5",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -875,7 +902,7 @@
       "remote": false
     },
     {
-      "id": 1,
+      "id": 2,
       "fingerprint": "aa06102d70df5ae4396b7e8b6d8d8c32dc4698ef",
       "source": "jobicy",
       "company": "Supabase",
@@ -889,7 +916,7 @@
         "3 core skills matched: kubernetes, terraform, aws",
         "Senior stretch (7+ yrs required)",
         "Location: Anywhere",
-        "Posted 0d ago"
+        "Posted 1d ago"
       ],
       "missing_skills": [
         "Grafana",
@@ -900,7 +927,7 @@
       "remote": true
     },
     {
-      "id": 39,
+      "id": 40,
       "fingerprint": "9595fe7b997fc0644337e61e81a8205fb31231e4",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -921,7 +948,7 @@
       "remote": false
     },
     {
-      "id": 40,
+      "id": 41,
       "fingerprint": "4b99a15ab3b336b950fca8deb2ff1ef60dd94b48",
       "source": "ashby:supabase",
       "company": "Supabase",
@@ -943,7 +970,7 @@
       "remote": true
     },
     {
-      "id": 41,
+      "id": 42,
       "fingerprint": "cb708ee01160a44fa6ecae9cfaed5ad3f33dc1a5",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -967,7 +994,7 @@
       "remote": false
     },
     {
-      "id": 42,
+      "id": 43,
       "fingerprint": "5dc3fc561995541f7a909fea611904a65f94d3a7",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -988,7 +1015,7 @@
       "remote": false
     },
     {
-      "id": 43,
+      "id": 44,
       "fingerprint": "3339ba521fa0062703f066faec4c4726f9fc9afc",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1010,7 +1037,7 @@
       "remote": false
     },
     {
-      "id": 44,
+      "id": 45,
       "fingerprint": "ee636d3a092cdc9c0108fb5986b41072f512c4e5",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1031,7 +1058,7 @@
       "remote": false
     },
     {
-      "id": 45,
+      "id": 46,
       "fingerprint": "f2fb2c6b6fd8c117d615d1e2adcce292c0909133",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1052,7 +1079,7 @@
       "remote": false
     },
     {
-      "id": 3,
+      "id": 4,
       "fingerprint": "c3cab8c1725c59272b5b69d24b53824728c5c4c2",
       "source": "jobicy",
       "company": "Supabase",
@@ -1066,7 +1093,7 @@
         "3 core skills matched: docker, ci/cd, cicd",
         "Slight stretch (5+ yrs required)",
         "Location: Anywhere",
-        "Posted 2d ago"
+        "Posted 3d ago"
       ],
       "missing_skills": [
         "Grafana",
