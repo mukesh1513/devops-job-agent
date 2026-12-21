@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "snapshot_at": "2026-12-20",
+  "snapshot_at": "2026-12-21",
   "jobs": [
     {
-      "id": 8,
+      "id": 5,
       "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b",
       "source": "cutshort",
       "company": "Gemba Concepts",
@@ -32,7 +32,7 @@
       "remote": false
     },
     {
-      "id": 9,
+      "id": 6,
       "fingerprint": "a52201ca7119d31c67cb90e0a82f0fdaf7a27b8b",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -57,7 +57,7 @@
       "remote": false
     },
     {
-      "id": 10,
+      "id": 7,
       "fingerprint": "d52a0f3c9054f62d405e57c1f0ddd1eb1817c06c",
       "source": "cutshort",
       "company": "RockED",
@@ -86,7 +86,7 @@
       "remote": false
     },
     {
-      "id": 11,
+      "id": 8,
       "fingerprint": "7c7999f40660a5080d47fd53f88cead3032d644d",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -110,7 +110,7 @@
       "remote": false
     },
     {
-      "id": 12,
+      "id": 9,
       "fingerprint": "9c9ed3c68c4d3694f29c12afe4901751873d06cb",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -138,7 +138,7 @@
       "remote": false
     },
     {
-      "id": 13,
+      "id": 10,
       "fingerprint": "ae0345af45bf3c2429da25f4d5b9d42e615d6b22",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
@@ -162,7 +162,7 @@
       "remote": false
     },
     {
-      "id": 14,
+      "id": 11,
       "fingerprint": "99c94a24a11a1412a163758434af52d6724360e9",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -190,7 +190,7 @@
       "remote": false
     },
     {
-      "id": 15,
+      "id": 12,
       "fingerprint": "30521df5b9eb86353e2b9cd7172b6e128cdbbcbc",
       "source": "cutshort",
       "company": "Taxmann",
@@ -218,7 +218,7 @@
       "remote": false
     },
     {
-      "id": 16,
+      "id": 13,
       "fingerprint": "7fdfdc87d7fe5188a959a493156f8d38d214ffc6",
       "source": "greenhouse:okta",
       "company": "Okta",
@@ -247,7 +247,7 @@
       "remote": false
     },
     {
-      "id": 17,
+      "id": 14,
       "fingerprint": "12bcb2a7790c099dbd44f22483bf2c082e52b259",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -272,7 +272,7 @@
       "remote": false
     },
     {
-      "id": 18,
+      "id": 15,
       "fingerprint": "a1644781d091fca6e40484faa8f59565dc06273d",
       "source": "cutshort",
       "company": "Mactores Cognition Private Limited",
@@ -299,7 +299,7 @@
       "remote": false
     },
     {
-      "id": 19,
+      "id": 16,
       "fingerprint": "35b459d704519e037e709362e87e8e3c81675d97",
       "source": "cutshort",
       "company": "TeleApps",
@@ -323,7 +323,7 @@
       "remote": false
     },
     {
-      "id": 20,
+      "id": 17,
       "fingerprint": "db005c8e01598c9cd5dccb1f9cb1a1450b3d4613",
       "source": "cutshort",
       "company": "Improving",
@@ -351,7 +351,7 @@
       "remote": false
     },
     {
-      "id": 21,
+      "id": 18,
       "fingerprint": "c96b6a228e82105e33eee987d87f616008650002",
       "source": "cutshort",
       "company": "VY SYSTEMS PRIVATE LIMITED",
@@ -375,7 +375,7 @@
       "remote": false
     },
     {
-      "id": 22,
+      "id": 19,
       "fingerprint": "7d002b433208ece14238be200ba3845e32dec16f",
       "source": "cutshort",
       "company": "Neuvamacro Technology Pvt Ltd",
@@ -400,7 +400,7 @@
       "remote": false
     },
     {
-      "id": 1,
+      "id": 20,
       "fingerprint": "2b34e320c11550a2486d9c28a6cbb023bd856126",
       "source": "himalayas",
       "company": "TriluxTech",
@@ -429,7 +429,7 @@
       "remote": true
     },
     {
-      "id": 23,
+      "id": 21,
       "fingerprint": "517c2a12850975eb941f69b19343cfbad4438062",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -451,7 +451,33 @@
       "remote": false
     },
     {
-      "id": 25,
+      "id": 23,
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "source": "jobicy",
+      "company": "Canonical",
+      "title": "Senior Site Reliability / Gitops Engineer",
+      "location": "Anywhere",
+      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "posted_date": "2026-11-25",
+      "score": 69,
+      "score_reasons": [
+        "Title match: Senior Site Reliability / Gitops Engineer",
+        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Senior title - possible stretch",
+        "Location: Anywhere",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "GitOps",
+        "Prometheus",
+        "Grafana"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 22,
       "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167",
       "source": "jobicy",
       "company": "Canonical",
@@ -478,32 +504,6 @@
     },
     {
       "id": 24,
-      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
-      "source": "jobicy",
-      "company": "Canonical",
-      "title": "Senior Site Reliability / Gitops Engineer",
-      "location": "Anywhere",
-      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
-      "posted_date": "2026-11-25",
-      "score": 69,
-      "score_reasons": [
-        "Title match: Senior Site Reliability / Gitops Engineer",
-        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
-        "Senior title - possible stretch",
-        "Location: Anywhere",
-        "Posted 4d ago"
-      ],
-      "missing_skills": [
-        "GitOps",
-        "Prometheus",
-        "Grafana"
-      ],
-      "salary": "",
-      "employment_type": "Full-Time",
-      "remote": true
-    },
-    {
-      "id": 26,
       "fingerprint": "401d3c6773337672024340dbd8515c02b1729dd2",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -524,34 +524,7 @@
       "remote": false
     },
     {
-      "id": 3,
-      "fingerprint": "6750959d667e074efd268cde40b533af845944fc",
-      "source": "jobicy",
-      "company": "Tala",
-      "title": "Senior Cloud Infrastructure Engineer",
-      "location": "APAC",
-      "url": "https://jobicy.com/jobs/162556-senior-cloud-infrastructure-engineer",
-      "posted_date": "2026-12-17",
-      "score": 66,
-      "score_reasons": [
-        "Title match: Senior Cloud Infrastructure Engineer",
-        "7 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, ansible, aws",
-        "Senior title - possible stretch",
-        "Location: APAC",
-        "Posted 3d ago"
-      ],
-      "missing_skills": [
-        "ArgoCD",
-        "Jenkins",
-        "Datadog",
-        "Splunk"
-      ],
-      "salary": "",
-      "employment_type": "Full-Time",
-      "remote": true
-    },
-    {
-      "id": 2,
+      "id": 1,
       "fingerprint": "c3b17c963d7b3561e506172e7b920b56e6298470",
       "source": "jobicy",
       "company": "Supabase",
@@ -565,7 +538,7 @@
         "5 core skills matched: azure, kubernetes, terraform, gcp, aws",
         "Slight stretch (5+ yrs required)",
         "Location: Anywhere",
-        "Posted 2d ago"
+        "Posted 3d ago"
       ],
       "missing_skills": [
         "Pulumi"
@@ -575,7 +548,34 @@
       "remote": true
     },
     {
-      "id": 5,
+      "id": 2,
+      "fingerprint": "6750959d667e074efd268cde40b533af845944fc",
+      "source": "jobicy",
+      "company": "Tala",
+      "title": "Senior Cloud Infrastructure Engineer",
+      "location": "APAC",
+      "url": "https://jobicy.com/jobs/162556-senior-cloud-infrastructure-engineer",
+      "posted_date": "2026-12-17",
+      "score": 64,
+      "score_reasons": [
+        "Title match: Senior Cloud Infrastructure Engineer",
+        "7 core skills matched: kubernetes, docker, terraform, ci/cd, cicd, ansible, aws",
+        "Senior title - possible stretch",
+        "Location: APAC",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "ArgoCD",
+        "Jenkins",
+        "Datadog",
+        "Splunk"
+      ],
+      "salary": "",
+      "employment_type": "Full-Time",
+      "remote": true
+    },
+    {
+      "id": 4,
       "fingerprint": "f31335a80dd9b8e8ecb448920c5340a28bcdaea6",
       "source": "jobicy",
       "company": "Supabase",
@@ -589,7 +589,7 @@
         "5 core skills matched: docker, terraform, ci/cd, cicd, aws",
         "Slight stretch (5+ yrs required)",
         "Location: Anywhere",
-        "Posted 4d ago"
+        "Posted 5d ago"
       ],
       "missing_skills": [
         "Pulumi"
@@ -599,7 +599,7 @@
       "remote": true
     },
     {
-      "id": 27,
+      "id": 25,
       "fingerprint": "5fe80fb6e71a7070c8068079719f7dd34e25bf3c",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -621,7 +621,7 @@
       "remote": false
     },
     {
-      "id": 28,
+      "id": 26,
       "fingerprint": "ecde082daecb069fcede292ed91970788c13b0d2",
       "source": "jobicy",
       "company": "Canonical",
@@ -645,7 +645,7 @@
       "remote": true
     },
     {
-      "id": 7,
+      "id": 27,
       "fingerprint": "6375583f075b038b78f4ab8736fa70c067726181",
       "source": "jobicy",
       "company": "Fueled",
@@ -670,7 +670,7 @@
       "remote": true
     },
     {
-      "id": 29,
+      "id": 28,
       "fingerprint": "21b483e4c4b93c66600e0707dc77303274f9bba5",
       "source": "cutshort",
       "company": "Cutshort Lightning",
@@ -692,7 +692,7 @@
       "remote": false
     },
     {
-      "id": 30,
+      "id": 29,
       "fingerprint": "753680293620878dafd4843dc06806af33f04862",
       "source": "himalayas",
       "company": "Akamai Technologies",
@@ -716,28 +716,6 @@
       "remote": true
     },
     {
-      "id": 32,
-      "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30",
-      "source": "workday:cisco",
-      "company": "Cisco",
-      "title": "Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
-      "location": "Bangalore, India",
-      "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Site-Reliability-Engineer---Devops--AWS--Python-GO----8-to-10-years_2028704",
-      "posted_date": "2026-11-27",
-      "score": 61,
-      "score_reasons": [
-        "Title match: Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
-        "2 core skills matched: python, aws",
-        "Senior stretch (8+ yrs required)",
-        "Preferred location: Bangalore, India",
-        "Posted 2d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
       "id": 31,
       "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
       "source": "workday:accenture",
@@ -759,20 +737,21 @@
       "remote": false
     },
     {
-      "id": 35,
-      "fingerprint": "068bd622e7b5540b00aaad4b16e6e23eb73fe1d0",
-      "source": "workday:nvidia",
-      "company": "NVIDIA",
-      "title": "Senior Site Reliability Engineer – Backup and Data Protection",
-      "location": "India, Bengaluru",
-      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-Site-Reliability-Engineer---Backup-and-Data-Protection_JR2031312",
-      "posted_date": "2026-12-11",
-      "score": 59,
+      "id": 30,
+      "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30",
+      "source": "workday:cisco",
+      "company": "Cisco",
+      "title": "Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
+      "location": "Bangalore, India",
+      "url": "https://cisco.wd5.myworkdayjobs.com/en-US/Cisco_Careers/job/Bangalore-India/Site-Reliability-Engineer---Devops--AWS--Python-GO----8-to-10-years_2028704",
+      "posted_date": "2026-11-27",
+      "score": 61,
       "score_reasons": [
-        "Title match: Senior Site Reliability Engineer – Backup and Data Protection",
-        "Senior title - possible stretch",
-        "Preferred location: India, Bengaluru",
-        "Posted 3d ago"
+        "Title match: Site Reliability Engineer - Devops, AWS, Python/GO - 8 to 10 years",
+        "2 core skills matched: python, aws",
+        "Senior stretch (8+ yrs required)",
+        "Preferred location: Bangalore, India",
+        "Posted 2d ago"
       ],
       "missing_skills": [],
       "salary": "",
@@ -781,27 +760,6 @@
     },
     {
       "id": 34,
-      "fingerprint": "dc18f1db077f9948cbc0715c14df39a04c0d91ae",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Cloud Platform Engineer",
-      "location": "ATCI-5272442-S2001061, Chennai",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/Cloud-Platform-Engineer_ATCI-5272442-S2001061-1",
-      "posted_date": "2026-12-11",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Cloud Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5272442-S2001061, Chennai",
-        "Posted 7d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 33,
       "fingerprint": "677507fcbbae5860a315fc80bf57383609b1d768",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -822,7 +780,49 @@
       "remote": false
     },
     {
-      "id": 36,
+      "id": 33,
+      "fingerprint": "dc18f1db077f9948cbc0715c14df39a04c0d91ae",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "ATCI-5272442-S2001061, Chennai",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Chennai/Cloud-Platform-Engineer_ATCI-5272442-S2001061-1",
+      "posted_date": "2026-12-11",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5272442-S2001061, Chennai",
+        "Posted 7d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 32,
+      "fingerprint": "068bd622e7b5540b00aaad4b16e6e23eb73fe1d0",
+      "source": "workday:nvidia",
+      "company": "NVIDIA",
+      "title": "Senior Site Reliability Engineer – Backup and Data Protection",
+      "location": "India, Bengaluru",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-Site-Reliability-Engineer---Backup-and-Data-Protection_JR2031312",
+      "posted_date": "2026-12-11",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Senior Site Reliability Engineer – Backup and Data Protection",
+        "Senior title - possible stretch",
+        "Preferred location: India, Bengaluru",
+        "Posted 3d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 35,
       "fingerprint": "0f691db73321ba33c6d397a8d11a7234dd4c93a9",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -843,7 +843,7 @@
       "remote": false
     },
     {
-      "id": 37,
+      "id": 36,
       "fingerprint": "c868ddc828674b298e422a38fd8c1db2f9157bb3",
       "source": "jobicy",
       "company": "Canonical",
@@ -862,27 +862,6 @@
       "missing_skills": [],
       "salary": "",
       "employment_type": "Full-Time",
-      "remote": true
-    },
-    {
-      "id": 39,
-      "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
-      "source": "workday:nvidia",
-      "company": "NVIDIA",
-      "title": "Senior DevOps Engineer",
-      "location": "India, Remote",
-      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109",
-      "posted_date": "2026-11-23",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Senior DevOps Engineer",
-        "Senior title - possible stretch",
-        "India-based: India, Remote",
-        "Posted 6d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
       "remote": true
     },
     {
@@ -907,7 +886,28 @@
       "remote": false
     },
     {
-      "id": 40,
+      "id": 37,
+      "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
+      "source": "workday:nvidia",
+      "company": "NVIDIA",
+      "title": "Senior DevOps Engineer",
+      "location": "India, Remote",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Remote/Senior-DevOps-Engineer_JR2027109",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Senior DevOps Engineer",
+        "Senior title - possible stretch",
+        "India-based: India, Remote",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": true
+    },
+    {
+      "id": 39,
       "fingerprint": "4ebf24cae9c43a118177aa5e3926cf9db73b7c50",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -929,7 +929,7 @@
       "remote": false
     },
     {
-      "id": 41,
+      "id": 40,
       "fingerprint": "627bf003d18b1a417379f32b286984d0437a20be",
       "source": "jobicy",
       "company": "Supabase",
@@ -955,7 +955,7 @@
       "remote": true
     },
     {
-      "id": 42,
+      "id": 41,
       "fingerprint": "b670db53800e6686903fdfa0e5588d3d90b7e8e5",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -976,7 +976,7 @@
       "remote": false
     },
     {
-      "id": 43,
+      "id": 42,
       "fingerprint": "9595fe7b997fc0644337e61e81a8205fb31231e4",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -997,7 +997,7 @@
       "remote": false
     },
     {
-      "id": 44,
+      "id": 43,
       "fingerprint": "cea5c6e14a7586209e0a2ca4a4cb56d86f9670f8",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1018,7 +1018,7 @@
       "remote": false
     },
     {
-      "id": 45,
+      "id": 44,
       "fingerprint": "4b99a15ab3b336b950fca8deb2ff1ef60dd94b48",
       "source": "ashby:supabase",
       "company": "Supabase",
@@ -1040,7 +1040,7 @@
       "remote": true
     },
     {
-      "id": 4,
+      "id": 3,
       "fingerprint": "aa06102d70df5ae4396b7e8b6d8d8c32dc4698ef",
       "source": "jobicy",
       "company": "Supabase",
@@ -1054,7 +1054,7 @@
         "3 core skills matched: kubernetes, terraform, aws",
         "Senior stretch (7+ yrs required)",
         "Location: Anywhere",
-        "Posted 4d ago"
+        "Posted 5d ago"
       ],
       "missing_skills": [
         "Grafana",
@@ -1065,7 +1065,7 @@
       "remote": true
     },
     {
-      "id": 46,
+      "id": 45,
       "fingerprint": "cb708ee01160a44fa6ecae9cfaed5ad3f33dc1a5",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1089,7 +1089,7 @@
       "remote": false
     },
     {
-      "id": 47,
+      "id": 46,
       "fingerprint": "5dc3fc561995541f7a909fea611904a65f94d3a7",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1110,7 +1110,7 @@
       "remote": false
     },
     {
-      "id": 48,
+      "id": 47,
       "fingerprint": "3339ba521fa0062703f066faec4c4726f9fc9afc",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1132,7 +1132,7 @@
       "remote": false
     },
     {
-      "id": 49,
+      "id": 48,
       "fingerprint": "ee636d3a092cdc9c0108fb5986b41072f512c4e5",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1153,7 +1153,7 @@
       "remote": false
     },
     {
-      "id": 50,
+      "id": 49,
       "fingerprint": "f2fb2c6b6fd8c117d615d1e2adcce292c0909133",
       "source": "workday:accenture",
       "company": "Accenture",
@@ -1174,7 +1174,7 @@
       "remote": false
     },
     {
-      "id": 6,
+      "id": 50,
       "fingerprint": "c3cab8c1725c59272b5b69d24b53824728c5c4c2",
       "source": "jobicy",
       "company": "Supabase",
