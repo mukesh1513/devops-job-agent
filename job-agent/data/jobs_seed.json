@@ -1,32 +1,7 @@
 {
   "version": 1,
-  "snapshot_at": "2026-12-25",
+  "snapshot_at": "2026-12-26",
   "jobs": [
-    {
-      "id": 2,
-      "fingerprint": "a52201ca7119d31c67cb90e0a82f0fdaf7a27b8b",
-      "source": "cutshort",
-      "company": "Euphoric Thought Technologies",
-      "title": "Azure DevOps Engineer (Immediate Joiner)",
-      "location": "Mumbai",
-      "url": "https://cutshort.io/job/Azure-DevOps-Engineer-Immediate-Joiner-Mumbai-Euphoric-Thought-Technologies-ZCxYQ9z6",
-      "posted_date": "2026-12-22",
-      "score": 96,
-      "score_reasons": [
-        "Title match: Azure DevOps Engineer (Immediate Joiner)",
-        "17 core skills matched: azure, kubernetes, aks, docker, terraform, azure pipelines, ci/cd, cicd",
-        "Experience level not specified",
-        "Preferred location: Mumbai",
-        "Posted 3d ago"
-      ],
-      "missing_skills": [
-        "Jenkins",
-        "Vault"
-      ],
-      "salary": "",
-      "employment_type": "FULL_TIME",
-      "remote": false
-    },
     {
       "id": 3,
       "fingerprint": "d89fd4652d6706e5958d19c3f749e11072fc022b",
@@ -57,24 +32,25 @@
       "remote": false
     },
     {
-      "id": 1,
-      "fingerprint": "7c7999f40660a5080d47fd53f88cead3032d644d",
+      "id": 2,
+      "fingerprint": "a52201ca7119d31c67cb90e0a82f0fdaf7a27b8b",
       "source": "cutshort",
       "company": "Euphoric Thought Technologies",
-      "title": "Azure Devops",
+      "title": "Azure DevOps Engineer (Immediate Joiner)",
       "location": "Mumbai",
-      "url": "https://cutshort.io/job/Azure-Devops-Mumbai-Euphoric-Thought-Technologies-kCnDU8Bc",
+      "url": "https://cutshort.io/job/Azure-DevOps-Engineer-Immediate-Joiner-Mumbai-Euphoric-Thought-Technologies-ZCxYQ9z6",
       "posted_date": "2026-12-22",
       "score": 94,
       "score_reasons": [
-        "Title match: Azure Devops",
-        "9 core skills matched: azure, kubernetes, docker, azure pipelines, ci/cd, cicd, linux, ansible",
+        "Title match: Azure DevOps Engineer (Immediate Joiner)",
+        "17 core skills matched: azure, kubernetes, aks, docker, terraform, azure pipelines, ci/cd, cicd",
         "Experience level not specified",
         "Preferred location: Mumbai",
-        "Posted 3d ago"
+        "Posted 4d ago"
       ],
       "missing_skills": [
-        "Jenkins"
+        "Jenkins",
+        "Vault"
       ],
       "salary": "",
       "employment_type": "FULL_TIME",
@@ -104,6 +80,30 @@
         "Grafana",
         "FinOps",
         "Datadog"
+      ],
+      "salary": "",
+      "employment_type": "FULL_TIME",
+      "remote": false
+    },
+    {
+      "id": 1,
+      "fingerprint": "7c7999f40660a5080d47fd53f88cead3032d644d",
+      "source": "cutshort",
+      "company": "Euphoric Thought Technologies",
+      "title": "Azure Devops",
+      "location": "Mumbai",
+      "url": "https://cutshort.io/job/Azure-Devops-Mumbai-Euphoric-Thought-Technologies-kCnDU8Bc",
+      "posted_date": "2026-12-22",
+      "score": 92,
+      "score_reasons": [
+        "Title match: Azure Devops",
+        "9 core skills matched: azure, kubernetes, docker, azure pipelines, ci/cd, cicd, linux, ansible",
+        "Experience level not specified",
+        "Preferred location: Mumbai",
+        "Posted 4d ago"
+      ],
+      "missing_skills": [
+        "Jenkins"
       ],
       "salary": "",
       "employment_type": "FULL_TIME",
@@ -481,18 +481,18 @@
     },
     {
       "id": 20,
-      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
+      "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167",
       "source": "jobicy",
       "company": "Canonical",
-      "title": "Senior Site Reliability / Gitops Engineer",
+      "title": "Site Reliability / Gitops Engineer",
       "location": "Anywhere",
-      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
+      "url": "https://jobicy.com/jobs/149553-site-reliability-gitops-engineer",
       "posted_date": "2026-11-25",
       "score": 69,
       "score_reasons": [
-        "Title match: Senior Site Reliability / Gitops Engineer",
-        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
-        "Senior title - possible stretch",
+        "Title match: Site Reliability / Gitops Engineer",
+        "6 core skills matched: docker, ci/cd, cicd, python, linux, ubuntu",
+        "Experience level not specified",
         "Location: Anywhere",
         "Posted 4d ago"
       ],
@@ -507,18 +507,18 @@
     },
     {
       "id": 19,
-      "fingerprint": "5e2b49ee2fd2f05c8c30db3ee547719feb78b167",
+      "fingerprint": "04dc8bfc4db1995dba2db4d4b188d5c9edcd180a",
       "source": "jobicy",
       "company": "Canonical",
-      "title": "Site Reliability / Gitops Engineer",
+      "title": "Senior Site Reliability / Gitops Engineer",
       "location": "Anywhere",
-      "url": "https://jobicy.com/jobs/149553-site-reliability-gitops-engineer",
+      "url": "https://jobicy.com/jobs/149544-senior-site-reliability-gitops-engineer",
       "posted_date": "2026-11-25",
       "score": 69,
       "score_reasons": [
-        "Title match: Site Reliability / Gitops Engineer",
-        "6 core skills matched: docker, ci/cd, cicd, python, linux, ubuntu",
-        "Experience level not specified",
+        "Title match: Senior Site Reliability / Gitops Engineer",
+        "7 core skills matched: kubernetes, docker, ci/cd, cicd, python, linux, ubuntu",
+        "Senior title - possible stretch",
         "Location: Anywhere",
         "Posted 4d ago"
       ],
@@ -746,27 +746,6 @@
     },
     {
       "id": 31,
-      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Data Platform Engineer",
-      "location": "ATCI-5908774-S2077336, Pune",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
-      "posted_date": "2026-11-27",
-      "score": 61,
-      "score_reasons": [
-        "Title match: Data Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5908774-S2077336, Pune",
-        "Posted 2d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 30,
       "fingerprint": "9fbc4be789b17d7447aa47876b5348685cadfe30",
       "source": "workday:cisco",
       "company": "Cisco",
@@ -788,20 +767,41 @@
       "remote": false
     },
     {
-      "id": 34,
-      "fingerprint": "677507fcbbae5860a315fc80bf57383609b1d768",
+      "id": 30,
+      "fingerprint": "97b636ea13b003ba533fe53bfbbd804d20a9113e",
       "source": "workday:accenture",
       "company": "Accenture",
-      "title": "Technology Platform Engineer",
-      "location": "ATCI-5445121-S1995683, Bengaluru",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Technology-Platform-Engineer_ATCI-5445121-S1995683-1",
+      "title": "Data Platform Engineer",
+      "location": "ATCI-5908774-S2077336, Pune",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Pune/Data-Platform-Engineer_ATCI-5908774-S2077336",
+      "posted_date": "2026-11-27",
+      "score": 61,
+      "score_reasons": [
+        "Title match: Data Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5908774-S2077336, Pune",
+        "Posted 2d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
+    },
+    {
+      "id": 34,
+      "fingerprint": "068bd622e7b5540b00aaad4b16e6e23eb73fe1d0",
+      "source": "workday:nvidia",
+      "company": "NVIDIA",
+      "title": "Senior Site Reliability Engineer – Backup and Data Protection",
+      "location": "India, Bengaluru",
+      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-Site-Reliability-Engineer---Backup-and-Data-Protection_JR2031312",
       "posted_date": "2026-12-11",
       "score": 59,
       "score_reasons": [
-        "Title match: Technology Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5445121-S1995683, Bengaluru",
-        "Posted 7d ago"
+        "Title match: Senior Site Reliability Engineer – Backup and Data Protection",
+        "Senior title - possible stretch",
+        "Preferred location: India, Bengaluru",
+        "Posted 3d ago"
       ],
       "missing_skills": [],
       "salary": "",
@@ -831,19 +831,19 @@
     },
     {
       "id": 32,
-      "fingerprint": "068bd622e7b5540b00aaad4b16e6e23eb73fe1d0",
-      "source": "workday:nvidia",
-      "company": "NVIDIA",
-      "title": "Senior Site Reliability Engineer – Backup and Data Protection",
-      "location": "India, Bengaluru",
-      "url": "https://nvidia.wd5.myworkdayjobs.com/en-US/NVIDIAExternalCareerSite/job/India-Bengaluru/Senior-Site-Reliability-Engineer---Backup-and-Data-Protection_JR2031312",
+      "fingerprint": "677507fcbbae5860a315fc80bf57383609b1d768",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Technology Platform Engineer",
+      "location": "ATCI-5445121-S1995683, Bengaluru",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Technology-Platform-Engineer_ATCI-5445121-S1995683-1",
       "posted_date": "2026-12-11",
       "score": 59,
       "score_reasons": [
-        "Title match: Senior Site Reliability Engineer – Backup and Data Protection",
-        "Senior title - possible stretch",
-        "Preferred location: India, Bengaluru",
-        "Posted 3d ago"
+        "Title match: Technology Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5445121-S1995683, Bengaluru",
+        "Posted 7d ago"
       ],
       "missing_skills": [],
       "salary": "",
@@ -895,27 +895,6 @@
     },
     {
       "id": 38,
-      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
-      "source": "workday:accenture",
-      "company": "Accenture",
-      "title": "Cloud Platform Engineer",
-      "location": "ATCI-5769704-S2068895, Bengaluru",
-      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
-      "posted_date": "2026-11-23",
-      "score": 59,
-      "score_reasons": [
-        "Title match: Cloud Platform Engineer",
-        "Experience level not specified",
-        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
-        "Posted 6d ago"
-      ],
-      "missing_skills": [],
-      "salary": "",
-      "employment_type": "Full-time",
-      "remote": false
-    },
-    {
-      "id": 37,
       "fingerprint": "1dc61ebac950111feaa217b332f1edc061e05f8e",
       "source": "workday:nvidia",
       "company": "NVIDIA",
@@ -934,6 +913,27 @@
       "salary": "",
       "employment_type": "Full-time",
       "remote": true
+    },
+    {
+      "id": 37,
+      "fingerprint": "678e947ac18e91bf8fe82de07388dfaf811793d6",
+      "source": "workday:accenture",
+      "company": "Accenture",
+      "title": "Cloud Platform Engineer",
+      "location": "ATCI-5769704-S2068895, Bengaluru",
+      "url": "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers/job/Bengaluru/Cloud-Platform-Engineer_ATCI-5769704-S2068895-1",
+      "posted_date": "2026-11-23",
+      "score": 59,
+      "score_reasons": [
+        "Title match: Cloud Platform Engineer",
+        "Experience level not specified",
+        "Preferred location: ATCI-5769704-S2068895, Bengaluru",
+        "Posted 6d ago"
+      ],
+      "missing_skills": [],
+      "salary": "",
+      "employment_type": "Full-time",
+      "remote": false
     },
     {
       "id": 39,
